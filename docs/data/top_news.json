@@ -1,20 +1,10 @@
 {
-  "generated_at": "2026-11-30T15:23:11",
+  "generated_at": "2026-12-01T03:19:51",
   "picks": [
     {
       "rank": 1,
-      "article_id": 83558,
-      "editorial_note": "Anthropic's Claude reportedly produced a verified proof of the Riemann Hypothesis, one of math's deepest unsolved problems \u2014 a landmark demonstration of AI as a genuine research collaborator in pure mathematics, not just a tool.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI Takes on the Riemann Hypothesis: What Does It Mean for the Future of Mathematics?",
-      "url": "https://english.tau.ac.il/news/ai-the-riemann-hypothesis",
-      "university": "Tel Aviv University",
-      "published_date": "2026-11-24"
-    },
-    {
-      "rank": 2,
       "article_id": 84666,
-      "editorial_note": "DOE's Genesis Mission event brought together national lab leadership and the Under Secretary for Science to align AI/superintelligence and HPC strategy at the federal level \u2014 a signal of major policy direction and funding priorities for the national lab system.",
+      "editorial_note": "DOE's Genesis Mission event at SC26 brought Fermilab and top DOE science leadership together to fuse AI/superintelligence with high-performance computing across the national lab system \u2014 a signal of how deeply AI is being woven into the federal science strategy.",
       "impact_category": "Policy Impact",
       "title": "Genesis Mission assembles Avengers to accelerate American science",
       "url": "https://news.fnal.gov/2026/11/energy-genesis-assembles-avengers-to-accelerate-american-science/",
@@ -22,9 +12,19 @@
       "published_date": "2026-11-25"
     },
     {
+      "rank": 2,
+      "article_id": 85613,
+      "editorial_note": "A $25 million Lilly Endowment grant gives Purdue a three-year, systemwide mandate to build AI and critical-thinking skills into every corner of campus \u2014 one of the largest single AI-in-education investments of the year.",
+      "impact_category": "Major Funding",
+      "title": "Lilly Endowment awards Purdue $25M to advance AI and critical thinking efforts across campus",
+      "url": "https://www.purdue.edu/newsroom/2026/Q4/lilly-endowment-awards-purdue-25m-to-advance-ai-and-critical-thinking-efforts-across-campus/",
+      "university": "Purdue University-Main Campus",
+      "published_date": "2026-11-30"
+    },
+    {
       "rank": 3,
       "article_id": 84769,
-      "editorial_note": "A $22.95 million NSF grant delivers new supercomputer hardware shared across Stony Brook and Buffalo, expanding regional AI and research-computing capacity \u2014 a concrete, large-scale federal investment in academic AI infrastructure.",
+      "editorial_note": "A $22.95 million NSF grant is standing up Kitsune, a new supercomputer shared by Stony Brook and Buffalo that will meaningfully expand regional access to AI research computing.",
       "impact_category": "Major Funding",
       "title": "Stony Brook University Receives Hardware for NSF-Funded Supercomputer, Kitsune - SBU News",
       "url": "https://news.stonybrook.edu/newsroom/press-release/general/stony-brook-university-receives-hardware-for-nsf-funded-supercomputer-kitsune/",
@@ -33,18 +33,18 @@
     },
     {
       "rank": 4,
-      "article_id": 85613,
-      "editorial_note": "A $25 million Lilly Endowment grant funds a systemwide, three-year AI and critical-thinking strategy at Purdue \u2014 a major philanthropic bet on reshaping AI education at institutional scale.",
-      "impact_category": "Major Funding",
-      "title": "Lilly Endowment awards Purdue $25M to advance AI and critical thinking efforts across campus",
-      "url": "https://www.purdue.edu/newsroom/2026/Q4/lilly-endowment-awards-purdue-25m-to-advance-ai-and-critical-thinking-efforts-across-campus/",
-      "university": "Purdue University-Main Campus",
-      "published_date": "2026-11-30"
+      "article_id": 85206,
+      "editorial_note": "Institute of Science Tokyo's push toward a fully autonomous AI-driven lab \u2014 where AI generates hypotheses and robots execute experiments \u2014 represents a genuine step toward automating the scientific method itself, earning the week's highest scientific-impact score.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Science by AI: Toward a fully autonomous life science laboratory | Science Tokyo",
+      "url": "https://www.isct.ac.jp/en/news/ftg3zugrdbt7",
+      "university": "Institute of Science Tokyo",
+      "published_date": "2026-11-27"
     },
     {
       "rank": 5,
       "article_id": 84122,
-      "editorial_note": "Aalto's coordination of Finland's new FCAI-X flagship center, one of six national programs, marks a significant government-backed consolidation of AI research strategy with cross-institutional reach.",
+      "editorial_note": "Aalto University will coordinate FCAI-X, one of Finland's six new national AI flagship centers, tying together academia, government, and industry around a shared research agenda \u2014 a notable model for state-backed AI research coordination.",
       "impact_category": "Strategic Partnership",
       "title": "Aalto coordinates new AI research flagship and is involved in four others | Aalto University",
       "url": "https://www.aalto.fi/en/news/aalto-coordinates-new-ai-research-flagship-and-is-involved-in-four-others",
@@ -53,28 +53,8 @@
     },
     {
       "rank": 6,
-      "article_id": 85206,
-      "editorial_note": "Science Tokyo's push toward a fully autonomous AI-driven life-science lab \u2014 where AI generates hypotheses and robots execute experiments \u2014 points to a genuine shift in how scientific discovery itself could be automated.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Science by AI: Toward a fully autonomous life science laboratory | Science Tokyo",
-      "url": "https://www.isct.ac.jp/en/news/ftg3zugrdbt7",
-      "university": "Institute of Science Tokyo",
-      "published_date": "2026-11-27"
-    },
-    {
-      "rank": 7,
-      "article_id": 84153,
-      "editorial_note": "A UCLA-co-authored Nature Sustainability study quantifying AI data centers' outsized electricity draw adds hard evidence to the policy debate over AI's energy footprint and grid impact.",
-      "impact_category": "Policy Impact",
-      "title": "These U.S. data centers use four times the power used in LA",
-      "url": "https://newsroom.ucla.edu/stories/these-u-s-data-centers-use-four-times-the-power-used-in-la",
-      "university": "University of California-Los Angeles",
-      "published_date": "2026-11-24"
-    },
-    {
-      "rank": 8,
       "article_id": 84690,
-      "editorial_note": "Nearly $15 million in Australian government funding for industry-academic AI collaborations shows sustained public investment in translating university AI research into industry application.",
+      "editorial_note": "Nearly $15 million flowing to five University of Sydney-linked industry collaborations through Australia's Cooperative Research Centres program shows sustained government appetite for funding applied AI partnerships with industry.",
       "impact_category": "Major Funding",
       "title": "14.9M boost for Sydney industry research partnership",
       "url": "https://www.sydney.edu.au/news-opinion/news/2026/11/25/14m-boost-for-sydney-industry-research-partnership.html",
@@ -82,24 +62,44 @@
       "published_date": "2026-11-25"
     },
     {
+      "rank": 7,
+      "article_id": 84181,
+      "editorial_note": "Media coverage of Terence Tao's AI-assisted work touching the Riemann hypothesis highlights how AI tools are now entering the toughest open problems in mathematics, even as researchers caution the AI-generated reasoning still needs careful human verification.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Has AI cracked a 167-year-old math mystery? \u2014 and more UCLA media",
+      "url": "https://newsroom.ucla.edu/in-the-news/ai-may-have-solved-a-167-year-old-math-mystery-but-understanding-the-proof-is-another-challenge-and-more-ucla-media",
+      "university": "University of California-Los Angeles",
+      "published_date": "2026-11-25"
+    },
+    {
+      "rank": 8,
+      "article_id": 84823,
+      "editorial_note": "TU Wien's new machine-learning method for predicting electron 'jumps' in materials overcomes a longstanding limitation of prior AI approaches, with direct implications for materials design and chemistry simulation.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Artificial Intelligence that Makes Electrons Jump",
+      "url": "https://www.tuwien.at/en/tu-wien/news/news-articles/news/kuenstliche-intelligenz-die-elektronen-springen-laesst",
+      "university": "TU Wien",
+      "published_date": "2026-11-26"
+    },
+    {
       "rank": 9,
-      "article_id": 84960,
-      "editorial_note": "Stony Brook's AI Innovation Institute teaming directly with OpenAI \u2014 with compute credits and study-design input \u2014 reflects deepening ties between frontier AI labs and university research on human-AI collaboration.",
-      "impact_category": "Strategic Partnership",
-      "title": "AI Innovation Institute, OpenAI Delve into Human-AI Creativity",
-      "url": "https://news.stonybrook.edu/university/ai-innovation-institute-partners-with-openai-to-delve-into-the-science-of-human-ai-creativity/",
-      "university": "Stony Brook University",
-      "published_date": "2026-11-24"
+      "article_id": 83832,
+      "editorial_note": "TUM's eleventh Humboldt Professorship, awarded to quantum optics researcher Jelena Vu\u010dkovi\u0107, brings a leading photonics expert into AI-adjacent chip-scale research \u2014 a prestigious recruitment with long-term scientific payoff.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Eleventh Humboldt Professorship for TUM",
+      "url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/new-humboldt-professorship-in-quantum-technology-awarded-to-tum",
+      "university": "Technical University of Munich",
+      "published_date": "2026-11-25"
     },
     {
       "rank": 10,
-      "article_id": 83919,
-      "editorial_note": "Texas A&M's disaster-response AI tool CLARKE earning national recognition and expanding real-world adoption among emergency responders demonstrates AI delivering measurable, life-safety impact outside the lab.",
+      "article_id": 85531,
+      "editorial_note": "UNSW and Fire and Rescue NSW's 'megafire' simulation platform is a world-first application of immersive AI simulation to frontline firefighter training, pairing a university with an emergency-response agency on a real operational need.",
       "impact_category": "Strategic Partnership",
-      "title": "Texas A&M disaster-response AI gains national recognition, expanded use among emergency responders \u2013 Texas A&M Stories",
-      "url": "https://stories.tamu.edu/news/2026/11/24/texas-am-disaster-response-ai-gains-national-recognition-expanded-use-among-emergency-responders/",
-      "university": "Texas A & M University-College Station",
-      "published_date": "2026-11-24"
+      "title": "UNSW Sydney and Fire and Rescue NSW unveil world-first \u2018megafire\u2019 simulation technology",
+      "url": "https://www.unsw.edu.au/newsroom/news/2026/11/unsw-sydney-with-fire-and-rescue-nsw-unveil-world-first-megafire-simulation-technology",
+      "university": "University of New South Wales",
+      "published_date": "2026-11-30"
     }
   ]
 }
