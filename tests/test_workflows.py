@@ -97,3 +97,13 @@ def test_backlog_chain_stays_out_of_mst_workday():
     run = _dispatch_step("backlog-processor.yml")
     assert "date -u +%H" in run
     assert run.index("date -u +%H") < run.index("/dispatches")
+
+
+def test_daily_crawler_ignore_health_input_defaults_off():
+    triggers, steps = _load("daily-crawler.yml")
+    inputs = triggers["workflow_dispatch"]["inputs"]
+    assert inputs["ignore_health"]["type"] == "boolean"
+    assert inputs["ignore_health"]["default"] is False
+    values = [s["env"]["CRAWLER_IGNORE_HEALTH"] for s in steps if "CRAWLER_IGNORE_HEALTH" in (s.get("env") or {})]
+    # Scheduled runs have empty inputs -> 'false'.
+    assert values == ["${{ inputs.ignore_health && 'true' || 'false' }}"]

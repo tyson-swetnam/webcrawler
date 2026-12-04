@@ -18,6 +18,11 @@ on:
         type: boolean
         required: false
         default: false
+      ignore_health:
+        description: 'Crawl auto-disabled sources too (CRAWLER_IGNORE_HEALTH). Use once after a crawler fix to let disabled domains recover now instead of at their next 7th-run probe.'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -121,6 +126,7 @@ jobs:
           MAX_CONCURRENT_REQUESTS: 24
           CRAWL_DELAY: 0.5
           MAX_ARTICLE_AGE_DAYS: 30
+          CRAWLER_IGNORE_HEALTH: ${{ inputs.ignore_health && 'true' || 'false' }}
           DATABASE_POOL_SIZE: 100
           USE_RSS_FEEDS: true
           # Per-run brakes: analyze at most 1000 articles and stop analysis
