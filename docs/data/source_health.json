@@ -1,18 +1,39 @@
 {
   "domains": {
+    "actu.epfl.ch": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "aerospace.org": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "aiinstitutes.org": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
+    },
+    "alumni.auburn.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "api.uva.nl": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "arl.devcom.army.mil": {
       "consecutive_failures": 1,
@@ -23,8 +44,22 @@
     },
     "attheu.utah.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "auctoday.aucegypt.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "biomedicalprograms.georgetown.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -32,20 +67,20 @@
       "consecutive_failures": 10,
       "last_seen": "2026-10-20T15:32:08+00:00",
       "last_success": null,
-      "runs_since_disabled": 23,
+      "runs_since_disabled": 24,
       "status": "auto_disabled"
     },
     "blogs.memphis.edu": {
       "consecutive_failures": 20,
       "last_seen": "2026-11-25T15:36:56+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "blogs.und.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -53,7 +88,7 @@
       "consecutive_failures": 13,
       "last_seen": "2026-11-18T15:26:06+00:00",
       "last_success": null,
-      "runs_since_disabled": 12,
+      "runs_since_disabled": 13,
       "status": "auto_disabled"
     },
     "bridgemi.com": {
@@ -63,25 +98,53 @@
       "runs_since_disabled": 0,
       "status": "active"
     },
+    "business.vanderbilt.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "case.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "cdac.uchicago.edu": {
-      "consecutive_failures": 8,
-      "last_seen": "2026-11-28T15:18:36+00:00",
+      "consecutive_failures": 9,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 10,
+      "runs_since_disabled": 11,
       "status": "auto_disabled"
+    },
+    "cgoe.stanford.edu": {
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": null,
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "chp.musc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "cla.auburn.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "communications.catholic.edu": {
       "consecutive_failures": 20,
       "last_seen": "2026-11-25T15:36:56+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "cvmbs.source.colostate.edu": {
@@ -105,10 +168,31 @@
       "runs_since_disabled": 0,
       "status": "active"
     },
+    "dornsife.usc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "dramaticarts.usc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "drexel.edu": {
       "consecutive_failures": 0,
       "last_seen": "2026-07-19T16:21:16+00:00",
       "last_success": "2026-07-19T16:21:16+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "edit.umass.edu": {
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": null,
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -133,24 +217,73 @@
       "runs_since_disabled": 0,
       "status": "active"
     },
+    "energy.cmu.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "energy.mit.edu": {
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": null,
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "eng.auburn.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "engineering.dartmouth.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "engineering.stanford.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "english.cas.cn": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-28T15:18:36+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-07-17T16:12:39+00:00",
-      "runs_since_disabled": 94,
+      "runs_since_disabled": 95,
       "status": "auto_disabled"
     },
     "english.tau.ac.il": {
       "consecutive_failures": 0,
       "last_seen": "2026-12-03T15:39:43+00:00",
       "last_success": "2026-12-03T15:39:43+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "entrepreneurship.wisc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "ethz.ch": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "gradschool.wayne.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -162,16 +295,30 @@
       "status": "active"
     },
     "hai.stanford.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "hims.uva.nl": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "hkust.edu.hk": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "hollingscancercenter.musc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -184,17 +331,31 @@
     },
     "home.dartmouth.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "hub.jhu.edu": {
-      "consecutive_failures": 10,
-      "last_seen": "2026-11-18T15:26:06+00:00",
+      "consecutive_failures": 11,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-09-24T15:29:20+00:00",
-      "runs_since_disabled": 27,
+      "runs_since_disabled": 28,
       "status": "auto_disabled"
+    },
+    "impact.wisc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "in.nau.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "indianapolis.iu.edu": {
       "consecutive_failures": 3,
@@ -204,30 +365,44 @@
       "status": "active"
     },
     "inl.gov": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "inside.charlotte.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "iop.uva.nl": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "jornal.unicamp.br": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "kcnsc.doe.gov": {
-      "consecutive_failures": 4,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "kipac.stanford.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -240,22 +415,57 @@
     },
     "louisiana.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "mann.usc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "manoa.hawaii.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
-      "runs_since_disabled": 92,
+      "runs_since_disabled": 93,
       "status": "auto_disabled"
+    },
+    "mccourt.georgetown.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "me.sjtu.edu.cn": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "med.miami.edu": {
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": null,
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "medschool.vanderbilt.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "msutoday.msu.edu": {
       "consecutive_failures": 1,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -268,35 +478,35 @@
     },
     "my3.my.umbc.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.arizona.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.asu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.berkeley.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.byu.edu": {
-      "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-12-03T15:39:43+00:00",
       "runs_since_disabled": 0,
       "status": "active"
@@ -305,13 +515,13 @@
       "consecutive_failures": 16,
       "last_seen": "2026-11-27T15:24:42+00:00",
       "last_success": null,
-      "runs_since_disabled": 67,
+      "runs_since_disabled": 68,
       "status": "auto_disabled"
     },
     "news.clemson.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -323,25 +533,25 @@
       "status": "active"
     },
     "news.columbia.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "news.duke.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
-      "runs_since_disabled": 92,
+      "runs_since_disabled": 93,
       "status": "auto_disabled"
     },
     "news.ecu.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.emory.edu": {
       "consecutive_failures": 0,
@@ -352,73 +562,73 @@
     },
     "news.epfl.ch": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.fiu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.fnal.gov": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.fsu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.gatech.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.gsu.edu": {
-      "consecutive_failures": 8,
-      "last_seen": "2026-11-27T15:24:42+00:00",
-      "last_success": "2026-11-05T15:29:35+00:00",
-      "runs_since_disabled": 11,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.harvard.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.illinois.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.iu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.kaist.ac.kr": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.ku.edu": {
       "consecutive_failures": 0,
@@ -429,15 +639,15 @@
     },
     "news.lehigh.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.louisville.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -448,54 +658,68 @@
       "runs_since_disabled": 0,
       "status": "active"
     },
+    "news.memphis.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "news.miami.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "news.mit.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.mst.edu": {
-      "consecutive_failures": 17,
-      "last_seen": "2026-11-17T15:24:52+00:00",
-      "last_success": "2026-07-28T19:39:56+00:00",
-      "runs_since_disabled": 77,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.ncsu.edu": {
       "consecutive_failures": 16,
       "last_seen": "2026-11-30T15:22:49+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
-      "runs_since_disabled": 30,
+      "runs_since_disabled": 31,
       "status": "auto_disabled"
     },
     "news.nd.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.njit.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.northeastern.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.nova.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.nus.edu.sg": {
       "consecutive_failures": 0,
@@ -505,10 +729,10 @@
       "status": "active"
     },
     "news.okstate.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "news.olemiss.edu": {
@@ -533,65 +757,65 @@
       "status": "active"
     },
     "news.rice.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.rpi.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.siu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.stanford.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 22,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "news.stonybrook.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.syr.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.tulane.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.ua.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.uark.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -604,29 +828,29 @@
     },
     "news.ucdenver.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.uci.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.ucmerced.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "news.ucr.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -638,51 +862,51 @@
       "status": "active"
     },
     "news.ucsc.edu": {
-      "consecutive_failures": 19,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 20,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
-      "runs_since_disabled": 89,
+      "runs_since_disabled": 90,
       "status": "auto_disabled"
     },
     "news.ucsd.edu": {
       "consecutive_failures": 20,
       "last_seen": "2026-11-25T15:36:56+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "news.ufl.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.uga.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.umich.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "news.unl.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.unm.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -701,30 +925,30 @@
       "status": "active"
     },
     "news.utdallas.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.utexas.edu": {
-      "consecutive_failures": 13,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": "2026-09-03T15:53:09+00:00",
-      "runs_since_disabled": 47,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.uthsc.edu": {
-      "consecutive_failures": 14,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": "2026-08-27T19:04:43+00:00",
-      "runs_since_disabled": 54,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.uthscsa.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -732,13 +956,13 @@
       "consecutive_failures": 36,
       "last_seen": "2026-12-03T15:39:43+00:00",
       "last_success": null,
-      "runs_since_disabled": 99,
+      "runs_since_disabled": 100,
       "status": "auto_disabled"
     },
     "news.utoledo.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -751,58 +975,65 @@
     },
     "news.vanderbilt.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.vcu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.vt.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.web.baylor.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "news.weill.cornell.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.wisc.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "news.wm.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "news.yonsei.ac.kr": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "newscenter.lbl.gov": {
-      "consecutive_failures": 8,
-      "last_seen": "2026-11-17T15:24:52+00:00",
+      "consecutive_failures": 9,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-10-19T15:26:41+00:00",
-      "runs_since_disabled": 14,
+      "runs_since_disabled": 15,
       "status": "auto_disabled"
     },
     "newsen.pku.edu.cn": {
@@ -816,6 +1047,13 @@
       "consecutive_failures": 6,
       "last_seen": "2026-07-20T17:09:13+00:00",
       "last_success": null,
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "newsonline.library.vanderbilt.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -842,8 +1080,8 @@
     },
     "newsroom.ucla.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -856,22 +1094,29 @@
     },
     "nnss.gov": {
       "consecutive_failures": 0,
-      "last_seen": "2026-11-17T15:24:52+00:00",
-      "last_success": "2026-11-17T15:24:52+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "now.temple.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "now.tufts.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "now.uiowa.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -879,6 +1124,13 @@
       "consecutive_failures": 0,
       "last_seen": "2026-07-18T18:53:21+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "olemiss.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -890,16 +1142,44 @@
       "status": "active"
     },
     "penntoday.upenn.edu": {
-      "consecutive_failures": 14,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 15,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-08-27T19:04:43+00:00",
-      "runs_since_disabled": 54,
+      "runs_since_disabled": 55,
       "status": "auto_disabled"
+    },
+    "polytechnic.purdue.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "postech.ac.kr": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "president.colostate.edu": {
       "consecutive_failures": 1,
       "last_seen": "2026-07-18T18:53:21+00:00",
       "last_success": null,
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "priceschool.usc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "profiles.canterbury.ac.nz": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -912,43 +1192,85 @@
     },
     "sc.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-11-04T15:36:47+00:00",
-      "last_success": "2026-11-04T15:36:47+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "seng.hkust.edu.hk": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "seven.uva.nl": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "sfl.sjtu.edu.cn": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "sfs.georgetown.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "showme.missouri.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "source.colostate.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "source.washu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "stories.tamu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "stories.uga.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "students.wisc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "sustainability.berkeley.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -980,10 +1302,17 @@
       "runs_since_disabled": 0,
       "status": "active"
     },
+    "today.iu.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "today.uconn.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -996,8 +1325,8 @@
     },
     "today.wayne.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1005,6 +1334,13 @@
       "consecutive_failures": 0,
       "last_seen": "2026-11-27T15:24:42+00:00",
       "last_success": "2026-11-27T15:24:42+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "uba.uva.nl": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1017,22 +1353,29 @@
     },
     "ufrj.br": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "uknow.uky.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "umbc.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "umd.edu": {
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": null,
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1040,35 +1383,49 @@
       "consecutive_failures": 36,
       "last_seen": "2026-12-03T15:39:43+00:00",
       "last_success": null,
-      "runs_since_disabled": 99,
+      "runs_since_disabled": 100,
       "status": "auto_disabled"
     },
     "uncnews.unc.edu": {
-      "consecutive_failures": 8,
-      "last_seen": "2026-11-27T15:24:42+00:00",
+      "consecutive_failures": 9,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-11-05T15:29:35+00:00",
-      "runs_since_disabled": 11,
+      "runs_since_disabled": 12,
       "status": "auto_disabled"
     },
     "unilag.edu.ng": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "uwm.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "viterbischool.usc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "wire.auburn.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "wis-wander.weizmann.ac.il": {
-      "consecutive_failures": 8,
-      "last_seen": "2026-11-17T15:24:52+00:00",
+      "consecutive_failures": 9,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
-      "runs_since_disabled": 14,
+      "runs_since_disabled": 15,
       "status": "auto_disabled"
     },
     "wsu.edu": {
@@ -1079,16 +1436,16 @@
       "status": "active"
     },
     "wvutoday.wvu.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.aalto.fi": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1107,24 +1464,24 @@
       "status": "active"
     },
     "www.afrl.af.mil": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.albany.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.american.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.ameslab.gov": {
@@ -1135,23 +1492,23 @@
       "status": "active"
     },
     "www.anl.gov": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.anu.edu.au": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.army.mil": {
-      "consecutive_failures": 1,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1163,17 +1520,17 @@
       "status": "active"
     },
     "www.auckland.ac.nz": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.battelle.org": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.bc.edu": {
@@ -1184,67 +1541,74 @@
       "status": "active"
     },
     "www.bcm.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.binghamton.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-11-30T15:22:49+00:00",
-      "last_success": "2026-11-30T15:22:49+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.brandeis.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.bristol.ac.uk": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.brown.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.bu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.buffalo.edu": {
-      "consecutive_failures": 1,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 2,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-11-30T15:22:49+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "www.caltech.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.cam.ac.uk": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.canterbury.ac.nz": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.cbsnews.com": {
       "consecutive_failures": 0,
@@ -1274,18 +1638,25 @@
       "runs_since_disabled": 0,
       "status": "active"
     },
+    "www.cmu.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "www.cna.org": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.colorado.edu": {
       "consecutive_failures": 10,
       "last_seen": "2026-11-16T15:29:08+00:00",
       "last_success": null,
-      "runs_since_disabled": 99,
+      "runs_since_disabled": 100,
       "status": "auto_disabled"
     },
     "www.crainsdetroit.com": {
@@ -1297,8 +1668,8 @@
     },
     "www.cs.cmu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1311,15 +1682,15 @@
     },
     "www.cs.princeton.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-11-17T15:24:52+00:00",
-      "last_success": "2026-11-17T15:24:52+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.csail.mit.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1331,8 +1702,8 @@
       "status": "active"
     },
     "www.darpa.mil": {
-      "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-12-03T15:39:43+00:00",
       "runs_since_disabled": 0,
       "status": "active"
@@ -1345,37 +1716,51 @@
       "status": "active"
     },
     "www.dhs.gov": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.draper.com": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.du.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.ed.ac.uk": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.eecs.mit.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "www.egr.uh.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "www.eng.auburn.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1383,7 +1768,7 @@
       "consecutive_failures": 8,
       "last_seen": "2026-12-03T15:39:43+00:00",
       "last_success": "2026-10-19T15:26:41+00:00",
-      "runs_since_disabled": 8,
+      "runs_since_disabled": 9,
       "status": "auto_disabled"
     },
     "www.fraunhofer.de": {
@@ -1394,23 +1779,23 @@
       "status": "active"
     },
     "www.gc.cuny.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.georgetown.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.gmu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1444,8 +1829,15 @@
     },
     "www.helsinki.fi": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "www.hf.uio.no": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1460,14 +1852,14 @@
       "consecutive_failures": 20,
       "last_seen": "2026-11-25T15:36:56+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.ida.org": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.idaho.edu": {
@@ -1481,7 +1873,7 @@
       "consecutive_failures": 7,
       "last_seen": "2026-10-16T15:28:35+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
-      "runs_since_disabled": 24,
+      "runs_since_disabled": 25,
       "status": "auto_disabled"
     },
     "www.iitm.ac.in": {
@@ -1493,8 +1885,8 @@
     },
     "www.imperial.ac.uk": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1507,22 +1899,22 @@
     },
     "www.inria.fr": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.ip-paris.fr": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.isct.ac.jp": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1534,30 +1926,30 @@
       "status": "active"
     },
     "www.jlab.org": {
-      "consecutive_failures": 0,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-11-25T15:36:56+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.jpl.nasa.gov": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.k-state.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.kcl.ac.uk": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1590,9 +1982,16 @@
       "status": "active"
     },
     "www.lanl.gov": {
-      "consecutive_failures": 1,
-      "last_seen": "2026-11-27T15:24:42+00:00",
+      "consecutive_failures": 2,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-11-25T15:36:56+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "www.lib.berkeley.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1611,11 +2010,11 @@
       "status": "active"
     },
     "www.lsu.edu": {
-      "consecutive_failures": 7,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": "2026-11-11T15:24:38+00:00",
-      "runs_since_disabled": 5,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.maine.edu": {
       "consecutive_failures": 0,
@@ -1625,16 +2024,23 @@
       "status": "active"
     },
     "www.manchester.ac.uk": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.marketplace.org": {
       "consecutive_failures": 1,
       "last_seen": "2026-09-20T15:27:26+00:00",
       "last_success": null,
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "www.med.wisc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1646,24 +2052,31 @@
       "status": "active"
     },
     "www.mitre.org": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
+    "www.mn.uio.no": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "www.monash.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.montana.edu": {
-      "consecutive_failures": 13,
-      "last_seen": "2026-11-18T15:26:06+00:00",
+      "consecutive_failures": 14,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 48,
+      "runs_since_disabled": 49,
       "status": "auto_disabled"
     },
     "www.mpg.de": {
@@ -1675,8 +2088,8 @@
     },
     "www.msstate.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1687,17 +2100,24 @@
       "runs_since_disabled": 0,
       "status": "active"
     },
+    "www.musc.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
     "www.nasa.gov": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.nationalacademies.org": {
-      "consecutive_failures": 6,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-11-14T15:27:19+00:00",
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1710,15 +2130,15 @@
     },
     "www.ndsu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.nebraska.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1745,15 +2165,15 @@
     },
     "www.news.uct.ac.za": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.news.uzh.ch": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1779,45 +2199,45 @@
       "status": "active"
     },
     "www.noaa.gov": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.northwestern.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.nrl.navy.mil": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.nsa.gov": {
       "consecutive_failures": 9,
       "last_seen": "2026-10-04T17:06:07+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.nsf.gov": {
-      "consecutive_failures": 8,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": "2026-11-04T15:36:47+00:00",
-      "runs_since_disabled": 12,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.nyu.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.odu.edu": {
@@ -1835,18 +2255,25 @@
       "status": "active"
     },
     "www.olcf.ornl.gov": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.onr.navy.mil": {
       "consecutive_failures": 7,
       "last_seen": "2026-10-10T15:28:05+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
-      "runs_since_disabled": 27,
+      "runs_since_disabled": 28,
       "status": "auto_disabled"
+    },
+    "www.opt.uh.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.orau.org": {
       "consecutive_failures": 0,
@@ -1856,11 +2283,11 @@
       "status": "active"
     },
     "www.ornl.gov": {
-      "consecutive_failures": 10,
-      "last_seen": "2026-11-27T15:24:42+00:00",
-      "last_success": "2026-09-01T15:37:27+00:00",
-      "runs_since_disabled": 25,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.osaka-u.ac.jp": {
       "consecutive_failures": 0,
@@ -1871,22 +2298,29 @@
     },
     "www.ou.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.ox.ac.uk": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
+    },
+    "www.physics.purdue.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.pittwire.pitt.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1905,58 +2339,58 @@
       "status": "active"
     },
     "www.postech.ac.kr": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.pppl.gov": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.princeton.edu": {
-      "consecutive_failures": 34,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 35,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-09-18T15:36:34+00:00",
-      "runs_since_disabled": 28,
+      "runs_since_disabled": 29,
       "status": "auto_disabled"
     },
     "www.psc.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.psu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.purdue.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.rand.org": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.rcac.purdue.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -1976,22 +2410,22 @@
     },
     "www.rutgers.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.rwth-aachen.de": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.sc.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-11-04T15:36:47+00:00",
-      "last_success": "2026-11-04T15:36:47+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2004,8 +2438,8 @@
     },
     "www.sdsu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2039,8 +2473,8 @@
     },
     "www.sorbonne-universite.fr": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2066,10 +2500,10 @@
       "status": "active"
     },
     "www.su.ac.za": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.sutd.edu.sg": {
@@ -2090,14 +2524,14 @@
       "consecutive_failures": 20,
       "last_seen": "2026-11-25T15:36:56+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.tifr.res.in": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.tohoku.ac.jp": {
@@ -2116,14 +2550,14 @@
     },
     "www.ttu.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.tu.berlin": {
-      "consecutive_failures": 3,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 4,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-11-27T15:24:42+00:00",
       "runs_since_disabled": 0,
       "status": "active"
@@ -2137,29 +2571,29 @@
     },
     "www.tum.de": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.turing.ac.uk": {
-      "consecutive_failures": 18,
-      "last_seen": "2026-11-17T15:24:52+00:00",
+      "consecutive_failures": 19,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-07-18T18:53:21+00:00",
-      "runs_since_disabled": 91,
+      "runs_since_disabled": 92,
       "status": "auto_disabled"
     },
     "www.tuwien.at": {
-      "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-12-03T15:39:43+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.uab.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2172,22 +2606,22 @@
     },
     "www.uc.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.ucdavis.edu": {
-      "consecutive_failures": 15,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": "2026-08-19T15:46:08+00:00",
-      "runs_since_disabled": 61,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.ucf.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2199,11 +2633,11 @@
       "status": "active"
     },
     "www.ucl.ac.uk": {
-      "consecutive_failures": 13,
-      "last_seen": "2026-11-17T15:24:52+00:00",
-      "last_success": "2026-09-01T15:37:27+00:00",
-      "runs_since_disabled": 49,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.ucsf.edu": {
       "consecutive_failures": 0,
@@ -2221,22 +2655,22 @@
     },
     "www.uh.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.uio.no": {
       "consecutive_failures": 0,
-      "last_seen": "2026-11-27T15:24:42+00:00",
-      "last_success": "2026-11-27T15:24:42+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.umass.edu": {
-      "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2251,27 +2685,27 @@
       "consecutive_failures": 20,
       "last_seen": "2026-11-25T15:36:56+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.uml.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.umt.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.unh.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": "2026-11-25T15:36:56+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2284,16 +2718,16 @@
     },
     "www.unicamp.br": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.unimelb.edu.au": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 21,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": null,
-      "runs_since_disabled": 96,
+      "runs_since_disabled": 97,
       "status": "auto_disabled"
     },
     "www.universite-paris-saclay.fr": {
@@ -2304,30 +2738,30 @@
       "status": "active"
     },
     "www.univie.ac.at": {
-      "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-12-03T15:39:43+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.unlv.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.unr.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.unsw.edu.au": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2340,31 +2774,38 @@
     },
     "www.uri.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.usf.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.usm.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.uta.edu": {
-      "consecutive_failures": 20,
-      "last_seen": "2026-11-25T15:36:56+00:00",
-      "last_success": null,
-      "runs_since_disabled": 96,
-      "status": "auto_disabled"
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "www.utk.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
     },
     "www.utsa.edu": {
       "consecutive_failures": 1,
@@ -2396,15 +2837,22 @@
     },
     "www.uwyo.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
+      "runs_since_disabled": 0,
+      "status": "active"
+    },
+    "www.vanderbilt.edu": {
+      "consecutive_failures": 0,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
     "www.washington.edu": {
       "consecutive_failures": 0,
-      "last_seen": "2026-12-03T15:39:43+00:00",
-      "last_success": "2026-12-03T15:39:43+00:00",
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": "2026-12-04T21:57:01+00:00",
       "runs_since_disabled": 0,
       "status": "active"
     },
@@ -2430,10 +2878,10 @@
       "status": "active"
     },
     "www.wpi.edu": {
-      "consecutive_failures": 8,
-      "last_seen": "2026-11-25T15:36:56+00:00",
+      "consecutive_failures": 9,
+      "last_seen": "2026-12-04T21:57:01+00:00",
       "last_success": "2026-11-04T15:36:47+00:00",
-      "runs_since_disabled": 12,
+      "runs_since_disabled": 13,
       "status": "auto_disabled"
     },
     "www.wxyz.com": {
@@ -2463,11 +2911,18 @@
       "last_success": "2026-12-03T15:39:43+00:00",
       "runs_since_disabled": 0,
       "status": "active"
+    },
+    "wwwnew.uwyo.edu": {
+      "consecutive_failures": 1,
+      "last_seen": "2026-12-04T21:57:01+00:00",
+      "last_success": null,
+      "runs_since_disabled": 0,
+      "status": "active"
     }
   },
   "policy": {
     "disable_after": 7,
     "probe_every": 7
   },
-  "updated_at": "2026-12-03T15:39:43+00:00"
+  "updated_at": "2026-12-04T21:57:01+00:00"
 }

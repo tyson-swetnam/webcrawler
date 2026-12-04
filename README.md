@@ -4,7 +4,7 @@ Automated daily news aggregator tracking AI research and developments from 380+ 
 
 **Live Site:** https://tyson-swetnam.github.io/webcrawler
 
-**Last Updated:** 2026-12-03 16:33 UTC
+**Last Updated:** 2026-12-04 21:58 UTC
 
 ## About
 
@@ -21,4 +21,4 @@ This site automatically crawls university news sites daily and aggregates AI-rel
 - **Crawler:** Python + Scrapy
 - **AI Analysis:** Claude (via Claude Code CLI, Max subscription)
 - **Deployment:** GitHub Actions + GitHub Pages
-- **Update Schedule:** Daily at 07:00 PST
+- **Update Schedule:** Daily at 08:00 UTC
