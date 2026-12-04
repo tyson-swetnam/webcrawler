@@ -10,11 +10,13 @@ import sys
 import logging
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from typing import Optional
 from sqlalchemy import and_
 
 from crawler.config.settings import settings
 from crawler.db.session import init_db, get_db_manager
 from crawler.db.models import Article, URL, AIAnalysis, NotificationSent
+from crawler.ai.claude_cli import telemetry as claude_telemetry
 from crawler.ai.claude_code_analyzer import ClaudeCodeAnalyzer
 from crawler.notifiers.slack import SlackNotifier
 from crawler.notifiers.email import EmailNotifier
@@ -151,6 +153,165 @@ def _update_source_health():
         )
 
 
+# Editorial (Top News) candidates come from this many days of analyzed
+# AI-related articles.
+EDITORIAL_LOOKBACK_DAYS = 7
+
+
+def _editorial_candidates(db) -> list:
+    """Analyzed AI-related articles from the editorial window, as plain dicts."""
+    editorial_lookback = datetime.now(timezone.utc) - timedelta(days=EDITORIAL_LOOKBACK_DAYS)
+    editorial_articles = db.query(Article).filter(
+        and_(
+            Article.is_ai_related == True,
+            Article.last_analyzed != None,
+            Article.published_date >= editorial_lookback,
+        )
+    ).all()
+
+    candidates = []
+    for art in editorial_articles:
+        analysis = db.query(AIAnalysis).filter(
+            AIAnalysis.article_id == art.article_id
+        ).order_by(AIAnalysis.analyzed_at.desc()).first()
+        candidates.append({
+            'article_id': art.article_id,
+            'title': art.title,
+            'url': art.url.url if art.url else '',
+            'university_name': art.university_name,
+            'published_date': str(art.published_date) if art.published_date else '',
+            'consensus_summary': analysis.consensus_summary if analysis else '',
+            'article_metadata': art.article_metadata or {},
+        })
+    return candidates
+
+
+def _load_editorial_candidates() -> list:
+    with get_db_manager().session_scope() as db:
+        return _editorial_candidates(db)
+
+
+def _save_top_news_snapshot(picks: list, candidates: list) -> None:
+    """Persist picks so the Top News tab survives empty crawls, CLI
+    failures, and ephemeral-DB runs (docs/data/top_news.json)."""
+    try:
+        articles_by_id = {
+            c['article_id']: {
+                'title': c.get('title', ''),
+                'url': c.get('url', ''),
+                'university': c.get('university_name', ''),
+                'published_date': c.get('published_date', ''),
+            }
+            for c in candidates
+        }
+        snapshot_gen = HTMLReportGenerator(
+            output_dir=settings.local_output_dir,
+            github_pages_dir="docs",
+        )
+        snap_path = snapshot_gen.save_top_news_snapshot(picks, articles_by_id)
+        if snap_path:
+            logger.info(f"Saved Top News snapshot: {snap_path}")
+    except Exception as e:
+        logger.warning(f"Failed to save Top News snapshot (non-fatal): {e}")
+
+
+async def _curate_top_news(phase: str, candidates: list = None) -> list:
+    """Run one editorial curation pass; persist and return its picks.
+
+    Never raises: any failure (CLI missing, quota, DB) returns [] so the
+    caller can fall back to picks it already has.
+    """
+    try:
+        from crawler.ai.editor import EditorialCurator
+
+        if candidates is None:
+            candidates = _load_editorial_candidates()
+        logger.info(
+            f"\n⭐ Editorial curation ({phase}) for Top News "
+            f"({len(candidates)} articles from last {EDITORIAL_LOOKBACK_DAYS} days)"
+        )
+        picks = await EditorialCurator().curate_top_news(candidates)
+    except Exception as e:
+        logger.warning(f"Editorial curation ({phase}) failed (non-fatal): {e}")
+        return []
+
+    if picks:
+        logger.info(f"Editorial curation ({phase}) selected {len(picks)} top stories")
+        _save_top_news_snapshot(picks, candidates)
+    else:
+        logger.info(f"Editorial curation ({phase}): no top stories selected")
+    return picks
+
+
+def _count_new_ai_articles(since) -> int:
+    """AI-related articles analyzed since `since` inside the editorial window."""
+    editorial_lookback = datetime.now(timezone.utc) - timedelta(days=EDITORIAL_LOOKBACK_DAYS)
+    with get_db_manager().session_scope() as db:
+        return db.query(Article).filter(
+            and_(
+                Article.is_ai_related == True,
+                Article.last_analyzed >= since,
+                Article.published_date >= editorial_lookback,
+            )
+        ).count()
+
+
+async def _refresh_top_news(first_picks: list, new_ai_articles: int, quota_hit: bool, curate) -> tuple:
+    """Decide the run's final Top News picks after analysis.
+
+    The pre-analysis picks stand unless this run analyzed new AI-related
+    articles AND the subscription window still has room; a failed or empty
+    re-curation never replaces picks that already exist.
+
+    Returns (picks, source) where source is "pre_analysis", "post_analysis"
+    or "none".
+    """
+    fallback_source = "pre_analysis" if first_picks else "none"
+    if new_ai_articles <= 0:
+        logger.info("Top News: no new AI-related articles this run; keeping pre-analysis picks")
+        return first_picks, fallback_source
+    if quota_hit:
+        logger.info("Top News: subscription window exhausted; keeping pre-analysis picks")
+        return first_picks, fallback_source
+
+    second = await curate("post-analysis")
+    if second:
+        return second, "post_analysis"
+    if first_picks:
+        logger.info("Top News: post-analysis curation produced no picks; keeping pre-analysis picks")
+    return first_picks, fallback_source
+
+
+def _write_pipeline_stats(stats: dict) -> None:
+    """Write machine-readable run stats plus Claude CLI telemetry.
+
+    The backlog-processor/backfill workflows read pending_after,
+    analyzed_total and quota_exhausted from this file to decide whether to
+    re-trigger themselves, so those keys must stay top-level.
+    """
+    import json as _json
+
+    try:
+        stats_path = Path(settings.local_output_dir) / "pipeline_stats.json"
+        stats_path.parent.mkdir(parents=True, exist_ok=True)
+        stats_path.write_text(_json.dumps(
+            {**stats, "claude_usage": claude_telemetry.as_dict()}, indent=2
+        ))
+    except Exception as e:
+        logger.warning(f"Could not write pipeline stats (non-fatal): {e}")
+
+
+async def _cancel_pending(task: Optional[asyncio.Task]) -> None:
+    """Cancel and reap a still-running background task, swallowing its outcome."""
+    if task is None or task.done():
+        return
+    task.cancel()
+    try:
+        await task
+    except (asyncio.CancelledError, Exception):
+        pass
+
+
 async def main():
     """
     Main orchestration function.
@@ -166,6 +327,7 @@ async def main():
     logger.info("=" * 60)
 
     start_time = datetime.now(timezone.utc)
+    claude_telemetry.reset()
 
     # Wall-clock deadline for crawl+analysis so export/publish always run
     # inside the CI step timeout. Leftover analysis resumes next run.
@@ -176,6 +338,10 @@ async def main():
             f"Pipeline analysis deadline: {settings.max_pipeline_minutes} min "
             f"(until {deadline.strftime('%H:%M:%S')} UTC)"
         )
+
+    # Pre-analysis Top News task (Phase 0.5); cancelled in `finally` if an
+    # early exit leaves it unawaited, so no CLI call outlives a failed run.
+    pre_curation = None
 
     try:
         # Initialize database
@@ -203,6 +369,21 @@ async def main():
         except Exception as e:
             logger.warning(f"Phase 0 hydration failed (non-fatal): {e}", exc_info=True)
 
+        # Phase 0.5: Editorial curation BEFORE analysis, from articles that
+        # are already analyzed. Analysis can exhaust the subscription window,
+        # which used to leave the post-analysis curation failing and Top
+        # News stale; these picks stand unless a later re-curation succeeds.
+        # Candidates are loaded now (before any analysis), and the CLI call
+        # overlaps the crawl.
+        if settings.enable_ai_analysis:
+            try:
+                pre_candidates = _load_editorial_candidates()
+                pre_curation = asyncio.create_task(
+                    _curate_top_news("pre-analysis", pre_candidates)
+                )
+            except Exception as e:
+                logger.warning(f"Pre-analysis editorial curation skipped (non-fatal): {e}")
+
         # Phase 1+2: Crawl and analyze concurrently (skipped in ANALYZE_ONLY
         # mode, used by the backlog-processor workflow to drain stored
         # articles without re-crawling).
@@ -226,6 +407,9 @@ async def main():
                 _update_source_health()
             except Exception as e:
                 logger.warning(f"Source health update failed (non-fatal): {e}")
+
+        editorial_picks = await pre_curation if pre_curation is not None else []
+        top_news_source = "pre_analysis" if editorial_picks else "none"
 
         # Phase 3: Final analysis pass — pick up leftovers within this run's
         # allowance (per-run cap minus what the incremental loop already did).
@@ -268,26 +452,40 @@ async def main():
                 return 1
 
         # Write machine-readable run stats (the backlog-processor workflow
-        # reads pending_after to decide whether to re-trigger itself).
+        # reads pending_after to decide whether to re-trigger itself). Written
+        # now so the re-trigger works even if a later phase fails; rewritten
+        # at the end with the editorial call's telemetry included.
+        run_stats = {
+            "analyzed_during_crawl": analyzed_during_crawl,
+            "analyzed_final_pass": final_analyzed,
+            "analyzed_total": analyzed_during_crawl + final_analyzed,
+            "quota_exhausted": quota_exhausted,
+        }
         try:
-            import json as _json
             with db_manager.session_scope() as db:
-                pending_after = _pending_query(db, include_old_scrapes=True).count()
-            stats_path = Path(settings.local_output_dir) / "pipeline_stats.json"
-            stats_path.parent.mkdir(parents=True, exist_ok=True)
-            stats_path.write_text(_json.dumps({
-                "analyzed_during_crawl": analyzed_during_crawl,
-                "analyzed_final_pass": final_analyzed,
-                "analyzed_total": analyzed_during_crawl + final_analyzed,
-                "pending_after": pending_after,
-                "quota_exhausted": quota_exhausted,
-            }, indent=2))
+                run_stats["pending_after"] = _pending_query(db, include_old_scrapes=True).count()
             logger.info(
                 f"Run stats: {analyzed_during_crawl + final_analyzed} analyzed, "
-                f"{pending_after} still pending"
+                f"{run_stats['pending_after']} still pending"
             )
+            _write_pipeline_stats(run_stats)
         except Exception as e:
             logger.warning(f"Could not write pipeline stats (non-fatal): {e}")
+
+        # Phase 3.5: Refresh Top News only if this run analyzed new AI
+        # articles and quota remains; otherwise the pre-analysis picks stand.
+        if settings.enable_ai_analysis:
+            try:
+                new_ai_articles = _count_new_ai_articles(start_time)
+            except Exception as e:
+                logger.warning(f"Could not count newly analyzed AI articles (non-fatal): {e}")
+                new_ai_articles = 0
+            editorial_picks, top_news_source = await _refresh_top_news(
+                editorial_picks,
+                new_ai_articles,
+                claude_telemetry.quota_hit,
+                _curate_top_news,
+            )
 
         with db_manager.session_scope() as db:
             lookback_time = datetime.now(timezone.utc) - timedelta(days=settings.lookback_days)
@@ -303,75 +501,10 @@ async def main():
             ).limit(settings.max_articles_per_run).all()
 
             if not all_recent:
-                logger.info("No new articles found in lookback window. "
-                           "Falling through to editorial curation against the past 7 days "
-                           "so the Top News tab still renders.")
+                logger.info("No new articles found in lookback window; "
+                           "Top News still renders from this run's editorial picks.")
             else:
                 logger.info(f"Total articles for reporting: {len(all_recent)}")
-
-            # Phase 3.5: Editorial Curation for Top News (last 7 days)
-            editorial_picks = []
-            if settings.enable_ai_analysis:
-                try:
-                    from crawler.ai.editor import EditorialCurator
-                    curator = EditorialCurator()
-
-                    # Query last 7 days of AI-related articles for editorial pool
-                    editorial_lookback = datetime.now(timezone.utc) - timedelta(days=7)
-                    editorial_articles = db.query(Article).filter(
-                        and_(
-                            Article.is_ai_related == True,
-                            Article.last_analyzed != None,
-                            Article.published_date >= editorial_lookback,
-                        )
-                    ).all()
-
-                    candidates = []
-                    for art in editorial_articles:
-                        analysis = db.query(AIAnalysis).filter(
-                            AIAnalysis.article_id == art.article_id
-                        ).order_by(AIAnalysis.analyzed_at.desc()).first()
-                        candidates.append({
-                            'article_id': art.article_id,
-                            'title': art.title,
-                            'url': art.url.url if art.url else '',
-                            'university_name': art.university_name,
-                            'published_date': str(art.published_date) if art.published_date else '',
-                            'consensus_summary': analysis.consensus_summary if analysis else '',
-                            'article_metadata': art.article_metadata or {},
-                        })
-
-                    logger.info(f"\n⭐ Phase 3.5: Editorial curation for Top News ({len(candidates)} articles from last 7 days)")
-                    editorial_picks = await curator.curate_top_news(candidates)
-                    if editorial_picks:
-                        logger.info(f"Editorial curation selected {len(editorial_picks)} top stories")
-                        # Persist picks so the Top News tab survives empty
-                        # crawls, API failures, and ephemeral-DB runs.
-                        try:
-                            articles_by_id = {
-                                c['article_id']: {
-                                    'title': c.get('title', ''),
-                                    'url': c.get('url', ''),
-                                    'university': c.get('university_name', ''),
-                                    'published_date': c.get('published_date', ''),
-                                }
-                                for c in candidates
-                            }
-                            snapshot_gen = HTMLReportGenerator(
-                                output_dir=settings.local_output_dir,
-                                github_pages_dir="docs",
-                            )
-                            snap_path = snapshot_gen.save_top_news_snapshot(
-                                editorial_picks, articles_by_id
-                            )
-                            if snap_path:
-                                logger.info(f"Saved Top News snapshot: {snap_path}")
-                        except Exception as e:
-                            logger.warning(f"Failed to save Top News snapshot (non-fatal): {e}")
-                    else:
-                        logger.info("Editorial curation: no top stories selected")
-                except Exception as e:
-                    logger.warning(f"Editorial curation failed (non-fatal): {e}")
 
             # Phase 4: Snapshot Postgres → durable Parquet store.
             # Must run after editorial curation so the picks get stamped onto
@@ -404,6 +537,15 @@ async def main():
         logger.info("\n" + "=" * 60)
         logger.info(f"✅ Crawler completed successfully in {duration:.1f}s")
         logger.info(f"   Processed {len(all_recent)} articles")
+        logger.info(f"   Top News: {len(editorial_picks)} picks ({top_news_source})")
+        if "pending_after" in run_stats:
+            # Without pending_after the workflows' re-trigger step would fail
+            # to parse the file; leave it absent rather than incomplete.
+            _write_pipeline_stats({
+                **run_stats,
+                "top_news_picks": len(editorial_picks),
+                "top_news_source": top_news_source,
+            })
 
         # Show export summary
         if exported_files:
@@ -441,6 +583,10 @@ async def main():
         return 1
 
     finally:
+        # Early exit (crawl failure, exception) before it was awaited:
+        # cancel it so the editorial CLI subprocess is killed.
+        await _cancel_pending(pre_curation)
+        logger.info(claude_telemetry.summary_line())
         # Cleanup
         try:
             db_manager = get_db_manager()
@@ -605,7 +751,12 @@ def _pending_query(db, include_old_scrapes: bool = False):
     if not include_old_scrapes:
         lookback_time = datetime.now(timezone.utc) - timedelta(days=settings.lookback_days)
         filters.append(Article.first_scraped >= lookback_time)
-    return db.query(Article).filter(and_(*filters))
+    # Freshest first, so under a quota/deadline/cap the newest news is
+    # analyzed before stale backlog.
+    return db.query(Article).filter(and_(*filters)).order_by(
+        Article.published_date.desc().nullslast(),
+        Article.first_scraped.desc(),
+    )
 
 
 def _store_batch(db, batch, analyses) -> int:

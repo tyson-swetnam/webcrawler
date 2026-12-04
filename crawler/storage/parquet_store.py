@@ -14,12 +14,13 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import List, Optional
 
 import duckdb
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from crawler.db.models import URL, Article, AIAnalysis
@@ -61,7 +62,32 @@ ARTICLE_COLUMNS = [
     # survives ephemeral CI databases between runs. Cleared once analyzed to
     # keep the snapshot small.
     "pending_content",
+    # Provenance columns (added 2026-12). Older snapshots lack them; history
+    # stays NULL. content_hash is the spider's sha256 of the extracted text,
+    # so cross-run content dedup can match hydrated rows.
+    "content_hash",
+    "summary",
+    "discovered_via",
+    "date_estimated",
+    "categories",
+    "tags",
 ]
+
+# Columns added after the original schema, with the SQL used to back-fill
+# them when hydrating an older snapshot that predates them.
+_LATE_COLUMNS = {
+    "pending_content": "'' AS pending_content",
+    "content_hash": "CAST(NULL AS VARCHAR) AS content_hash",
+    "summary": "CAST(NULL AS VARCHAR) AS summary",
+    "discovered_via": "CAST(NULL AS VARCHAR) AS discovered_via",
+    "date_estimated": "CAST(NULL AS BOOLEAN) AS date_estimated",
+    "categories": "CAST(NULL AS VARCHAR[]) AS categories",
+    "tags": "CAST(NULL AS VARCHAR[]) AS tags",
+}
+
+# Warn (GitHub Actions annotation) when the export is slow again; it was the
+# cause of most 90-minute step timeouts before the latest-analysis join fix.
+EXPORT_WARN_SECONDS = 300
 
 
 def _stable_article_id(url: str) -> int:
@@ -100,30 +126,17 @@ class ParquetStore:
         the wide row. The previous file is replaced atomically via a temp
         file rename.
         """
-        # Pull every article + its most recent analysis. A subquery picks the
-        # latest analysis per article so the row stays one-per-article even
-        # when ai_analyses has multiple entries.
-        stmt = (
-            select(Article, URL, AIAnalysis)
-            .join(URL, Article.url_id == URL.url_id)
-            .outerjoin(
-                AIAnalysis,
-                AIAnalysis.analysis_id.in_(
-                    select(AIAnalysis.analysis_id)
-                    .where(AIAnalysis.article_id == Article.article_id)
-                    .order_by(AIAnalysis.analyzed_at.desc())
-                    .limit(1)
-                    .correlate(Article)
-                    .scalar_subquery()
-                ),
-            )
-        )
+        started = time.monotonic()
+        stmt = self._export_statement()
 
         rows: List[dict] = []
         for article, url_row, analysis in session.execute(stmt).all():
             metadata = article.article_metadata or {}
-            impact = (metadata.get("impact_scores") or {}) if isinstance(metadata, dict) else {}
-            themes = metadata.get("themes") if isinstance(metadata, dict) else None
+            if not isinstance(metadata, dict):
+                metadata = {}
+            impact = metadata.get("impact_scores") or {}
+            themes = metadata.get("themes")
+            date_estimated = metadata.get("date_estimated")
 
             rows.append(
                 {
@@ -156,6 +169,12 @@ class ParquetStore:
                     "editorial_impact_category": None,
                     "editorial_picked_at": None,
                     "pending_content": (article.content or "") if article.last_analyzed is None else "",
+                    "content_hash": _real_content_hash(article, url_row),
+                    "summary": article.summary or None,
+                    "discovered_via": metadata.get("discovered_via") or None,
+                    "date_estimated": bool(date_estimated) if date_estimated is not None else None,
+                    "categories": _str_list_or_none(metadata.get("categories")),
+                    "tags": _str_list_or_none(metadata.get("tags")),
                 }
             )
 
@@ -177,12 +196,59 @@ class ParquetStore:
                     row["editorial_picked_at"] = pick["picked_at"]
 
         self._write_rows(rows)
+        elapsed = time.monotonic() - started
         logger.info(
-            "ParquetStore.export_from_postgres: wrote %d rows to %s",
+            "ParquetStore.export_from_postgres: wrote %d rows to %s in %.1fs",
             len(rows),
             self.articles_path,
+            elapsed,
         )
+        if elapsed > EXPORT_WARN_SECONDS:
+            msg = (
+                f"Parquet export took {elapsed:.0f}s for {len(rows)} rows "
+                f"(threshold {EXPORT_WARN_SECONDS}s) — check the export query plan"
+            )
+            logger.warning(msg)
+            # Surface as a GitHub Actions annotation on the run summary.
+            print(f"::warning title=Slow parquet export::{msg}", flush=True)
         return len(rows)
+
+    @staticmethod
+    def _export_statement():
+        """Every article joined to its URL and its most recent analysis.
+
+        The latest analysis per article is chosen with a single window-function
+        pass over ai_analyses. The previous version used a correlated
+        ``IN (SELECT … ORDER BY analyzed_at DESC LIMIT 1)`` subquery as the
+        outer-join condition, which Postgres executed as a nested loop
+        (articles × analyses) — 46–84 minutes at ~66k rows and the cause of
+        most daily-run timeouts.
+        """
+        ranked = select(
+            AIAnalysis.analysis_id.label("analysis_id"),
+            AIAnalysis.article_id.label("article_id"),
+            func.row_number()
+            .over(
+                partition_by=AIAnalysis.article_id,
+                order_by=(
+                    AIAnalysis.analyzed_at.desc().nulls_last(),
+                    AIAnalysis.analysis_id.desc(),
+                ),
+            )
+            .label("rn"),
+        ).subquery("ranked_analyses")
+        latest = (
+            select(ranked.c.analysis_id, ranked.c.article_id)
+            .where(ranked.c.rn == 1)
+            .subquery("latest_analysis")
+        )
+        return (
+            select(Article, URL, AIAnalysis)
+            .join(URL, Article.url_id == URL.url_id)
+            .outerjoin(latest, latest.c.article_id == Article.article_id)
+            .outerjoin(AIAnalysis, AIAnalysis.analysis_id == latest.c.analysis_id)
+            .order_by(Article.article_id)
+        )
 
     def export_themes_daily(self) -> int:
         """Pre-aggregate themes per published day into themes_daily.parquet.
@@ -244,56 +310,61 @@ class ParquetStore:
             logger.warning("save_editorial_picks: no articles.parquet to update")
             return 0
 
-        picked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         pick_map = {
             int(p["article_id"]): {
                 "rank": int(p.get("rank") or 0),
                 "note": str(p.get("editorial_note") or ""),
                 "category": str(p.get("impact_category") or "Scientific Breakthrough"),
-                "picked_at": picked_at,
             }
             for p in picks
             if p.get("article_id") is not None
         }
 
-        # DuckDB read → in-memory update → DuckDB write. Single rolling file,
-        # so a full rewrite is fine at our scale.
+        # Keep the original picked_at for picks that are unchanged, so an
+        # idle re-curation (same picks) rewrites byte-identical data instead
+        # of a new 20 MB blob in git history.
+        prior = self._read_editorial_columns()
+        pick_rows = []
+        for aid, pick in pick_map.items():
+            old = prior.get(aid)
+            unchanged = old is not None and (old["rank"], old["note"], old["category"]) == (
+                pick["rank"],
+                pick["note"],
+                pick["category"],
+            )
+            picked_at = old["picked_at"] if unchanged and old["picked_at"] else now
+            pick_rows.append((aid, pick["rank"], pick["note"], pick["category"], picked_at))
+
+        # One set-based rewrite: LEFT JOIN the picks onto the snapshot. Rows
+        # without a pick get NULL pick columns, which also clears stale picks.
+        # (Previously one UPDATE per row — ~66k statements per call.)
         con = duckdb.connect()
         try:
             con.execute(
                 f"CREATE TEMP TABLE current AS SELECT * FROM read_parquet('{self.articles_path}')"
             )
-            current_ids = [r[0] for r in con.execute("SELECT article_id FROM current").fetchall()]
-
-            updates = 0
-            for aid in current_ids:
-                pick = pick_map.get(int(aid))
-                if pick:
-                    con.execute(
-                        "UPDATE current SET "
-                        "  editorial_pick_rank = ?, "
-                        "  editorial_note = ?, "
-                        "  editorial_impact_category = ?, "
-                        "  editorial_picked_at = ? "
-                        "WHERE article_id = ?",
-                        [pick["rank"], pick["note"], pick["category"], pick["picked_at"], int(aid)],
-                    )
-                    updates += 1
-                else:
-                    # Clear stale pick metadata
-                    con.execute(
-                        "UPDATE current SET "
-                        "  editorial_pick_rank = NULL, "
-                        "  editorial_note = NULL, "
-                        "  editorial_impact_category = NULL, "
-                        "  editorial_picked_at = NULL "
-                        "WHERE article_id = ? AND editorial_pick_rank IS NOT NULL",
-                        [int(aid)],
-                    )
-
-            self._atomic_write_from_duckdb(con, "current")
+            con.execute(
+                "CREATE TEMP TABLE picks (article_id BIGINT, rank INTEGER, note VARCHAR, "
+                "category VARCHAR, picked_at VARCHAR)"
+            )
+            if pick_rows:
+                con.executemany("INSERT INTO picks VALUES (?, ?, ?, ?, ?)", pick_rows)
+            (updates,) = con.execute(
+                "SELECT COUNT(*) FROM current c JOIN picks p ON c.article_id = p.article_id"
+            ).fetchone()
+            self._atomic_write_from_duckdb(
+                con,
+                "(SELECT c.* REPLACE ("
+                "   p.rank::INTEGER AS editorial_pick_rank,"
+                "   p.note AS editorial_note,"
+                "   p.category AS editorial_impact_category,"
+                "   p.picked_at AS editorial_picked_at"
+                " ) FROM current c LEFT JOIN picks p ON c.article_id = p.article_id"
+                " ORDER BY c.article_id)",
+            )
             logger.info("save_editorial_picks: stamped %d picks", updates)
-            return updates
+            return int(updates)
         finally:
             con.close()
 
@@ -321,19 +392,22 @@ class ParquetStore:
             con.execute(
                 f"CREATE TEMP VIEW parquet_articles AS SELECT * FROM read_parquet('{self.articles_path}')"
             )
-            # Older snapshots predate the pending_content column — substitute
-            # an empty string so hydration keeps working on them.
+            # Older snapshots predate the late-added columns — substitute
+            # defaults so hydration keeps working on them.
             available = {
                 c[0] for c in con.execute("SELECT * FROM parquet_articles LIMIT 0").description
             }
-            content_expr = "pending_content" if "pending_content" in available else "'' AS pending_content"
+            late_exprs = ", ".join(
+                col if col in available else fallback
+                for col, fallback in _LATE_COLUMNS.items()
+            )
             rows = con.execute(
                 "SELECT article_id, url, url_hash, hostname, title, author, "
                 "university_name, published_date, first_scraped, last_analyzed, "
                 "is_ai_related, ai_confidence_score, word_count, language, "
                 "consensus_summary, claude_summary, claude_key_points, openai_category, "
                 "relevance_score, themes, impact_scientific, impact_financial, impact_partnership, "
-                f"{content_expr} "
+                f"{late_exprs} "
                 "FROM parquet_articles"
             ).fetchall()
         finally:
@@ -379,6 +453,12 @@ class ParquetStore:
                 impact_financial,
                 impact_partnership,
                 pending_content,
+                stored_content_hash,
+                summary,
+                discovered_via,
+                date_estimated,
+                categories,
+                tags,
             ) = r
 
             url_id = _stable_url_id(url)
@@ -400,13 +480,29 @@ class ParquetStore:
                     "partnership": impact_partnership,
                 },
             }
+            # Round-trip the provenance keys the spider writes, so a
+            # hydrate → export cycle no longer erases them.
+            if discovered_via:
+                metadata["discovered_via"] = discovered_via
+            if date_estimated is not None:
+                metadata["date_estimated"] = bool(date_estimated)
+            if categories is not None:
+                metadata["categories"] = list(categories)
+            if tags is not None:
+                metadata["tags"] = list(tags)
 
             article_id = int(article_id)
             if article_id in seen_article_ids:
                 continue
             seen_article_ids.add(article_id)
 
-            content_hash = hashlib.sha256((title or url).encode("utf-8")).hexdigest()
+            # Prefer the spider's real text hash (exported since 2026-12) so
+            # check_content_duplicate() can match hydrated rows. Older rows
+            # never stored it; fall back to a title hash, which only serves
+            # the (url_id, content_hash) uniqueness key.
+            content_hash = (stored_content_hash or "").strip() or hashlib.sha256(
+                (title or url).encode("utf-8")
+            ).hexdigest()
             key = (url_id, content_hash)
             existing_row = articles_by_key.get(key)
             if existing_row is not None:
@@ -434,6 +530,7 @@ class ParquetStore:
                 word_count=word_count,
                 language=language or "en",
                 content_hash=content_hash,
+                summary=summary or None,
                 # Restore full text for the unanalyzed backlog so analysis
                 # can resume in a fresh (ephemeral) database.
                 content=pending_content or None,
@@ -534,6 +631,26 @@ class ParquetStore:
         }
 
 
+def _real_content_hash(article, url_row) -> Optional[str]:
+    """The spider's text hash, or None for rows whose hash hydration fabricated.
+
+    Snapshots before 2026-12 never stored content_hash, so hydration
+    substitutes sha256(title or url) to satisfy the (url_id, content_hash)
+    unique key. Exporting that would masquerade as a real text hash.
+    """
+    stored = (article.content_hash or "").strip()
+    if not stored:
+        return None
+    placeholder = hashlib.sha256((article.title or url_row.url).encode("utf-8")).hexdigest()
+    return None if stored == placeholder else stored
+
+
+def _str_list_or_none(value) -> Optional[List[str]]:
+    if not isinstance(value, (list, tuple)):
+        return None
+    return [str(v) for v in value if v is not None]
+
+
 def _float_or_none(value) -> Optional[float]:
     if value is None:
         return None
@@ -593,5 +710,11 @@ def _arrow_schema():
             ("editorial_impact_category", pa.string()),
             ("editorial_picked_at", pa.string()),
             ("pending_content", pa.string()),
+            ("content_hash", pa.string()),
+            ("summary", pa.string()),
+            ("discovered_via", pa.string()),
+            ("date_estimated", pa.bool_()),
+            ("categories", pa.list_(pa.string())),
+            ("tags", pa.list_(pa.string())),
         ]
     )

@@ -92,8 +92,11 @@ class Settings(BaseSettings):
     )
     user_agent: str = Field(
         default=(
+            # Avoid the tokens "crawler"/"webcrawler"/"scraper" anywhere in
+            # the string (URL path included): some WAFs 403 on them — the
+            # project URL's "/webcrawler" path got news.unl.edu blocked.
             "AIUniversityNewsBot/2.0 "
-            "(+https://tyson-swetnam.github.io/webcrawler; mailto:tswetnam@arizona.edu)"
+            "(+https://tyson-swetnam.github.io/; mailto:tswetnam@arizona.edu)"
         ),
         description="Honest, identifiable User-Agent (site + contact) for HTTP requests"
     )

@@ -304,11 +304,12 @@
       "news_sources": [
         {
           "type": "primary",
-          "url": "https://news.caltech.edu",
+          "url": "https://www.caltech.edu/about/news",
           "description": "California Institute of Technology official news and press releases",
           "verified": true,
           "crawl_priority": 100,
-          "last_verified": "2026-02-18T03:43:11.347106+00:00"
+          "last_verified": "2026-12-04T00:00:00+00:00",
+          "rss_feed": "https://www.caltech.edu/about/news/rss"
         }
       ],
       "data_quality": {
@@ -3063,11 +3064,12 @@
       "news_sources": [
         {
           "type": "primary",
-          "url": "https://www.mit.edu/news",
+          "url": "https://news.mit.edu",
           "description": "Massachusetts Institute of Technology official news and press releases",
           "verified": true,
           "crawl_priority": 100,
-          "last_verified": "2026-02-18T03:43:11.347263+00:00"
+          "last_verified": "2026-12-04T00:00:00+00:00",
+          "rss_feed": "https://news.mit.edu/rss/feed"
         },
         {
           "type": "ai_research",

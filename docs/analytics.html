@@ -276,111 +276,20 @@
     <script type="module">
     import * as duckdb from "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm";
     import * as Plot from "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6/+esm";
+    // Every SQL string lives in analytics-queries.js so the CI smoke test
+    // (tests/wasm_smoke) runs exactly what this page runs.
+    import {
+        ARTICLES_VIEW_SQL,
+        THEMES_DAILY_VIEW_SQL,
+        EXAMPLES,
+        META_QUERIES,
+        THEMES_OVER_TIME_DAILY_SQL,
+        THEMES_OVER_TIME_ARTICLES_SQL,
+        IMPACT_DISTRIBUTION_SQL,
+        UNIVERSITY_LEADERBOARD_SQL,
+        ARTICLES_PER_DAY_SQL,
+    } from "./analytics-queries.js";
 
-    // ── Pre-canned example queries ──────────────────────────────────────
-    const EXAMPLES = [
-        {
-            label: "Top themes overall",
-            sql: `SELECT theme, COUNT(*) AS articles
-FROM (SELECT UNNEST(themes) AS theme FROM articles WHERE is_ai_related)
-GROUP BY 1
-ORDER BY 2 DESC;`
-        },
-        {
-            label: "Top themes — last 30 days",
-            sql: `SELECT theme, COUNT(*) AS articles
-FROM (
-  SELECT UNNEST(themes) AS theme
-  FROM articles
-  WHERE is_ai_related
-    AND published_date >= CURRENT_DATE - INTERVAL 30 DAY
-)
-GROUP BY 1
-ORDER BY 2 DESC;`
-        },
-        {
-            label: "Theme trend — weekly counts",
-            sql: `SELECT
-  date_trunc('week', published_date) AS week,
-  theme,
-  COUNT(*) AS articles
-FROM (
-  SELECT published_date, UNNEST(themes) AS theme
-  FROM articles
-  WHERE is_ai_related
-    AND published_date >= CURRENT_DATE - INTERVAL 90 DAY
-)
-GROUP BY 1, 2
-ORDER BY 1 DESC, 3 DESC;`
-        },
-        {
-            label: "Top universities — last 30 days",
-            sql: `SELECT university_name, COUNT(*) AS articles
-FROM articles
-WHERE is_ai_related
-  AND published_date >= CURRENT_DATE - INTERVAL 30 DAY
-  AND university_name IS NOT NULL
-  AND university_name != ''
-GROUP BY 1
-ORDER BY 2 DESC
-LIMIT 20;`
-        },
-        {
-            label: "Editorial picks — most recent",
-            sql: `SELECT
-  editorial_pick_rank AS rank,
-  editorial_impact_category AS category,
-  university_name AS university,
-  title,
-  url
-FROM articles
-WHERE editorial_pick_rank IS NOT NULL
-ORDER BY editorial_picked_at DESC, editorial_pick_rank ASC
-LIMIT 50;`
-        },
-        {
-            label: "Impact-score leaders",
-            sql: `SELECT
-  university_name,
-  title,
-  ROUND(impact_scientific, 1) AS sci,
-  ROUND(impact_financial, 1) AS fin,
-  ROUND(impact_partnership, 1) AS part,
-  ROUND((impact_scientific + impact_financial + impact_partnership) / 3, 2) AS composite
-FROM articles
-WHERE is_ai_related AND impact_scientific IS NOT NULL
-ORDER BY composite DESC
-LIMIT 30;`
-        },
-        {
-            label: "Theme co-occurrence (which themes appear together)",
-            sql: `WITH theme_pairs AS (
-  SELECT a AS theme_a, b AS theme_b
-  FROM articles, UNNEST(themes) AS t1(a), UNNEST(themes) AS t2(b)
-  WHERE a < b
-)
-SELECT theme_a, theme_b, COUNT(*) AS together
-FROM theme_pairs
-GROUP BY 1, 2
-ORDER BY 3 DESC
-LIMIT 25;`
-        },
-        {
-            label: "Universities heaviest in a single theme",
-            sql: `SELECT
-  university_name,
-  theme,
-  COUNT(*) AS articles
-FROM (
-  SELECT university_name, UNNEST(themes) AS theme
-  FROM articles
-  WHERE is_ai_related AND university_name IS NOT NULL AND university_name != ''
-)
-GROUP BY 1, 2
-ORDER BY 3 DESC
-LIMIT 30;`
-        },
-    ];
 
     // ── Theme display labels (mirrors crawler/config/themes.json) ───────
     const THEME_LABELS = {
@@ -433,7 +342,7 @@ LIMIT 30;`
 
         const c = await db.connect();
         // Required: fails cleanly if articles file is missing or empty
-        await c.query("CREATE VIEW articles AS SELECT * FROM 'articles.parquet'");
+        await c.query(ARTICLES_VIEW_SQL);
 
         // Optional pre-aggregate. Probe via HEAD; register only if available.
         const themesDailyUrl = new URL("./data/themes_daily.parquet", location.href).toString();
@@ -441,7 +350,7 @@ LIMIT 30;`
             const head = await fetch(themesDailyUrl, { method: "HEAD" });
             if (head.ok) {
                 await db.registerFileURL("themes_daily.parquet", themesDailyUrl, duckdb.DuckDBDataProtocol.HTTP, false);
-                await c.query("CREATE VIEW themes_daily AS SELECT * FROM 'themes_daily.parquet'");
+                await c.query(THEMES_DAILY_VIEW_SQL);
                 HAS_THEMES_DAILY = true;
                 console.info("themes_daily.parquet registered — themes chart will use the pre-aggregate");
             }
@@ -469,11 +378,11 @@ LIMIT 30;`
 
     // ── Panel: meta bar ─────────────────────────────────────────────────
     async function renderMetaBar() {
-        const [{ total }] = await queryRows("SELECT COUNT(*) AS total FROM articles");
-        const [{ ai_total }] = await queryRows("SELECT COUNT(*) AS ai_total FROM articles WHERE is_ai_related");
-        const [{ unis }] = await queryRows("SELECT COUNT(DISTINCT university_name) AS unis FROM articles WHERE university_name IS NOT NULL AND university_name != ''");
-        const [{ first, last }] = await queryRows("SELECT MIN(published_date) AS first, MAX(published_date) AS last FROM articles WHERE published_date IS NOT NULL");
-        const [{ picks }] = await queryRows("SELECT COUNT(*) AS picks FROM articles WHERE editorial_pick_rank IS NOT NULL");
+        const [{ total }] = await queryRows(META_QUERIES.total);
+        const [{ ai_total }] = await queryRows(META_QUERIES.aiTotal);
+        const [{ unis }] = await queryRows(META_QUERIES.universities);
+        const [{ first, last }] = await queryRows(META_QUERIES.dateRange);
+        const [{ picks }] = await queryRows(META_QUERIES.picks);
 
         const range = (first && last) ? `${first} → ${last}` : "—";
         document.getElementById("meta-bar").innerHTML = `
@@ -489,30 +398,7 @@ LIMIT 30;`
     async function renderThemesOverTime() {
         // Prefer the pre-aggregate when available — scan is ~22 themes × N
         // days instead of UNNEST-ing the full articles table.
-        const sql = HAS_THEMES_DAILY ? `
-            SELECT
-              date_trunc('week', date)::DATE AS week,
-              theme,
-              SUM(n)::INT AS n
-            FROM themes_daily
-            WHERE date >= CURRENT_DATE - INTERVAL 90 DAY
-            GROUP BY 1, 2
-            ORDER BY 1, 2
-        ` : `
-            SELECT
-              date_trunc('week', published_date)::DATE AS week,
-              theme,
-              COUNT(*)::INT AS n
-            FROM (
-              SELECT published_date, UNNEST(themes) AS theme
-              FROM articles
-              WHERE is_ai_related
-                AND published_date >= CURRENT_DATE - INTERVAL 90 DAY
-                AND themes IS NOT NULL
-            )
-            GROUP BY 1, 2
-            ORDER BY 1, 2
-        `;
+        const sql = HAS_THEMES_DAILY ? THEMES_OVER_TIME_DAILY_SQL : THEMES_OVER_TIME_ARTICLES_SQL;
         const rows = await queryRows(sql);
         // Show the data source in the panel meta so we know which path ran
         const metaEl = document.getElementById("meta-themes-time");
@@ -554,15 +440,7 @@ LIMIT 30;`
 
     // ── Panel: impact category distribution (bar) ───────────────────────
     async function renderImpactDistribution() {
-        const rows = await queryRows(`
-            SELECT
-              editorial_impact_category AS category,
-              COUNT(*)::INT AS n
-            FROM articles
-            WHERE editorial_pick_rank IS NOT NULL AND editorial_impact_category IS NOT NULL
-            GROUP BY 1
-            ORDER BY 2 DESC
-        `);
+        const rows = await queryRows(IMPACT_DISTRIBUTION_SQL);
         const container = document.getElementById("chart-impact");
         if (rows.length === 0) {
             container.innerHTML = `<div class="status-box" style="margin:0">No editorial picks yet. Once curation runs, impact-category breakdown appears here.</div>`;
@@ -598,19 +476,7 @@ LIMIT 30;`
 
     // ── Panel: university leaderboard (table) ───────────────────────────
     async function renderUniversityLeaderboard() {
-        const rows = await queryRows(`
-            SELECT
-              university_name AS university,
-              COUNT(*)::INT AS articles,
-              COUNT(*) FILTER (WHERE editorial_pick_rank IS NOT NULL)::INT AS picks
-            FROM articles
-            WHERE is_ai_related
-              AND published_date >= CURRENT_DATE - INTERVAL 30 DAY
-              AND university_name IS NOT NULL AND university_name != ''
-            GROUP BY 1
-            ORDER BY articles DESC
-            LIMIT 20
-        `);
+        const rows = await queryRows(UNIVERSITY_LEADERBOARD_SQL);
         const container = document.getElementById("chart-universities");
         if (rows.length === 0) {
             container.innerHTML = `<div class="status-box" style="margin:0">No articles in the last 30 days yet.</div>`;
@@ -636,14 +502,7 @@ LIMIT 30;`
 
     // ── Panel: articles per day (bar) ───────────────────────────────────
     async function renderArticlesPerDay() {
-        const rows = await queryRows(`
-            SELECT published_date::DATE AS day, COUNT(*)::INT AS n
-            FROM articles
-            WHERE is_ai_related
-              AND published_date >= CURRENT_DATE - INTERVAL 60 DAY
-            GROUP BY 1
-            ORDER BY 1
-        `);
+        const rows = await queryRows(ARTICLES_PER_DAY_SQL);
         const container = document.getElementById("chart-articles");
         if (rows.length === 0) {
             container.innerHTML = `<div class="status-box" style="margin:0">No data yet.</div>`;

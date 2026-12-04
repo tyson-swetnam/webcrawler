@@ -1,5 +1,9 @@
 """Tests for editorial pick validation and theme helpers."""
 
+import asyncio
+
+import crawler.ai.editor as editor_mod
+from crawler.ai.claude_cli import ClaudeQuotaExhausted
 from crawler.ai.editor import EditorialCurator
 from crawler.ai.themes import THEME_IDS, validate_themes
 
@@ -43,3 +47,54 @@ def test_validate_themes_accepts_list_and_string():
 def test_validate_themes_caps_at_five():
     ids = list(THEME_IDS)[:7]
     assert len(validate_themes(ids)) <= 5
+
+
+def _candidates(n):
+    return [
+        {"article_id": i, "title": f"T{i}", "consensus_summary": "s",
+         "article_metadata": {"impact_scores": {"scientific": 5, "financial": 5, "partnership": 5}}}
+        for i in range(1, n + 1)
+    ]
+
+
+def test_curate_top_news_labels_calls_as_editorial(monkeypatch):
+    seen = {}
+
+    async def fake_run(prompt, schema, **kwargs):
+        seen.update(kwargs)
+        return {"picks": [{"rank": 1, "article_id": 2, "editorial_note": "n",
+                           "impact_category": "Major Funding"}]}
+
+    monkeypatch.setattr(editor_mod, "run_structured_prompt", fake_run)
+    picks = asyncio.run(EditorialCurator().curate_top_news(_candidates(4)))
+    assert seen.get("call_type") == "editorial"
+    assert [p["article_id"] for p in picks] == [2]
+
+
+def test_curate_top_news_quota_returns_empty(monkeypatch):
+    async def fake_run(prompt, schema, **kwargs):
+        raise ClaudeQuotaExhausted("window exhausted")
+
+    monkeypatch.setattr(editor_mod, "run_structured_prompt", fake_run)
+    assert asyncio.run(EditorialCurator().curate_top_news(_candidates(4))) == []
+
+
+def test_pipeline_curate_top_news_never_raises_and_persists(monkeypatch):
+    import crawler.__main__ as main_mod
+
+    async def boom(self, candidates, max_picks=10):
+        raise FileNotFoundError("claude")
+
+    monkeypatch.setattr(EditorialCurator, "curate_top_news", boom)
+    assert asyncio.run(main_mod._curate_top_news("pre-analysis", _candidates(4))) == []
+
+    picks = [{"rank": 1, "article_id": 1, "editorial_note": "n", "impact_category": "Major Funding"}]
+    saved = []
+
+    async def ok(self, candidates, max_picks=10):
+        return picks
+
+    monkeypatch.setattr(EditorialCurator, "curate_top_news", ok)
+    monkeypatch.setattr(main_mod, "_save_top_news_snapshot", lambda p, c: saved.append((p, c)))
+    assert asyncio.run(main_mod._curate_top_news("pre-analysis", _candidates(4))) == picks
+    assert saved and saved[0][0] == picks

@@ -17,7 +17,12 @@ name: Archive Backfill
 # nightly Backlog Analyzer only looks 30 days back, so it will NOT drain the
 # older backfill window for you.
 #
-# Manual only — no schedule.
+# Manual only — no schedule. Dispatch with publish=true to actually publish:
+# without it the run is a DRY RUN (still spends Claude quota, but nothing is
+# pushed to the website branch and the chain does not re-trigger). Chained
+# runs always pass publish=true.
+# The chain also stops (with a warning to re-dispatch) when a daily crawl is
+# queued, so a chain link never displaces it from the shared concurrency group.
 
 on:
   workflow_dispatch:
@@ -34,6 +39,11 @@ on:
         description: 'Self-chain budget: how many more times this run may re-trigger itself'
         required: false
         default: '20'
+      publish:
+        description: 'Push results to the website branch and self-chain while backlog remains. Default false = dry run: still spends Claude quota, but results are discarded. Set true for a real backfill.'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -102,7 +112,7 @@ jobs:
 
       - name: Install Pagefind and Claude Code CLI
         run: |
-          npm install -g pagefind@latest @anthropic-ai/claude-code@2.1.211
+          npm install -g pagefind@1.6.0 @anthropic-ai/claude-code@2.1.211
           claude --version
 
       - name: Preflight Claude subscription auth
@@ -122,6 +132,11 @@ jobs:
 
       - name: Seed published state from website branch
         run: bash scripts/seed_from_website.sh
+
+      # main still commits a stale July docs/pagefind; drop it so the publish
+      # step only ever ships an index this run actually built.
+      - name: Clear stale committed search index
+        run: rm -rf docs/pagefind
 
       - name: Crawl and/or analyze backfill chunk
         timeout-minutes: 90
@@ -156,7 +171,11 @@ jobs:
         run: |
           python scripts/regenerate_all_archives.py --since "${{ github.event.inputs.start_date }}"
 
+      # Publish + self-chain steps only run with publish=true (this workflow
+      # has no schedule). Never test github.event.inputs.publish — the
+      # string 'false' is truthy; inputs.publish is a real boolean.
       - name: Checkout website branch
+        if: github.event_name == 'schedule' || inputs.publish
         uses: actions/checkout@v4
         with:
           ref: website
@@ -164,19 +183,27 @@ jobs:
           token: ${{ github.token }}
 
       - name: Copy output to website branch
+        if: github.event_name == 'schedule' || inputs.publish
         run: |
           # GitHub Pages serves the website branch's /docs folder — mirror
           # the generated site there (see daily-crawler.yml for history).
+          mkdir -p website-deploy/docs
+          # Replace the deployed Pagefind index wholesale (cp never deletes
+          # superseded content-hashed chunks), but only if this run built a
+          # fresh one.
+          if [ -f docs/pagefind/pagefind-entry.json ]; then
+            rm -rf website-deploy/docs/pagefind
+          else
+            echo "::warning::No fresh Pagefind index built this run; keeping the deployed one"
+          fi
           if [ -d docs ]; then
-            mkdir -p website-deploy/docs
-            cp -r docs/* website-deploy/docs/
+            cp -R docs/* website-deploy/docs/
           fi
-          if [ -d output ]; then
-            mkdir -p website-deploy/output
-            cp -r output/* website-deploy/output/ 2>/dev/null || true
-          fi
+          # Disable the Jekyll build on Pages; the glob above skips dotfiles.
+          touch website-deploy/docs/.nojekyll
 
       - name: Commit and push to website branch
+        if: github.event_name == 'schedule' || inputs.publish
         working-directory: ./website-deploy
         run: |
           git config user.name "GitHub Actions Bot"
@@ -201,6 +228,7 @@ jobs:
           fi
 
       - name: Re-trigger if backfill backlog remains
+        if: github.event_name == 'schedule' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
           REMAINING_RUNS: ${{ github.event.inputs.remaining_runs || '20' }}
@@ -232,13 +260,32 @@ jobs:
             exit 0
           fi
 
+          # Hold off 06:00-08:59 UTC: a link started then would hold the shared
+          # concurrency group (and the Max window) when the 08:00 daily crawl
+          # fires; DAILY_ACTIVE below can't see a not-yet-queued run.
+          HOUR=$((10#$(date -u +%H)))
+          if [ "$HOUR" -ge 6 ] && [ "$HOUR" -lt 9 ]; then
+            echo "::warning::Too close to the 08:00 UTC daily crawl; not chaining. Re-dispatch after 09:00 UTC with the same start_date and publish=true."
+            exit 0
+          fi
+          # GitHub keeps only one pending run per concurrency group, so a
+          # chain link queued now would cancel a pending daily crawl. Yield to
+          # it and ask for a manual re-dispatch (the Backlog Analyzer will not
+          # finish an old backfill window).
+          DAILY_ACTIVE=$(gh run list --repo "${{ github.repository }}" --workflow daily-crawler.yml --limit 5 \
+            --json status -q '[.[] | select(.status != "completed")] | length' || echo 0)
+          if [ "${DAILY_ACTIVE:-0}" -gt 0 ]; then
+            echo "::warning::Daily crawl queued; not chaining so it is not displaced. Re-dispatch with the same start_date and publish=true after it finishes ($PENDING articles left)."
+            exit 0
+          fi
+
           NEXT=$((REMAINING_RUNS - 1))
           echo "Backfill backlog remaining: $PENDING — re-triggering (chain budget left: $NEXT)"
           curl -sf -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/backfill-archive.yml/dispatches" \
-            -d "{\"ref\": \"${{ github.ref_name }}\", \"inputs\": {\"start_date\": \"${{ github.event.inputs.start_date }}\", \"crawl\": \"false\", \"remaining_runs\": \"$NEXT\"}}"
+            -d "{\"ref\": \"${{ github.ref_name }}\", \"inputs\": {\"start_date\": \"${{ github.event.inputs.start_date }}\", \"crawl\": \"false\", \"remaining_runs\": \"$NEXT\", \"publish\": \"true\"}}"
 
       - name: Upload run diagnostics
         if: always()

@@ -6,7 +6,9 @@
 #
 #   * docs/data/*   — articles.parquet is the durable article store that
 #                     hydrates the ephemeral Postgres; top_news.json and
-#                     source_health.json carry forward UI state.
+#                     source_health.json carry forward UI state;
+#                     discovered_feeds.json accumulates autodiscovered RSS
+#                     feeds (first_seen) across runs instead of resetting.
 #   * docs/archive/ — the published per-day pages. generate_archive_index()
 #                     builds the index by SCANNING this directory, so without
 #                     the deployed pages the index silently lists only the
@@ -54,6 +56,7 @@ seed_data_file() {
 seed_data_file articles.parquet
 seed_data_file top_news.json
 seed_data_file source_health.json
+seed_data_file discovered_feeds.json
 
 # ── Published archive pages ───────────────────────────────────────────────
 # Restore every deployed day page so the regenerated index covers the full

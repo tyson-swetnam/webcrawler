@@ -7,13 +7,24 @@ name: Backlog Analyzer
 # the updated snapshot, and publishes. If backlog remains, the run
 # re-triggers itself — so a large discovery day (e.g. the 11k-URL first run
 # of the sitemap crawler) drains automatically in ~1500-article chunks.
+#
+# Manual dispatches are DRY RUNS unless publish=true: nothing is pushed and
+# the chain does not re-trigger. Scheduled runs always publish, and every
+# self-dispatched chain link passes publish=true.
+#
+# The chain stops early (the next scheduled slot resumes it) when a daily
+# crawl is queued, so a chain link never displaces it from the shared
+# concurrency group, and during MST working hours (14:00-23:00 UTC).
 
 on:
-  # Off-peak drains, offset from the 15:00 UTC daily crawl.
+  # Off-peak drains, offset from the 08:00 UTC daily crawl: 03:00 UTC
+  # (20:00 MST) and 13:00 UTC (06:00 MST, 5 h after the daily run starts so
+  # its usage window has reset). No 09:00 slot (it would land in the daily
+  # run's quota window) and no 21:00 slot (14:00 MST, mid-workday, competing
+  # with the owner's interactive use).
   schedule:
     - cron: '0 3 * * *'
-    - cron: '0 9 * * *'
-    - cron: '0 21 * * *'
+    - cron: '0 13 * * *'
 
   workflow_dispatch:
     inputs:
@@ -21,6 +32,11 @@ on:
         description: 'Self-chain budget: how many more times this run may re-trigger itself'
         required: false
         default: '12'
+      publish:
+        description: 'Push results to the website branch and self-chain while backlog remains. Default false = dry run: still spends Claude quota, but results are discarded and the chain does not continue.'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -69,7 +85,7 @@ jobs:
 
       - name: Install Pagefind and Claude Code CLI
         run: |
-          npm install -g pagefind@latest @anthropic-ai/claude-code@2.1.211
+          npm install -g pagefind@1.6.0 @anthropic-ai/claude-code@2.1.211
           claude --version
 
       - name: Preflight Claude subscription auth
@@ -89,6 +105,11 @@ jobs:
 
       - name: Seed published state from website branch
         run: bash scripts/seed_from_website.sh
+
+      # main still commits a stale July docs/pagefind; drop it so the publish
+      # step only ever ships an index this run actually built.
+      - name: Clear stale committed search index
+        run: rm -rf docs/pagefind
 
       - name: Analyze backlog chunk
         timeout-minutes: 85
@@ -111,7 +132,11 @@ jobs:
         run: |
           python -m crawler
 
+      # Publish + self-chain steps run on schedule, or on dispatch with
+      # publish=true (inputs.publish is empty on schedule events; never test
+      # github.event.inputs.publish — the string 'false' is truthy).
       - name: Checkout website branch
+        if: github.event_name == 'schedule' || inputs.publish
         uses: actions/checkout@v4
         with:
           ref: website
@@ -119,19 +144,27 @@ jobs:
           token: ${{ github.token }}
 
       - name: Copy output to website branch
+        if: github.event_name == 'schedule' || inputs.publish
         run: |
           # GitHub Pages serves the website branch's /docs folder — mirror
           # the generated site there (see daily-crawler.yml for history).
+          mkdir -p website-deploy/docs
+          # Replace the deployed Pagefind index wholesale (cp never deletes
+          # superseded content-hashed chunks), but only if this run built a
+          # fresh one.
+          if [ -f docs/pagefind/pagefind-entry.json ]; then
+            rm -rf website-deploy/docs/pagefind
+          else
+            echo "::warning::No fresh Pagefind index built this run; keeping the deployed one"
+          fi
           if [ -d docs ]; then
-            mkdir -p website-deploy/docs
-            cp -r docs/* website-deploy/docs/
+            cp -R docs/* website-deploy/docs/
           fi
-          if [ -d output ]; then
-            mkdir -p website-deploy/output
-            cp -r output/* website-deploy/output/ 2>/dev/null || true
-          fi
+          # Disable the Jekyll build on Pages; the glob above skips dotfiles.
+          touch website-deploy/docs/.nojekyll
 
       - name: Commit and push to website branch
+        if: github.event_name == 'schedule' || inputs.publish
         working-directory: ./website-deploy
         run: |
           git config user.name "GitHub Actions Bot"
@@ -156,6 +189,7 @@ jobs:
           fi
 
       - name: Re-trigger if backlog remains
+        if: github.event_name == 'schedule' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
           REMAINING_RUNS: ${{ github.event.inputs.remaining_runs || '12' }}
@@ -187,13 +221,38 @@ jobs:
             exit 0
           fi
 
+          # Keep the drain off the owner's Claude Max window during the MST
+          # workday (07:00-16:00 MST = 14:00-23:00 UTC); the 03:00 UTC slot
+          # continues the drain.
+          HOUR=$((10#$(date -u +%H)))
+          # Also hold off 06:00-08:59 UTC: a link started then would hold the
+          # shared concurrency group (and the Max window) when the 08:00 daily
+          # crawl fires. DAILY_ACTIVE below can't see a not-yet-queued run.
+          if [ "$HOUR" -ge 6 ] && [ "$HOUR" -lt 9 ]; then
+            echo "Too close to the 08:00 UTC daily crawl ($HOUR:00 UTC); not chaining ($PENDING left)"
+            exit 0
+          fi
+          if [ "$HOUR" -ge 14 ] && [ "$HOUR" -lt 23 ]; then
+            echo "Inside MST working hours ($HOUR:00 UTC); not chaining ($PENDING left)"
+            exit 0
+          fi
+          # GitHub keeps only one pending run per concurrency group, so a
+          # chain link queued now would cancel a pending daily crawl. Yield to
+          # it; the next scheduled drain picks up the remaining backlog.
+          DAILY_ACTIVE=$(gh run list --repo "${{ github.repository }}" --workflow daily-crawler.yml --limit 5 \
+            --json status -q '[.[] | select(.status != "completed")] | length' || echo 0)
+          if [ "${DAILY_ACTIVE:-0}" -gt 0 ]; then
+            echo "Daily crawl queued or running; not chaining so it is not displaced ($PENDING left)"
+            exit 0
+          fi
+
           NEXT=$((REMAINING_RUNS - 1))
           echo "Backlog remaining: $PENDING — re-triggering (chain budget left: $NEXT)"
           curl -sf -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/backlog-processor.yml/dispatches" \
-            -d "{\"ref\": \"${{ github.ref_name }}\", \"inputs\": {\"remaining_runs\": \"$NEXT\"}}"
+            -d "{\"ref\": \"${{ github.ref_name }}\", \"inputs\": {\"remaining_runs\": \"$NEXT\", \"publish\": \"true\"}}"
 
       - name: Upload run diagnostics
         if: always()
