@@ -44,10 +44,12 @@ Analysis calls go through `claude -p --output-format json --json-schema` (headle
 
 ### Automated Execution
 
-- **GitHub Actions is the production scheduler**: `.github/workflows/daily-crawler.yml` runs at 15:00 UTC, uses ephemeral PostgreSQL (hydrated from `docs/data/articles.parquet` on the `website` branch), installs a pinned Claude Code CLI, live-probes subscription auth in preflight (fast-fail on a bad/expired token), and publishes the site into `website:/docs` — the folder GitHub Pages serves — with rebase+retry. Per-run brakes (`MAX_ARTICLES_PER_RUN=1000`, `MAX_PIPELINE_MINUTES=70`) stop analysis early enough that the export/publish steps always beat the 90-minute step timeout. Requires the `CLAUDE_CODE_OAUTH_TOKEN` repository secret.
-- **Backlog draining**: `.github/workflows/backlog-processor.yml` ("Backlog Analyzer") runs crawl-free `ANALYZE_ONLY` chunks (~1,500 articles) at 03:00/09:00/21:00 UTC and re-triggers itself via `workflow_dispatch` (bounded by a `remaining_runs` budget) while backlog remains. Both workflows share the `website-publish` concurrency group so they queue instead of racing pushes to the `website` branch.
+- **GitHub Actions is the production scheduler**: `.github/workflows/daily-crawler.yml` runs at 08:00 UTC (01:00 MST — kept off the owner's working hours because CI shares their Claude Max usage window), uses ephemeral PostgreSQL (hydrated from `docs/data/articles.parquet` on the `website` branch), installs a pinned Claude Code CLI, live-probes subscription auth in preflight (fast-fail on a bad/expired token), and publishes the site into `website:/docs` — the folder GitHub Pages serves — with rebase+retry. Per-run brakes (`MAX_ARTICLES_PER_RUN=1000`, `MAX_PIPELINE_MINUTES=70`) stop analysis early enough that the export/publish steps always beat the 90-minute step timeout. Requires the `CLAUDE_CODE_OAUTH_TOKEN` repository secret.
+- **Backlog draining**: `.github/workflows/backlog-processor.yml` ("Backlog Analyzer") runs crawl-free `ANALYZE_ONLY` chunks (~1,500 articles) at 03:00/13:00 UTC and re-triggers itself via `workflow_dispatch` (bounded by a `remaining_runs` budget) while backlog remains — but stops chaining during 14:00–23:00 UTC (MST workday) or when a daily crawl is queued (GitHub keeps only one pending run per concurrency group, so a chain link would cancel it). Both workflows share the `website-publish` concurrency group so they queue instead of racing pushes to the `website` branch.
 - **Archive backfill**: `.github/workflows/backfill-archive.yml` ("Archive Backfill", manual dispatch only) recovers from crawler outages: it crawls/analyzes with a wide `MAX_ARTICLE_AGE_DAYS` window derived from a `start_date` input (so the 30-day filter doesn't exclude gap articles), self-chains like the Backlog Analyzer, and runs `scripts/regenerate_all_archives.py` to rebuild per-publication-date archive pages and the Pagefind index.
 - **Seeding published state**: every workflow runs `scripts/seed_from_website.sh` before the pipeline. CI checks out `main`, whose committed `docs/` is a stale snapshot from the old self-hosted runs, so the script restores `docs/data/*` **and the full `docs/archive/` page set** from the `website` branch. Without the archive seeding the regenerated index only lists the months committed to `main` — the failure that hid April–July 2026 while those pages were live.
+- **Manual dispatches are dry runs unless `publish=true`**: all three workflows take a boolean `publish` input (default false) that gates every push to `website` and every self-chain dispatch; scheduled runs always publish and chain links pass `publish=true`. A dry run still spends Claude quota. Use it for experiments; never test `github.event.inputs.publish` (the string `'false'` is truthy) — use `inputs.publish`.
+- **PR checks**: `.github/workflows/tests.yml` runs `pytest tests/` and `tests/wasm_smoke/` — a Node test that loads fixtures written by the pipeline's own Parquet writer into `@duckdb/duckdb-wasm@1.29.0` (the exact version `docs/analytics.html` loads) and runs every dashboard query from `docs/analytics-queries.js`. Keep dashboard SQL in that module, not inline in the page; bump the pin in `tests/wasm_smoke/package.json` together with the CDN import.
 - GitHub Actions is the only scheduler. The old self-hosted systemd/cron runner was decommissioned in July 2026 and its deployment files removed.
 
 ## Development Setup
@@ -69,7 +71,16 @@ mypy crawler/        # Type check
 ### Testing
 
 ```bash
-pytest tests/        # unit tests (analyzer batching/quota, source health, settings, editor)
+pytest tests/        # unit tests (CLI/quota, analyzer, editor, parquet store, spider, classifier, workflows)
+pytest tests/test_editor_and_themes.py::test_validate_picks_caps_and_defaults_category   # single test
+pytest tests/ -k source_health                                                          # by keyword
+```
+
+Unit tests need no Postgres or Claude CLI: `tests/conftest.py` sets a dummy `DATABASE_URL` before import, because `crawler.config.settings` instantiates the global `Settings()` at import time. CI uses Python 3.11. Root-level `test_*.py` files, if present, are untracked ad-hoc scripts, not part of the suite. `tests/test_workflows.py` asserts workflow invariants (publish guard, pinned Pagefind, `.nojekyll`).
+
+Dashboard smoke test (needs Node):
+```bash
+(cd tests/wasm_smoke && npm ci) && venv/bin/python tests/wasm_smoke/make_fixtures.py && (cd tests/wasm_smoke && node smoke.mjs)
 ```
 
 Ad-hoc test scripts are in `scripts/`:
@@ -96,8 +107,8 @@ sudo -u postgres psql -c "CREATE DATABASE ai_news_crawler; CREATE USER crawler W
 2. **Crawl**: `run_crawl_with_analysis()` spawns three spider subprocess groups (peer/r1/facilities); success requires ≥2 of 3 groups
 3. **Analyze incrementally**: `ClaudeCodeAnalyzer.batch_analyze()` processes articles while the crawl runs; `drain_unanalyzed()` catches stragglers afterwards. Analysis stops cleanly at the `max_pipeline_minutes` wall-clock deadline or the `max_articles_per_run` cap so later phases always run; `analyze_only` mode skips the crawl entirely (Backlog Analyzer). Zero analyses with pending articles fails the run, unless the stop was expected (quota, deadline, cap)
 4. **Source health**: per-group `spider_health_<group>.json` reports merge into `docs/data/source_health.json`; domains failing 7 consecutive runs are auto-disabled and listed on `docs/source-health.html`
-5. **Curate**: `EditorialCurator.curate_top_news()` ranks the top ~50 candidates (last 7 days, by composite impact score) and has Claude pick ≤10 Top News stories with editorial notes and impact categories; snapshot saved to `docs/data/top_news.json` so the tab survives empty runs
-6. **Snapshot**: `ParquetStore.export_from_postgres()` writes `docs/data/articles.parquet` (editorial picks stamped on), plus `export_themes_daily()` → `themes_daily.parquet` for the dashboard
+5. **Curate**: `EditorialCurator.curate_top_news()` ranks the top ~50 candidates (last 7 days, by composite impact score) and has Claude pick ≤10 Top News stories with editorial notes and impact categories; snapshot saved to `docs/data/top_news.json` so the tab survives empty runs. Curation runs once *before* analysis (on already-analyzed articles) so a quota-exhausting analysis phase can't leave the run without picks, and is retried afterwards only if new AI articles were analyzed
+6. **Snapshot**: `ParquetStore.export_from_postgres()` writes `docs/data/articles.parquet` (editorial picks stamped on; latest analysis per article chosen with a `row_number()` window — a correlated `IN … LIMIT 1` subquery here once took 46–84 min and caused most run timeouts, so keep it set-based), plus `export_themes_daily()` → `themes_daily.parquet` for the dashboard
 7. **Export**: `LocalExporter.export_all()` writes JSON/CSV/HTML/TXT to `output/`
 8. **Website**: `HTMLReportGenerator` renders the static site to both `output/` and `docs/`; `_heal_archive_pages()` fills in day pages for any date that has stored articles but no page (the archive index is a scan of `docs/archive/*.html`, so a missing page = an invisible day); per-article search stubs are indexed with the `pagefind` CLI into `docs/pagefind/`
 9. **Notify**: optional Slack/email daily reports
@@ -169,8 +180,5 @@ Unique constraint on articles: `(url_id, content_hash)` enables detecting conten
 ## Output Directories
 
 - `output/` — local output (gitignored): results JSON, CSV exports, HTML reports, per-group `spider_health_*.json`
+- `docs/` on `main` is the template copied over `website:docs/` on every run (`cp -r docs/*`), so hand-maintained pages like `analytics.html` are edited on `main`. But `main`'s `docs/data/*` and generated pages are stale — the live data lives only on `origin/website` (read it with `git show origin/website:docs/data/<file>`); CI seeds `docs/data/` from there before each run.
 - `docs/` — GitHub Pages (committed to `website` branch): `index.html`, `analytics.html`, `how_it_works.html`, `source-health.html`, `archive/`, `pagefind/` (search index), `data/` (`articles.parquet`, `themes_daily.parquet`, `top_news.json`, `source_health.json`, `discovered_feeds.json`)
-
-## Custom Agents
-
-`.claude/agents/url-verifier.md` — validates URLs from university news sources before content extraction.

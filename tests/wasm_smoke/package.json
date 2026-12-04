@@ -1,0 +1,12 @@
+{
+  "name": "analytics-wasm-smoke",
+  "private": true,
+  "description": "Runs every SQL query docs/analytics.html issues against freshly written Parquet fixtures in the exact duckdb-wasm build the page loads from the CDN.",
+  "type": "module",
+  "scripts": {
+    "smoke": "node smoke.mjs"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "1.29.0"
+  }
+}

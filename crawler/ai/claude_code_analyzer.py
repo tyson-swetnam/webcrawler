@@ -122,10 +122,12 @@ class ClaudeCodeAnalyzer:
                     )
                     return {}
                 start = datetime.utcnow()
-                self.messages_used += 1
                 try:
                     output = await run_structured_prompt(
-                        self._build_prompt(chunk), ANALYSIS_SCHEMA
+                        self._build_prompt(chunk),
+                        ANALYSIS_SCHEMA,
+                        call_type="analysis",
+                        on_attempt=self._count_message,
                     )
                 except ClaudeQuotaExhausted as e:
                     self._quota_exhausted = True
@@ -150,6 +152,10 @@ class ClaudeCodeAnalyzer:
             f"in {self.messages_used} subscription message(s)"
         )
         return results
+
+    def _count_message(self) -> None:
+        """Count one CLI invocation (retries included) against the budget."""
+        self.messages_used += 1
 
     def _build_prompt(self, chunk: List[Dict[str, Any]]) -> str:
         blocks = []

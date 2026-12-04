@@ -6,6 +6,7 @@ AI-related articles with ethical rate limiting and politeness.
 """
 
 import gzip
+from functools import lru_cache
 import scrapy
 from scrapy.linkextractors import LinkExtractor
 from scrapy.utils.sitemap import Sitemap, sitemap_urls_from_robots
@@ -19,6 +20,7 @@ import os
 import re
 
 import feedparser
+from courlan import extract_domain
 
 from crawler.config.settings import settings
 from crawler.config.scrapy_defaults import build_scrapy_settings
@@ -62,15 +64,57 @@ _NON_ARTICLE_SECTIONS = (
     r'/open-positions/', r'/avoimet-tyopaikat/', r'/lediga-jobb/',
     r'/jobs/', r'/careers/', r'/vacancies/',
 )
-NON_ARTICLE_URL_PATTERNS = tuple(
-    r'^https?://[^/]+(?:/[a-z]{2}(?:-[a-z]{2})?)?' + section
-    for section in _NON_ARTICLE_SECTIONS
+# Event listings and calendars (osaka-u.ac.jp/en/event/..., udayton.edu/calendar/...)
+_EVENT_SECTIONS = (r'/events?/', r'/calendars?/')
+_SECTION_PREFIX = r'^https?://[^/]+(?:/[a-z]{2}(?:-[a-z]{2})?)?'
+NON_ARTICLE_URL_PATTERNS = tuple(_SECTION_PREFIX + s for s in _NON_ARTICLE_SECTIONS)
+EVENT_URL_PATTERNS = tuple(_SECTION_PREFIX + s for s in _EVENT_SECTIONS) + (
+    # Date-stamped event/calendar entries deeper in the path
+    # (nebraska.edu/.../events/2026/12/board-of-regents-meeting)
+    r'/(?:events?|calendars?)/\d{4}/\d{2}/',
 )
 _NON_ARTICLE_URL_RES = [re.compile(p, re.IGNORECASE) for p in NON_ARTICLE_URL_PATTERNS]
+_EVENT_URL_RES = [re.compile(p, re.IGNORECASE) for p in EVENT_URL_PATTERNS]
+# Hosts that file post-event news write-ups under /events/ (attheu.utah.edu's
+# "Events" category is a news section), so the event exclusion is skipped there.
+EVENTS_AS_NEWS_HOSTS = frozenset({'attheu.utah.edu'})
+
+# WordPress-style comment feeds advertised via <link rel="alternate"> — they
+# carry reader comments, not news, so they are never worth promoting.
+_COMMENT_FEED_RE = re.compile(
+    r'/comments/feed/?(?:[?#]|$)|[?&]feed=comments-(?:rss2?|atom)\b',
+    re.IGNORECASE,
+)
 
 MAX_SITEMAP_URLS = 50        # article URLs taken per sitemap file
 MAX_SITEMAP_CHILDREN = 5     # child sitemaps followed per sitemap index
 MAX_SITEMAP_DEPTH = 2        # sitemapindex recursion depth
+
+
+@lru_cache(maxsize=4096)
+def registrable_domain(url: str) -> Optional[str]:
+    """Return the registrable domain (eTLD+1) of a URL, e.g. news.mit.edu -> mit.edu.
+
+    Uses courlan's Public-Suffix-List lookup so multi-label suffixes are
+    respected (www.ox.ac.uk -> ox.ac.uk, not ac.uk). Falls back to the bare
+    hostname for IPs/localhost, and None for unparseable input. Ports are
+    never included, so the result is safe for Scrapy's allowed_domains.
+    """
+    if not url:
+        return None
+    if '://' not in url:
+        url = f'http://{url}'
+    try:
+        hostname = urlparse(url).hostname
+    except ValueError:
+        return None
+    if not hostname:
+        return None
+    try:
+        domain = extract_domain(url)
+    except Exception:
+        domain = None
+    return (domain or hostname).lower()
 
 
 class UniversityNewsSpider(scrapy.Spider):
@@ -89,6 +133,9 @@ class UniversityNewsSpider(scrapy.Spider):
 
     # Shared Scrapy config (crawler/config/scrapy_defaults.py) plus
     # spider-specific handler/middleware overrides.
+    # NB: Scrapy's UserAgentMiddleware must stay enabled — it is what sends
+    # the configured USER_AGENT. It was disabled (None) until Dec 2026, so no
+    # User-Agent header went out and many newsrooms answered 403/406.
     custom_settings = {
         **build_scrapy_settings(),
 
@@ -100,7 +147,6 @@ class UniversityNewsSpider(scrapy.Spider):
 
         # Middlewares
         'DOWNLOADER_MIDDLEWARES': {
-            'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware': None,
             'scrapy.downloadermiddlewares.retry.RetryMiddleware': 90,
             'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware': 810,
         }
@@ -112,6 +158,10 @@ class UniversityNewsSpider(scrapy.Spider):
 
         # Lazy database session initialization (initialized on first access)
         self._db = None
+
+        # Per-instance list (the class attribute would be shared and mutated
+        # across spider instances)
+        self.allowed_domains = []
 
         # Initialize content extractor
         self.content_extractor = ContentExtractor()
@@ -236,13 +286,8 @@ class UniversityNewsSpider(scrapy.Spider):
                     continue
 
                 sources.append(univ)
-                # Add domain to allowed_domains
-                if domain not in self.allowed_domains:
-                    self.allowed_domains.append(domain)
-                for sitemap_url in univ.get('sitemaps') or []:
-                    sitemap_domain = urlparse(sitemap_url).netloc
-                    if sitemap_domain and sitemap_domain not in self.allowed_domains:
-                        self.allowed_domains.append(sitemap_domain)
+
+            self._allow_source_domains(sources)
 
             logger.info(
                 f"Loaded {len(sources)} university source entries "
@@ -253,6 +298,49 @@ class UniversityNewsSpider(scrapy.Spider):
         except Exception as e:
             logger.error(f"Failed to load university sources: {e}")
             return []
+
+    def _allow_domain_of(self, url: str) -> None:
+        """Add the registrable domain of `url` to allowed_domains."""
+        domain = registrable_domain(url)
+        if domain and domain not in self.allowed_domains:
+            self.allowed_domains.append(domain)
+
+    def _allow_source_domains(self, sources: list) -> None:
+        """Populate allowed_domains from the loaded sources.
+
+        Allow by registrable domain (eTLD+1), so redirects/links to sibling
+        subdomains of the same institution (www.mit.edu/news -> news.mit.edu)
+        are not silently dropped as offsite. Health tracking stays keyed on
+        the exact netloc.
+
+        Exception: a registrable domain shared by several institutions
+        (nasa.gov hosts Goddard, Glenn, Ames...; energy.gov hosts several DOE
+        sites) keeps exact-host allowlisting. Widening those would admit
+        agency-wide hosts (science.nasa.gov, www.energy.gov) that the name
+        mapper deliberately leaves unmapped, so their stories would be stored
+        under ad-hoc names and fall into the default R1 tab.
+        """
+        owners: dict = {}
+        source_urls = []
+        for univ in sources:
+            name = univ.get('name') or univ.get('news_url')
+            for allowed_url in [univ.get('news_url'), *(univ.get('sitemaps') or [])]:
+                if not allowed_url:
+                    continue
+                source_urls.append(allowed_url)
+                domain = registrable_domain(allowed_url)
+                if domain:
+                    owners.setdefault(domain, set()).add(name)
+
+        for allowed_url in source_urls:
+            domain = registrable_domain(allowed_url)
+            if not domain:
+                continue
+            if len(owners.get(domain, ())) > 1:
+                host = urlparse(allowed_url if '://' in allowed_url else f'http://{allowed_url}').hostname
+                domain = (host or domain).lower()
+            if domain not in self.allowed_domains:
+                self.allowed_domains.append(domain)
 
     async def start(self):
         """Scrapy >= 2.13 entry point.
@@ -374,6 +462,8 @@ class UniversityNewsSpider(scrapy.Spider):
                 loc = entry.get('loc')
                 if not loc:
                     continue
+                # Some CMSes emit relative locs (uio.no: /sitemap-www.uio.no-2.xml)
+                loc = response.urljoin(loc.strip())
                 lastmod = self._parse_lastmod(entry.get('lastmod'))
                 if lastmod and lastmod < age_limit:
                     continue
@@ -394,7 +484,10 @@ class UniversityNewsSpider(scrapy.Spider):
         entries.sort(key=lambda e: e.get('lastmod') or '', reverse=True)
         for entry in entries:
             loc = entry.get('loc')
-            if not loc or self._is_non_article_url(loc):
+            if not loc:
+                continue
+            loc = response.urljoin(loc.strip())
+            if self._is_non_article_url(loc):
                 continue
 
             lastmod = self._parse_lastmod(entry.get('lastmod'))
@@ -525,10 +618,9 @@ class UniversityNewsSpider(scrapy.Spider):
                 self.db.rollback()
 
             # Dynamically add article domain to allowed_domains
-            domain = urlparse(link).netloc
-            if domain and domain not in self.allowed_domains:
-                self.allowed_domains.append(domain)
-                self.logger.debug(f"Added domain from feed entry: {domain}")
+            # (NB: Scrapy compiles the offsite regex at spider_opened, so this
+            # has no effect on the running crawl's offsite filtering.)
+            self._allow_domain_of(link)
 
             yield scrapy.Request(
                 link,
@@ -567,7 +659,7 @@ class UniversityNewsSpider(scrapy.Spider):
             'link[rel="alternate"][type*="atom"]::attr(href)'
         ).getall():
             feed_url = response.urljoin(href)
-            if feed_url in self.discovered_feeds:
+            if feed_url in self.discovered_feeds or self._is_comment_feed(feed_url):
                 continue
             self.discovered_feeds[feed_url] = response.url
             self.stats['feeds_discovered'] += 1
@@ -913,12 +1005,21 @@ class UniversityNewsSpider(scrapy.Spider):
         return False
 
     @staticmethod
+    def _is_comment_feed(url: str) -> bool:
+        """True for comment feeds (/comments/feed/, ?feed=comments-rss2)."""
+        return bool(_COMMENT_FEED_RE.search(url or ''))
+
+    @staticmethod
     def _is_non_article_url(url: str) -> bool:
         """Check whether a URL points at a listing page or a non-news section
         (staff directory, service catalog, job board, ...) by URL alone."""
         for rx in _NON_ARTICLE_URL_RES:
             if rx.search(url):
                 return True
+        if (urlparse(url).hostname or '').lower() not in EVENTS_AS_NEWS_HOSTS:
+            for rx in _EVENT_URL_RES:
+                if rx.search(url):
+                    return True
 
         # Listing/navigation URL shapes
         url_navigation_patterns = [
@@ -1033,6 +1134,12 @@ class UniversityNewsSpider(scrapy.Spider):
                 if os.path.exists(feeds_path):
                     with open(feeds_path) as f:
                         existing = json.load(f)
+                # Prune comment feeds recorded before they were filtered
+                # (the file is now seeded from the website branch each run).
+                existing = {
+                    url: info for url, info in existing.items()
+                    if not self._is_comment_feed(url)
+                }
                 for feed_url, found_on in self.discovered_feeds.items():
                     existing.setdefault(feed_url, {
                         'found_on': found_on,

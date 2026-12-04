@@ -1,12 +1,23 @@
 name: Daily AI News Crawler
 
 on:
-  # Run daily at 07:00 PST (15:00 UTC)
+  # Run daily at 08:00 UTC (01:00 MST). Kept out of the owner's working
+  # hours so the run doesn't eat the interactive Claude Max usage window
+  # (the old 15:00 UTC slot landed at 8 AM MST every morning).
   schedule:
-    - cron: '0 15 * * *'
+    - cron: '0 8 * * *'
 
-  # Allow manual triggering
+  # Manual triggering. Dispatches are DRY RUNS unless publish=true: the full
+  # pipeline still runs (and still spends subscription quota), but nothing
+  # is pushed to the website branch, so the analysis results are discarded.
+  # Scheduled runs always publish.
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Push the generated site + parquet snapshot to the website branch. Default false = dry run: still spends Claude quota, but results are discarded.'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -57,9 +68,10 @@ jobs:
 
       - name: Install Pagefind and Claude Code CLI
         run: |
-          # Claude Code is pinned so a CLI release can't silently change the
-          # headless JSON contract mid-schedule; bump deliberately.
-          npm install -g pagefind@latest @anthropic-ai/claude-code@2.1.211
+          # Both are pinned so a release can't silently change behavior
+          # mid-schedule (Claude Code: the headless JSON contract; Pagefind:
+          # the index format the archive search UI loads). Bump deliberately.
+          npm install -g pagefind@1.6.0 @anthropic-ai/claude-code@2.1.211
           claude --version
 
       - name: Preflight Claude subscription auth
@@ -88,6 +100,11 @@ jobs:
       - name: Seed published state from website branch
         run: bash scripts/seed_from_website.sh
 
+      # main still commits a stale July docs/pagefind; drop it so the publish
+      # step only ever ships an index this run actually built.
+      - name: Clear stale committed search index
+        run: rm -rf docs/pagefind
+
       - name: Run crawler
         timeout-minutes: 90
         env:
@@ -115,7 +132,12 @@ jobs:
           python -m crawler
         continue-on-error: false
 
+      # Publish steps run on schedule, or on dispatch with publish=true.
+      # (`inputs.publish` is empty on schedule events, and a real boolean on
+      # workflow_dispatch — never test github.event.inputs.publish, which is
+      # the string 'false' and therefore truthy.)
       - name: Checkout website branch
+        if: github.event_name == 'schedule' || inputs.publish
         uses: actions/checkout@v4
         with:
           ref: website
@@ -123,21 +145,32 @@ jobs:
           token: ${{ github.token }}
 
       - name: Copy HTML output to website branch
+        if: github.event_name == 'schedule' || inputs.publish
         run: |
           # GitHub Pages serves the website branch's /docs folder. The old
           # copy flattened docs/* to the branch ROOT, so green CI runs never
           # updated the live site (it kept serving the last systemd publish
           # from docs/). Mirror the generated site into docs/ where Pages
           # actually looks.
+          mkdir -p website-deploy/docs
+          # Pagefind chunk files are content-hashed and a plain cp never
+          # deletes superseded ones (the deployed index had grown to ~20k
+          # orphaned files), so replace it wholesale — but only when
+          # this run built a fresh one (pagefind is non-fatal in the
+          # pipeline; on failure keep serving the last good index). Not
+          # rsync --delete on all of docs/: backlog runs don't regenerate
+          # source-health.html / discovered_feeds.json, which must survive.
+          if [ -f docs/pagefind/pagefind-entry.json ]; then
+            rm -rf website-deploy/docs/pagefind
+          else
+            echo "::warning::No fresh Pagefind index built this run; keeping the deployed one"
+          fi
           if [ -d docs ]; then
-            mkdir -p website-deploy/docs
-            cp -r docs/* website-deploy/docs/
+            cp -R docs/* website-deploy/docs/
           fi
-          # Also copy output/ files if they exist (diagnostics; not served)
-          if [ -d output ]; then
-            mkdir -p website-deploy/output
-            cp -r output/* website-deploy/output/ 2>/dev/null || true
-          fi
+          # Disable the Jekyll build on Pages (the site is fully static). The
+          # glob above skips dotfiles, so create it explicitly.
+          touch website-deploy/docs/.nojekyll
 
           # Create a simple README for the website branch
           cat > website-deploy/README.md << EOF
@@ -164,10 +197,11 @@ jobs:
           - **Crawler:** Python + Scrapy
           - **AI Analysis:** Claude (via Claude Code CLI, Max subscription)
           - **Deployment:** GitHub Actions + GitHub Pages
-          - **Update Schedule:** Daily at 07:00 PST
+          - **Update Schedule:** Daily at 08:00 UTC
           EOF
 
       - name: Commit and push to website branch
+        if: github.event_name == 'schedule' || inputs.publish
         working-directory: ./website-deploy
         run: |
           git config user.name "GitHub Actions Bot"
@@ -216,8 +250,14 @@ jobs:
           if-no-files-found: ignore
 
       - name: Summary
+        env:
+          PUBLISHED: ${{ github.event_name == 'schedule' || inputs.publish }}
         run: |
           echo "✅ Crawler completed successfully"
           echo "📊 HTML files generated in output/"
-          echo "🌐 Website branch updated"
-          echo "🔗 Live at: https://tyson-swetnam.github.io/webcrawler"
+          if [ "$PUBLISHED" = "true" ]; then
+            echo "🌐 Website branch updated"
+            echo "🔗 Live at: https://tyson-swetnam.github.io/webcrawler"
+          else
+            echo "🧪 Dry run (workflow_dispatch without publish=true): website branch NOT updated"
+          fi

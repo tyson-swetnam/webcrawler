@@ -3,18 +3,32 @@ University Classifier - Categorizes universities into Peer, R1, HPC, National La
 """
 import json
 from pathlib import Path
-from typing import Set, Tuple
+from typing import Dict, Optional, Set, Tuple
+from urllib.parse import urlparse
+
+from crawler.utils.university_name_mapper import (
+    UniversityNameMapper,
+    normalize_hostname,
+    registrable_domain,
+)
+
+CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
 
 
 class UniversityClassifier:
     """Classifies universities and facilities into five categories for HTML display"""
 
-    def __init__(self):
+    def __init__(self, config_dir: Optional[Path] = None):
+        # Anchored on this file, not the CWD, so callers outside the repo
+        # root (tests, scripts) don't silently get empty sets.
+        self.config_dir = Path(config_dir) if config_dir else CONFIG_DIR
         self.peer_institutions = self._load_peer_institutions()
         self.r1_institutions = self._load_r1_institutions()
         self.hpc_exact, self.hpc_fuzzy = self._load_hpc_centers()
         self.national_labs_exact, self.national_labs_fuzzy = self._load_national_labs()
         self.global_exact, self.global_fuzzy = self._load_global_institutions()
+        self._apply_peer_aliases()
+        self._name_mapper: Optional[UniversityNameMapper] = None
 
         # Common abbreviations mapping
         self.abbreviations = {
@@ -90,7 +104,7 @@ class UniversityClassifier:
 
     def _load_peer_institutions(self) -> Set[str]:
         """Load peer institution names from peer_institutions.json"""
-        path = Path("crawler/config/peer_institutions.json")
+        path = self.config_dir / "peer_institutions.json"
         if not path.exists():
             return set()
 
@@ -98,11 +112,15 @@ class UniversityClassifier:
             data = json.load(f)
 
         universities = data.get('universities', [])
-        return {univ['name'].lower() for univ in universities}
+        names = {univ['name'].lower() for univ in universities}
+        # canonical_name is the IPEDS-style formal name ("Indiana University
+        # Bloomington"), which older rows carry as university_name.
+        names |= {univ['canonical_name'].lower() for univ in universities if univ.get('canonical_name')}
+        return names
 
     def _load_r1_institutions(self) -> Set[str]:
         """Load R1 institution names from r1_universities.json"""
-        path = Path("crawler/config/r1_universities.json")
+        path = self.config_dir / "r1_universities.json"
         if not path.exists():
             return set()
 
@@ -116,7 +134,7 @@ class UniversityClassifier:
         """Load HPC & Research Center names from major_facilities.json.
         Returns (exact_match_set, fuzzy_match_set). Short abbreviations
         are only in the exact set to prevent false substring matches."""
-        path = Path("crawler/config/major_facilities.json")
+        path = self.config_dir / "major_facilities.json"
         if not path.exists():
             return set(), set()
 
@@ -141,7 +159,7 @@ class UniversityClassifier:
         """Load national laboratory names from national_laboratories.json.
         Returns (exact_match_set, fuzzy_match_set). Short abbreviations
         are only in the exact set to prevent false substring matches."""
-        path = Path("crawler/config/national_laboratories.json")
+        path = self.config_dir / "national_laboratories.json"
         if not path.exists():
             return set(), set()
 
@@ -166,7 +184,7 @@ class UniversityClassifier:
         """Load global institution names from global_institutions.json.
         Returns (exact_match_set, fuzzy_match_set). Short abbreviations
         are only in the exact set to prevent false substring matches."""
-        path = Path("crawler/config/global_institutions.json")
+        path = self.config_dir / "global_institutions.json"
         if not path.exists():
             return set(), set()
 
@@ -186,6 +204,97 @@ class UniversityClassifier:
                 if len(abbrev) >= 5:
                     fuzzy.add(abbrev)
         return exact, fuzzy
+
+    def _load_entries(self, filename: str, key: str) -> Dict[str, Tuple[Set[str], Tuple[str, str]]]:
+        """Map each entry name (lower-cased) to (news hosts, (city, state))."""
+        path = self.config_dir / filename
+        if not path.exists():
+            return {}
+        with open(path, 'r') as f:
+            data = json.load(f)
+        entries: Dict[str, Tuple[Set[str], Tuple[str, str]]] = {}
+        for entry in data.get(key, []):
+            name = (entry.get('name') or '').lower()
+            if not name:
+                continue
+            location = entry.get('location') if isinstance(entry.get('location'), dict) else {}
+            place = ((location.get('city') or '').lower(), (location.get('state') or '').lower())
+            hosts, _ = entries.setdefault(name, (set(), place))
+            for source in entry.get('news_sources', []) or []:
+                host = normalize_hostname(urlparse(source.get('url') or '').netloc)
+                if host:
+                    hosts.add(host)
+        return entries
+
+    def _apply_peer_aliases(self) -> None:
+        """
+        Reclassify entries that are really a peer institution under another
+        name, so their stories land in the Peer tab.
+
+        r1_universities.json lists most peers again under IPEDS names
+        ("University of Massachusetts-Amherst", "Arizona State University
+        Campus Immersion") and major_facilities.json points Indiana PTI at
+        news.iu.edu; rows stored with those names come from the peer's own
+        newsroom. Rules:
+
+        - Any entry whose news hosts are *all* exact peer news hosts is an
+          alias (it has no newsroom of its own).
+        - An R1 entry whose hosts all sit under a peer's registrable domain
+          and whose (city, state) matches that peer is the same campus
+          (news.asu.edu, www.rutgers.edu, showme.missouri.edu). A different
+          campus on the same domain (IUPUI on indianapolis.iu.edu) is not.
+        - Facilities with their own host (tacc.utexas.edu, UMD ARLIS) keep
+          their category.
+
+        The documented name priority (national_lab > hpc > peer > global >
+        r1) is unchanged; only set membership moves.
+        """
+        self.peer_aliases: Set[str] = set()
+        peer_hosts: Set[str] = set()
+        peer_domains: Dict[str, Set[Tuple[str, str]]] = {}
+        for hosts, place in self._load_entries("peer_institutions.json", "universities").values():
+            peer_hosts |= hosts
+            for host in hosts:
+                domain = registrable_domain(host)
+                if domain:
+                    peer_domains.setdefault(domain, set()).add(place)
+        if not peer_hosts:
+            return
+
+        def same_campus(hosts: Set[str], place: Tuple[str, str]) -> bool:
+            if not all(place):
+                return False
+            return all(place in peer_domains.get(registrable_domain(h) or '', set()) for h in hosts)
+
+        others = [
+            ("r1_universities.json", "universities", (self.r1_institutions,), True),
+            ("major_facilities.json", "facilities", (self.hpc_exact, self.hpc_fuzzy), False),
+            ("national_laboratories.json", "facilities", (self.national_labs_exact, self.national_labs_fuzzy), False),
+            ("global_institutions.json", "universities", (self.global_exact, self.global_fuzzy), False),
+        ]
+        for filename, key, name_sets, match_campus in others:
+            for name, (hosts, place) in self._load_entries(filename, key).items():
+                if not hosts or name in self.peer_institutions:
+                    continue
+                if hosts <= peer_hosts or (match_campus and same_campus(hosts, place)):
+                    self.peer_aliases.add(name)
+                    for name_set in name_sets:
+                        name_set.discard(name)
+        self.peer_institutions |= self.peer_aliases
+
+    def _classify_hostname(self, hostname: str) -> Optional[str]:
+        """Classify a name that is really a hostname ("psu.edu", "news.iu.edu")."""
+        if self._name_mapper is None:
+            self._name_mapper = UniversityNameMapper(self.config_dir)
+        mapped = self._name_mapper.get_canonical_name(hostname)
+        if mapped and not self._looks_like_hostname(mapped):
+            return self.classify(mapped)
+        return None
+
+    @staticmethod
+    def _looks_like_hostname(name: str) -> bool:
+        name = name.strip()
+        return '.' in name and ' ' not in name and not name.endswith('.')
 
     def _normalize_name(self, name: str) -> str:
         """
@@ -245,6 +354,12 @@ class UniversityClassifier:
         if name_lower in self.r1_institutions:
             return 'r1'
 
+        # Older rows stored the bare hostname as the name ("psu.edu")
+        if self._looks_like_hostname(university_name):
+            by_host = self._classify_hostname(university_name)
+            if by_host:
+                return by_host
+
         # Fuzzy matching with normalized names
         # Uses fuzzy sets that exclude short abbreviations to prevent
         # false positives (e.g. "ida" matching "florida")
@@ -260,9 +375,14 @@ class UniversityClassifier:
                 if len(hpc) >= 5 and (normalized in hpc or hpc in normalized):
                     return 'hpc'
 
-            # Check peer institutions fuzzy
+            # Check peer institutions fuzzy. Aliases are long IPEDS-style
+            # names ("...-main campus", "...campus immersion"), so only let
+            # them match when the stored name contains the whole alias;
+            # otherwise a generic sitename like "Main Campus" would hit one.
             for peer in self.peer_institutions:
-                if normalized in peer or peer in normalized:
+                if peer in normalized or (
+                    normalized in peer and peer not in self.peer_aliases
+                ):
                     return 'peer'
 
             # Check global institutions fuzzy

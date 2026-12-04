@@ -65,7 +65,7 @@ class EditorialCurator:
 
         try:
             prompt = self._build_prompt(filtered, max_picks)
-            output = await run_structured_prompt(prompt, EDITORIAL_SCHEMA)
+            output = await run_structured_prompt(prompt, EDITORIAL_SCHEMA, call_type="editorial")
             picks = self._validate_picks(output, {c["article_id"] for c in filtered}, max_picks)
 
             logger.info(

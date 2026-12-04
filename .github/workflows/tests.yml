@@ -1,0 +1,76 @@
+name: Tests
+
+# Unit tests plus a DuckDB-WASM smoke test of the analytics dashboard, on
+# every PR and on pushes to main. Never publishes anything.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Deliberately NOT the website-publish group: PR checks must not queue
+# behind 90-minute crawls.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -c constraints.txt
+
+      - name: Run unit tests
+        run: pytest tests/ -q
+
+  analytics-wasm-smoke:
+    # Writes Parquet with the pipeline's own writer (python duckdb pinned in
+    # constraints.txt) and runs every query docs/analytics.html issues in the
+    # duckdb-wasm release the page loads from the CDN. Catches the writer
+    # drifting ahead of what the browser can read, and SQL the older wasm
+    # engine rejects.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -c constraints.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: tests/wasm_smoke/package-lock.json
+
+      - name: Install pinned duckdb-wasm
+        working-directory: tests/wasm_smoke
+        run: npm ci --no-audit --no-fund
+
+      - name: Write Parquet fixtures
+        run: python tests/wasm_smoke/make_fixtures.py
+
+      - name: Run analytics queries in duckdb-wasm
+        working-directory: tests/wasm_smoke
+        run: node smoke.mjs
