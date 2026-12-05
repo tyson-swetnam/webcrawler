@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-05T08:12:43",
+  "generated_at": "2026-12-05T13:03:58",
   "picks": [
     {
       "rank": 1,
       "article_id": 87840,
-      "editorial_note": "DOE Under Secretary Dar\u00edo Gil's remarks on the Genesis Mission reveal a sweeping federal push to use AI to accelerate energy, science, and national-security research across 33 institutions \u2014 a rare case of a university story doubling as a national AI policy signal.",
+      "editorial_note": "DOE Under Secretary Dar\u00edo Gil's remarks at MIT frame the federal government's Genesis Mission as a sweeping national push to use AI for scientific discovery across energy and security domains \u2014 a rare direct signal of top-level policy alignment between the US government and university AI research.",
       "impact_category": "Policy Impact",
       "title": "At MIT, Dar\u00edo Gil SM \u201900, PhD \u201903 says, \u201cwe are in the middle of a computing revolution\u201d",
       "url": "https://news.mit.edu/2026/mit-dario-gil-says-we-are-middle-computing-revolution-1130",
@@ -14,7 +14,7 @@
     {
       "rank": 2,
       "article_id": 86874,
-      "editorial_note": "A $15 million NSF Expeditions award to Princeton-led researchers for next-generation brain-computer interfaces could translate directly into treatments for neurological disorders and better prosthetics \u2014 a strong science-to-impact pipeline backed by serious federal funding.",
+      "editorial_note": "A $15 million NSF Expeditions award to Princeton-led researchers for next-generation brain-computer interfaces could meaningfully advance treatment for neurological disorders and prosthetics \u2014 exactly the kind of large, multi-year federal bet that seeds a new research field.",
       "impact_category": "Major Funding",
       "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
       "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
@@ -24,7 +24,7 @@
     {
       "rank": 3,
       "article_id": 87740,
-      "editorial_note": "Cambridge's RADAR tool caught every confirmed kidney cancer case in a real-world UK screening trial, a rare instance of an AI diagnostic tool proving itself outside the lab and pointing toward earlier, more reliable cancer detection.",
+      "editorial_note": "Cambridge's RADAR tool caught every confirmed kidney cancer case in a real-world UK screening trial using scans not originally intended for cancer detection, a striking validation that could change how early kidney cancer is caught in clinical practice.",
       "impact_category": "Scientific Breakthrough",
       "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
       "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
@@ -33,18 +33,8 @@
     },
     {
       "rank": 4,
-      "article_id": 87180,
-      "editorial_note": "MIT CSAIL's CLEF model reads raw EEG signals to detect hundreds of diseases and drug effects without specialized training per condition, a foundation-model approach that could reshape how neurological and psychiatric conditions are screened.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
-      "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-03"
-    },
-    {
-      "rank": 5,
       "article_id": 86189,
-      "editorial_note": "A $22.95 million NSF-funded supercomputer, Kitsune, gives Stony Brook and University at Buffalo researchers new shared infrastructure for AI-driven science, broadening access beyond the usual top-tier compute hubs.",
+      "editorial_note": "Delivery of hardware for Kitsune, a $22.95 million NSF-funded supercomputer built jointly with the University at Buffalo, marks real infrastructure progress toward broadening access to AI and HPC research capacity in the Northeast.",
       "impact_category": "Major Funding",
       "title": "Stony Brook Receives Hardware for NSF Supercomputer, Kitsune",
       "url": "https://news.stonybrook.edu/university/stony-brook-university-receives-hardware-for-nsf-funded-supercomputer-kitsune-2/",
@@ -52,29 +42,9 @@
       "published_date": "2026-11-30"
     },
     {
-      "rank": 6,
-      "article_id": 85940,
-      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform merges AI with next-gen wireless research to test self-optimizing 6G networks, a notable academia-industry bet on AI-native telecom infrastructure.",
-      "impact_category": "Strategic Partnership",
-      "title": "Northeastern and NVIDIA to launch AI-native 6G research platform",
-      "url": "https://news.northeastern.edu/2026/12/01/nvidia-wireless-data-center-6g/",
-      "university": "Northeastern University",
-      "published_date": "2026-12-01"
-    },
-    {
-      "rank": 7,
-      "article_id": 86631,
-      "editorial_note": "HKUST becoming HSBC's anchor academic partner for its new AI & Emerging Technology Institute signals major banks are formalizing deep academic pipelines for AI in finance, cybersecurity, and risk.",
-      "impact_category": "Strategic Partnership",
-      "title": "Shaping the Future of Finance: HKUST and HSBC Partner on AI and Emerging Tech",
-      "url": "https://hkust.edu.hk/boundless/article/shaping-future-finance-hkust-and-hsbc-partner-ai-and-emerging-tech",
-      "university": "Hong Kong Univ. of Science and Technology",
-      "published_date": "2026-11-30"
-    },
-    {
-      "rank": 8,
+      "rank": 5,
       "article_id": 85613,
-      "editorial_note": "A $25 million Lilly Endowment grant funds a systemwide, three-year AI and critical-thinking strategy across all of Purdue \u2014 a large, structural bet on preparing an entire university population for an AI-saturated workforce.",
+      "editorial_note": "A $25 million Lilly Endowment grant to Purdue for a systemwide AI and critical-thinking strategy is a major philanthropic bet on reshaping how an entire university approaches AI in education.",
       "impact_category": "Major Funding",
       "title": "Lilly Endowment awards Purdue $25M to advance AI and critical thinking efforts across campus",
       "url": "https://www.purdue.edu/newsroom/2026/Q4/lilly-endowment-awards-purdue-25m-to-advance-ai-and-critical-thinking-efforts-across-campus/",
@@ -82,24 +52,54 @@
       "published_date": "2026-11-30"
     },
     {
-      "rank": 9,
-      "article_id": 86507,
-      "editorial_note": "Weill Cornell's NEURAL-PC system accurately flags an aggressive, hard-to-diagnose prostate cancer subtype, offering clinicians a tool to catch dangerous cases that often slip through standard diagnostics.",
+      "rank": 6,
+      "article_id": 87180,
+      "editorial_note": "MIT CSAIL's CLEF model reads raw EEG signals to detect hundreds of diseases and drug effects without specialized training per condition, a foundation-model approach that could generalize diagnostic neurology far beyond today's narrow, disease-specific tools.",
       "impact_category": "Scientific Breakthrough",
-      "title": "AI Model Accurately Identifies Aggressive Prostate Cancer Subtype",
-      "url": "https://news.weill.cornell.edu/news/2026/12/ai-model-accurately-identifies-aggressive-prostate-cancer-subtype",
-      "university": "Weill Medical College of Cornell University",
-      "published_date": "2026-12-02"
+      "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
+      "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-03"
+    },
+    {
+      "rank": 7,
+      "article_id": 85940,
+      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform merges AI with next-generation 6G wireless research, positioning academia-industry collaboration at the center of telecom's next technology cycle.",
+      "impact_category": "Strategic Partnership",
+      "title": "Northeastern and NVIDIA to launch AI-native 6G research platform",
+      "url": "https://news.northeastern.edu/2026/12/01/nvidia-wireless-data-center-6g/",
+      "university": "Northeastern University",
+      "published_date": "2026-12-01"
+    },
+    {
+      "rank": 8,
+      "article_id": 86631,
+      "editorial_note": "HSBC naming HKUST as the anchor academic partner for its new AI & Emerging Technology Institute is a significant vote of confidence from a major global bank, tying serious industry resources to university AI research in finance and cybersecurity.",
+      "impact_category": "Strategic Partnership",
+      "title": "Shaping the Future of Finance: HKUST and HSBC Partner on AI and Emerging Tech",
+      "url": "https://hkust.edu.hk/boundless/article/shaping-future-finance-hkust-and-hsbc-partner-ai-and-emerging-tech",
+      "university": "Hong Kong Univ. of Science and Technology",
+      "published_date": "2026-11-30"
+    },
+    {
+      "rank": 9,
+      "article_id": 87874,
+      "editorial_note": "MIT CSAIL and Carnegie Mellon's 'Workspace Models' give robots a new memory architecture to recall relevant environmental details, a building-block advance for making vision-language-model-driven robots more capable in real, unstructured environments.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "A new form of memory helps robots learn complex skills",
+      "url": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-01"
     },
     {
       "rank": 10,
-      "article_id": 85765,
-      "editorial_note": "UMass Amherst's CircumVolve uses LLM agents to automatically reverse-engineer nation-state internet censorship and generate workarounds faster than human researchers, a novel application with direct implications for global information access and digital-rights policy.",
-      "impact_category": "Policy Impact",
-      "title": "Researchers Use AI to Outsmart Nation-State Internet Censorship | UMass Amherst",
-      "url": "https://www.umass.edu/news/article/researchers-use-ai-outsmart-nation-state-internet-censorship",
-      "university": "University of Massachusetts-Amherst",
-      "published_date": "2026-11-30"
+      "article_id": 87745,
+      "editorial_note": "Cambridge-led AI analysis of frozen museum bat specimens uncovered 16 previously unknown coronavirus variants, demonstrating how AI-driven sequence analysis of archival biological collections can strengthen pandemic surveillance before outbreaks occur.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI points researchers to novel coronaviruses in museum\u2019s frozen bats",
+      "url": "https://www.cam.ac.uk/research/news/ai-points-researchers-to-novel-coronaviruses-in-museums-frozen-bats",
+      "university": "University of Cambridge",
+      "published_date": "2026-12-04"
     }
   ]
 }
