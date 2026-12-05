@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-05T03:13:58",
+  "generated_at": "2026-12-05T08:12:43",
   "picks": [
     {
       "rank": 1,
       "article_id": 87840,
-      "editorial_note": "DOE Under Secretary Dar\u00edo Gil's remarks at MIT spotlight the Genesis Mission, a national initiative spanning 33 institutions that uses AI to accelerate energy, science, and national-security breakthroughs \u2014 a signal of how deeply AI is now embedded in federal science policy.",
+      "editorial_note": "DOE Under Secretary Dar\u00edo Gil's remarks on the Genesis Mission reveal a sweeping federal push to use AI to accelerate energy, science, and national-security research across 33 institutions \u2014 a rare case of a university story doubling as a national AI policy signal.",
       "impact_category": "Policy Impact",
       "title": "At MIT, Dar\u00edo Gil SM \u201900, PhD \u201903 says, \u201cwe are in the middle of a computing revolution\u201d",
       "url": "https://news.mit.edu/2026/mit-dario-gil-says-we-are-middle-computing-revolution-1130",
@@ -13,18 +13,8 @@
     },
     {
       "rank": 2,
-      "article_id": 87740,
-      "editorial_note": "Cambridge's RADAR tool correctly flagged every confirmed kidney cancer case in a real-world UK screening trial, a rare example of an AI diagnostic clearing the bar of actual clinical deployment rather than a retrospective study.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
-      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
-      "university": "University of Cambridge",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 3,
       "article_id": 86874,
-      "editorial_note": "A $15M NSF Expeditions award gives Princeton-led researchers multi-year backing to push brain-computer interfaces toward treating neurological disorders and improving prosthetics \u2014 a major federal bet on a technically hard, high-impact area.",
+      "editorial_note": "A $15 million NSF Expeditions award to Princeton-led researchers for next-generation brain-computer interfaces could translate directly into treatments for neurological disorders and better prosthetics \u2014 a strong science-to-impact pipeline backed by serious federal funding.",
       "impact_category": "Major Funding",
       "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
       "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
@@ -32,29 +22,19 @@
       "published_date": "2026-12-04"
     },
     {
+      "rank": 3,
+      "article_id": 87740,
+      "editorial_note": "Cambridge's RADAR tool caught every confirmed kidney cancer case in a real-world UK screening trial, a rare instance of an AI diagnostic tool proving itself outside the lab and pointing toward earlier, more reliable cancer detection.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
+      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
+      "university": "University of Cambridge",
+      "published_date": "2026-12-04"
+    },
+    {
       "rank": 4,
-      "article_id": 86189,
-      "editorial_note": "Delivery of hardware for Kitsune, the $22.95M NSF-funded supercomputer built with the University at Buffalo, expands the national research-computing base that AI-driven science increasingly depends on.",
-      "impact_category": "Major Funding",
-      "title": "Stony Brook Receives Hardware for NSF Supercomputer, Kitsune",
-      "url": "https://news.stonybrook.edu/university/stony-brook-university-receives-hardware-for-nsf-funded-supercomputer-kitsune-2/",
-      "university": "Stony Brook University",
-      "published_date": "2026-11-30"
-    },
-    {
-      "rank": 5,
-      "article_id": 85613,
-      "editorial_note": "Lilly Endowment's $25M grant to Purdue for a systemwide AI and critical-thinking strategy is one of the largest single philanthropic bets on AI in higher education this week.",
-      "impact_category": "Major Funding",
-      "title": "Lilly Endowment awards Purdue $25M to advance AI and critical thinking efforts across campus",
-      "url": "https://www.purdue.edu/newsroom/2026/Q4/lilly-endowment-awards-purdue-25m-to-advance-ai-and-critical-thinking-efforts-across-campus/",
-      "university": "Purdue University-Main Campus",
-      "published_date": "2026-11-30"
-    },
-    {
-      "rank": 6,
       "article_id": 87180,
-      "editorial_note": "MIT's CLEF foundation model reads raw EEG signals to detect hundreds of diseases and drug effects without specialized labels, a step toward foundation models that generalize across neurological diagnostics.",
+      "editorial_note": "MIT CSAIL's CLEF model reads raw EEG signals to detect hundreds of diseases and drug effects without specialized training per condition, a foundation-model approach that could reshape how neurological and psychiatric conditions are screened.",
       "impact_category": "Scientific Breakthrough",
       "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
       "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
@@ -62,9 +42,29 @@
       "published_date": "2026-12-03"
     },
     {
+      "rank": 5,
+      "article_id": 86189,
+      "editorial_note": "A $22.95 million NSF-funded supercomputer, Kitsune, gives Stony Brook and University at Buffalo researchers new shared infrastructure for AI-driven science, broadening access beyond the usual top-tier compute hubs.",
+      "impact_category": "Major Funding",
+      "title": "Stony Brook Receives Hardware for NSF Supercomputer, Kitsune",
+      "url": "https://news.stonybrook.edu/university/stony-brook-university-receives-hardware-for-nsf-funded-supercomputer-kitsune-2/",
+      "university": "Stony Brook University",
+      "published_date": "2026-11-30"
+    },
+    {
+      "rank": 6,
+      "article_id": 85940,
+      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform merges AI with next-gen wireless research to test self-optimizing 6G networks, a notable academia-industry bet on AI-native telecom infrastructure.",
+      "impact_category": "Strategic Partnership",
+      "title": "Northeastern and NVIDIA to launch AI-native 6G research platform",
+      "url": "https://news.northeastern.edu/2026/12/01/nvidia-wireless-data-center-6g/",
+      "university": "Northeastern University",
+      "published_date": "2026-12-01"
+    },
+    {
       "rank": 7,
       "article_id": 86631,
-      "editorial_note": "HKUST becoming HSBC's anchor academic partner for its new AI & Emerging Technology Institute ties a major global bank directly to university AI research on finance and cybersecurity applications.",
+      "editorial_note": "HKUST becoming HSBC's anchor academic partner for its new AI & Emerging Technology Institute signals major banks are formalizing deep academic pipelines for AI in finance, cybersecurity, and risk.",
       "impact_category": "Strategic Partnership",
       "title": "Shaping the Future of Finance: HKUST and HSBC Partner on AI and Emerging Tech",
       "url": "https://hkust.edu.hk/boundless/article/shaping-future-finance-hkust-and-hsbc-partner-ai-and-emerging-tech",
@@ -73,28 +73,28 @@
     },
     {
       "rank": 8,
-      "article_id": 85940,
-      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform merges AI with next-generation 6G wireless research, positioning university infrastructure at the center of a major industry push into AI-native networking.",
-      "impact_category": "Strategic Partnership",
-      "title": "Northeastern and NVIDIA to launch AI-native 6G research platform",
-      "url": "https://news.northeastern.edu/2026/12/01/nvidia-wireless-data-center-6g/",
-      "university": "Northeastern University",
-      "published_date": "2026-12-01"
+      "article_id": 85613,
+      "editorial_note": "A $25 million Lilly Endowment grant funds a systemwide, three-year AI and critical-thinking strategy across all of Purdue \u2014 a large, structural bet on preparing an entire university population for an AI-saturated workforce.",
+      "impact_category": "Major Funding",
+      "title": "Lilly Endowment awards Purdue $25M to advance AI and critical thinking efforts across campus",
+      "url": "https://www.purdue.edu/newsroom/2026/Q4/lilly-endowment-awards-purdue-25m-to-advance-ai-and-critical-thinking-efforts-across-campus/",
+      "university": "Purdue University-Main Campus",
+      "published_date": "2026-11-30"
     },
     {
       "rank": 9,
-      "article_id": 87921,
-      "editorial_note": "An MIT Jameel Clinic and Kaiser Permanente model trained on over 400,000 pregnancies to flag complication risk shows AI's potential to meaningfully move the needle on maternal health outcomes at scale.",
+      "article_id": 86507,
+      "editorial_note": "Weill Cornell's NEURAL-PC system accurately flags an aggressive, hard-to-diagnose prostate cancer subtype, offering clinicians a tool to catch dangerous cases that often slip through standard diagnostics.",
       "impact_category": "Scientific Breakthrough",
-      "title": "Could AI be used to predict pregnancy complications?",
-      "url": "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-03"
+      "title": "AI Model Accurately Identifies Aggressive Prostate Cancer Subtype",
+      "url": "https://news.weill.cornell.edu/news/2026/12/ai-model-accurately-identifies-aggressive-prostate-cancer-subtype",
+      "university": "Weill Medical College of Cornell University",
+      "published_date": "2026-12-02"
     },
     {
       "rank": 10,
       "article_id": 85765,
-      "editorial_note": "UMass Amherst's CircumVolve uses LLM agents to automatically reverse-engineer nation-state internet censorship and generate workarounds faster than human researchers, with direct implications for global internet freedom policy.",
+      "editorial_note": "UMass Amherst's CircumVolve uses LLM agents to automatically reverse-engineer nation-state internet censorship and generate workarounds faster than human researchers, a novel application with direct implications for global information access and digital-rights policy.",
       "impact_category": "Policy Impact",
       "title": "Researchers Use AI to Outsmart Nation-State Internet Censorship | UMass Amherst",
       "url": "https://www.umass.edu/news/article/researchers-use-ai-outsmart-nation-state-internet-censorship",
