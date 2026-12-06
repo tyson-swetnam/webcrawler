@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-05T13:03:58",
+  "generated_at": "2026-12-06T03:14:53",
   "picks": [
     {
       "rank": 1,
       "article_id": 87840,
-      "editorial_note": "DOE Under Secretary Dar\u00edo Gil's remarks at MIT frame the federal government's Genesis Mission as a sweeping national push to use AI for scientific discovery across energy and security domains \u2014 a rare direct signal of top-level policy alignment between the US government and university AI research.",
-      "impact_category": "Policy Impact",
+      "editorial_note": "DOE Under Secretary Dar\u00edo Gil's remarks at MIT frame the federal Genesis Mission \u2014 a 33+ institution national initiative deploying AI across energy, science, and security \u2014 as a core U.S. strategic priority, with major funding and multi-agency partnership implications.",
+      "impact_category": "Major Funding",
       "title": "At MIT, Dar\u00edo Gil SM \u201900, PhD \u201903 says, \u201cwe are in the middle of a computing revolution\u201d",
       "url": "https://news.mit.edu/2026/mit-dario-gil-says-we-are-middle-computing-revolution-1130",
       "university": "Massachusetts Institute of Technology",
@@ -14,7 +14,7 @@
     {
       "rank": 2,
       "article_id": 86874,
-      "editorial_note": "A $15 million NSF Expeditions award to Princeton-led researchers for next-generation brain-computer interfaces could meaningfully advance treatment for neurological disorders and prosthetics \u2014 exactly the kind of large, multi-year federal bet that seeds a new research field.",
+      "editorial_note": "A $15M NSF Expeditions grant to Princeton-led researchers for next-generation brain-computer interfaces could translate directly into treatments for neurological disorders and improved prosthetics, representing a significant federal bet on a high-impact research area.",
       "impact_category": "Major Funding",
       "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
       "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
@@ -23,18 +23,8 @@
     },
     {
       "rank": 3,
-      "article_id": 87740,
-      "editorial_note": "Cambridge's RADAR tool caught every confirmed kidney cancer case in a real-world UK screening trial using scans not originally intended for cancer detection, a striking validation that could change how early kidney cancer is caught in clinical practice.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
-      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
-      "university": "University of Cambridge",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 4,
       "article_id": 86189,
-      "editorial_note": "Delivery of hardware for Kitsune, a $22.95 million NSF-funded supercomputer built jointly with the University at Buffalo, marks real infrastructure progress toward broadening access to AI and HPC research capacity in the Northeast.",
+      "editorial_note": "The $22.95M NSF-funded Kitsune supercomputer, delivered to Stony Brook and University at Buffalo, expands national AI research infrastructure access beyond traditional elite computing hubs.",
       "impact_category": "Major Funding",
       "title": "Stony Brook Receives Hardware for NSF Supercomputer, Kitsune",
       "url": "https://news.stonybrook.edu/university/stony-brook-university-receives-hardware-for-nsf-funded-supercomputer-kitsune-2/",
@@ -42,9 +32,9 @@
       "published_date": "2026-11-30"
     },
     {
-      "rank": 5,
+      "rank": 4,
       "article_id": 85613,
-      "editorial_note": "A $25 million Lilly Endowment grant to Purdue for a systemwide AI and critical-thinking strategy is a major philanthropic bet on reshaping how an entire university approaches AI in education.",
+      "editorial_note": "A $25M Lilly Endowment grant funds a systemwide, three-year AI and critical-thinking strategy at Purdue, one of the largest single philanthropic investments in AI higher-education curriculum reform this year.",
       "impact_category": "Major Funding",
       "title": "Lilly Endowment awards Purdue $25M to advance AI and critical thinking efforts across campus",
       "url": "https://www.purdue.edu/newsroom/2026/Q4/lilly-endowment-awards-purdue-25m-to-advance-ai-and-critical-thinking-efforts-across-campus/",
@@ -52,9 +42,19 @@
       "published_date": "2026-11-30"
     },
     {
+      "rank": 5,
+      "article_id": 87740,
+      "editorial_note": "Cambridge's RADAR tool correctly identified every confirmed kidney cancer case in a real-world UK screening trial using only non-contrast CT scans, a rare case of an AI diagnostic tool demonstrating perfect sensitivity outside a controlled lab setting.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
+      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
+      "university": "University of Cambridge",
+      "published_date": "2026-12-04"
+    },
+    {
       "rank": 6,
       "article_id": 87180,
-      "editorial_note": "MIT CSAIL's CLEF model reads raw EEG signals to detect hundreds of diseases and drug effects without specialized training per condition, a foundation-model approach that could generalize diagnostic neurology far beyond today's narrow, disease-specific tools.",
+      "editorial_note": "MIT's CLEF foundation model reads raw EEG signals to detect hundreds of diseases and drug effects without disease-specific training, a generalizable approach that could significantly lower the cost and complexity of neurological diagnostics.",
       "impact_category": "Scientific Breakthrough",
       "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
       "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
@@ -64,7 +64,7 @@
     {
       "rank": 7,
       "article_id": 85940,
-      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform merges AI with next-generation 6G wireless research, positioning academia-industry collaboration at the center of telecom's next technology cycle.",
+      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform merges AI with 6G wireless research, positioning academia at the center of next-generation telecom infrastructure development with direct industry backing.",
       "impact_category": "Strategic Partnership",
       "title": "Northeastern and NVIDIA to launch AI-native 6G research platform",
       "url": "https://news.northeastern.edu/2026/12/01/nvidia-wireless-data-center-6g/",
@@ -74,7 +74,7 @@
     {
       "rank": 8,
       "article_id": 86631,
-      "editorial_note": "HSBC naming HKUST as the anchor academic partner for its new AI & Emerging Technology Institute is a significant vote of confidence from a major global bank, tying serious industry resources to university AI research in finance and cybersecurity.",
+      "editorial_note": "HSBC's framework agreement naming HKUST as anchor academic partner for its new AI & Emerging Technology Institute signals deepening fusion of global finance and academic AI research, particularly in Asia.",
       "impact_category": "Strategic Partnership",
       "title": "Shaping the Future of Finance: HKUST and HSBC Partner on AI and Emerging Tech",
       "url": "https://hkust.edu.hk/boundless/article/shaping-future-finance-hkust-and-hsbc-partner-ai-and-emerging-tech",
@@ -83,23 +83,23 @@
     },
     {
       "rank": 9,
-      "article_id": 87874,
-      "editorial_note": "MIT CSAIL and Carnegie Mellon's 'Workspace Models' give robots a new memory architecture to recall relevant environmental details, a building-block advance for making vision-language-model-driven robots more capable in real, unstructured environments.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "A new form of memory helps robots learn complex skills",
-      "url": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-01"
+      "article_id": 87900,
+      "editorial_note": "An $18.4M NSF renewal for Georgia Tech's AI-ALOE institute sustains a major federal investment in AI-driven adult learning and workforce education, an underexplored but high-stakes application area.",
+      "impact_category": "Major Funding",
+      "title": "Georgia State Researcher to Help Advance AI-Powered Adult Learning Through Major NSF Grant - Georgia State University News",
+      "url": "https://news.gsu.edu/2026/12/04/georgia-state-researcher-to-help-advance-ai-powered-adult-learning-through-major-nsf-grant/",
+      "university": "Georgia State University",
+      "published_date": "2026-12-04"
     },
     {
       "rank": 10,
-      "article_id": 87745,
-      "editorial_note": "Cambridge-led AI analysis of frozen museum bat specimens uncovered 16 previously unknown coronavirus variants, demonstrating how AI-driven sequence analysis of archival biological collections can strengthen pandemic surveillance before outbreaks occur.",
+      "article_id": 85944,
+      "editorial_note": "TUM's 7nm chiplet-based AI chip is described as Europe's first university-developed design at that process node, a notable milestone for European semiconductor and AI hardware autonomy amid global chip competition.",
       "impact_category": "Scientific Breakthrough",
-      "title": "AI points researchers to novel coronaviruses in museum\u2019s frozen bats",
-      "url": "https://www.cam.ac.uk/research/news/ai-points-researchers-to-novel-coronaviruses-in-museums-frozen-bats",
-      "university": "University of Cambridge",
-      "published_date": "2026-12-04"
+      "title": "Greater Technological Autonomy Through New AI Chips",
+      "url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/new-autonomous-ai-chips-deliver-several-times-the-performance",
+      "university": "Technical University of Munich",
+      "published_date": "2026-12-02"
     }
   ]
 }
