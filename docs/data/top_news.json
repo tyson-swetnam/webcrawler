@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-07T08:15:36",
+  "generated_at": "2026-12-07T13:04:16",
   "picks": [
     {
       "rank": 1,
       "article_id": 87011,
-      "editorial_note": "Nvidia CEO Jensen Huang's bipartisan congressional grilling over alleged chip smuggling to China puts US AI export-control policy squarely in the spotlight, with direct consequences for which universities and nations get access to frontier AI compute.",
+      "editorial_note": "Nvidia's CEO facing bipartisan congressional grilling over alleged illegal chip exports to China signals intensifying federal scrutiny of AI hardware export controls, with direct consequences for university and national-lab compute access.",
       "impact_category": "Policy Impact",
       "title": "Jensen Huang defends Nvidia\u2019s chip exports in contentious hearing",
       "url": "https://news.northeastern.edu/2026/12/03/nvidia-chip-smuggling-hearing/",
@@ -13,38 +13,8 @@
     },
     {
       "rank": 2,
-      "article_id": 87740,
-      "editorial_note": "Cambridge's RADAR tool caught every confirmed kidney cancer case in a real-world NHS screening trial, a rare example of an AI diagnostic clearing the bar of prospective clinical validation rather than retrospective benchmarks.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
-      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
-      "university": "University of Cambridge",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 3,
-      "article_id": 86874,
-      "editorial_note": "A $15M NSF Expeditions award is one of the largest single federal bets on brain-computer interfaces this year, positioning Princeton-led researchers to advance BCIs for neurological disorders and prosthetics.",
-      "impact_category": "Major Funding",
-      "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
-      "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
-      "university": "Princeton University",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 4,
-      "article_id": 87180,
-      "editorial_note": "MIT's CLEF model reading hundreds of diseases and drug effects directly from raw EEG signals is a notable step toward general-purpose foundation models for physiological signal data, not just images or text.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
-      "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-03"
-    },
-    {
-      "rank": 5,
       "article_id": 88242,
-      "editorial_note": "A DARPA-incubated cyber planning platform becoming a program of record at U.S. Cyber Command shows AI-enabled defense R&D successfully crossing from lab prototype to operational military infrastructure.",
+      "editorial_note": "A DARPA-developed cyber mission planning platform moving from research prototype to an operational program of record at U.S. Cyber Command is a rare, concrete example of federally-funded AI research transitioning into real national security infrastructure.",
       "impact_category": "Policy Impact",
       "title": "DARPA-developed cyber planning tech transitions to U.S. Cyber Command",
       "url": "https://www.darpa.mil/news/2026/ipto",
@@ -52,9 +22,39 @@
       "published_date": "2026-12-04"
     },
     {
+      "rank": 3,
+      "article_id": 87740,
+      "editorial_note": "An AI tool that caught every confirmed kidney cancer case in a real-world UK screening trial is a major clinical validation milestone, pointing toward AI-assisted cancer screening becoming standard practice.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
+      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
+      "university": "University of Cambridge",
+      "published_date": "2026-12-04"
+    },
+    {
+      "rank": 4,
+      "article_id": 86874,
+      "editorial_note": "A $15 million NSF Expeditions grant to Princeton-led researchers for next-generation brain-computer interfaces represents a significant federal bet on a technology with direct clinical applications for neurological disorders and prosthetics.",
+      "impact_category": "Major Funding",
+      "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
+      "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
+      "university": "Princeton University",
+      "published_date": "2026-12-04"
+    },
+    {
+      "rank": 5,
+      "article_id": 87180,
+      "editorial_note": "MIT's CLEF foundation model, which reads raw EEG signals to detect hundreds of diseases and drug effects, is a notable scientific advance from a leading AI-for-health researcher with broad diagnostic potential.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
+      "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-03"
+    },
+    {
       "rank": 6,
       "article_id": 87900,
-      "editorial_note": "An $18.4M NSF renewal keeps Georgia Tech's AI-ALOE institute as a flagship federal investment in AI-driven adult and online education at national scale.",
+      "editorial_note": "An $18.4 million NSF renewal for Georgia Tech's AI-ALOE institute underscores sustained, large-scale federal investment in AI-driven adult and online education research.",
       "impact_category": "Major Funding",
       "title": "Georgia State Researcher to Help Advance AI-Powered Adult Learning Through Major NSF Grant - Georgia State University News",
       "url": "https://news.gsu.edu/2026/12/04/georgia-state-researcher-to-help-advance-ai-powered-adult-learning-through-major-nsf-grant/",
@@ -64,7 +64,7 @@
     {
       "rank": 7,
       "article_id": 85940,
-      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform fuses AI with 6G wireless research, a strategic industry-academia pairing aimed at defining the next generation of adaptive telecom networks.",
+      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform pairs AI with next-generation 6G wireless research, a strategic industry-academia partnership that could shape future telecom infrastructure standards.",
       "impact_category": "Strategic Partnership",
       "title": "Northeastern and NVIDIA to launch AI-native 6G research platform",
       "url": "https://news.northeastern.edu/2026/12/01/nvidia-wireless-data-center-6g/",
@@ -73,32 +73,32 @@
     },
     {
       "rank": 8,
-      "article_id": 86401,
-      "editorial_note": "Stony Brook's expanded role in the DOE's Genesis Mission ties a university directly into a national initiative using AI and advanced computing to accelerate discovery in areas like extreme-scale science.",
-      "impact_category": "Strategic Partnership",
-      "title": "With Genesis Mission, SBU Expands Role in AI-Powered Discovery",
-      "url": "https://news.stonybrook.edu/university/one-year-into-genesis-mission-stony-brook-expands-its-role-in-ai-powered-scientific-discovery/",
-      "university": "Stony Brook University",
-      "published_date": "2026-12-02"
-    },
-    {
-      "rank": 9,
-      "article_id": 86306,
-      "editorial_note": "UNSW's $8.6M Medical Research Future Fund award backs two concrete public-health AI tools \u2014 a pandemic early-warning genomic system and a cancer research platform \u2014 showing funding translating into deployable health infrastructure.",
-      "impact_category": "Major Funding",
-      "title": "UNSW academics secure $8.6m to research pandemics, cancer and First Nations health",
-      "url": "https://www.unsw.edu.au/newsroom/news/2026/12/unsw-academics-secure-8m-to-research-pandemics-cancer-and-first-nations-health",
-      "university": "University of New South Wales",
-      "published_date": "2026-12-03"
-    },
-    {
-      "rank": 10,
       "article_id": 85944,
-      "editorial_note": "TUM's 7nm chiplet-based AI chip is Europe's first university-developed chip at that process node, a meaningful marker of European efforts to build technological autonomy in AI hardware.",
+      "editorial_note": "TUM's 7nm chiplet-based AI chip is Europe's first university-developed design at that process node, a notable step toward European technological autonomy in advanced AI hardware.",
       "impact_category": "Scientific Breakthrough",
       "title": "Greater Technological Autonomy Through New AI Chips",
       "url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/new-autonomous-ai-chips-deliver-several-times-the-performance",
       "university": "Technical University of Munich",
+      "published_date": "2026-12-02"
+    },
+    {
+      "rank": 9,
+      "article_id": 87921,
+      "editorial_note": "An MIT-Kaiser Permanente collaboration trained an AI model on over 400,000 pregnancies to flag complication risk, pairing a large real-world dataset with a major healthcare partner to address a serious maternal health problem.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Could AI be used to predict pregnancy complications?",
+      "url": "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-03"
+    },
+    {
+      "rank": 10,
+      "article_id": 86401,
+      "editorial_note": "Stony Brook's expanded role in the DOE's national Genesis Mission reflects a broader federal push to embed AI and advanced computing across scientific discovery, linking university research directly to national lab priorities.",
+      "impact_category": "Strategic Partnership",
+      "title": "With Genesis Mission, SBU Expands Role in AI-Powered Discovery",
+      "url": "https://news.stonybrook.edu/university/one-year-into-genesis-mission-stony-brook-expands-its-role-in-ai-powered-scientific-discovery/",
+      "university": "Stony Brook University",
       "published_date": "2026-12-02"
     }
   ]
