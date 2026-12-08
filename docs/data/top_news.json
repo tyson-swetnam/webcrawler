@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-07T13:04:16",
+  "generated_at": "2026-12-08T03:14:02",
   "picks": [
     {
       "rank": 1,
       "article_id": 87011,
-      "editorial_note": "Nvidia's CEO facing bipartisan congressional grilling over alleged illegal chip exports to China signals intensifying federal scrutiny of AI hardware export controls, with direct consequences for university and national-lab compute access.",
+      "editorial_note": "Nvidia's CEO facing bipartisan congressional scrutiny over alleged illegal chip exports to China signals a pivotal moment for AI hardware policy, with direct consequences for export controls shaping global AI research access.",
       "impact_category": "Policy Impact",
       "title": "Jensen Huang defends Nvidia\u2019s chip exports in contentious hearing",
       "url": "https://news.northeastern.edu/2026/12/03/nvidia-chip-smuggling-hearing/",
@@ -14,7 +14,7 @@
     {
       "rank": 2,
       "article_id": 88242,
-      "editorial_note": "A DARPA-developed cyber mission planning platform moving from research prototype to an operational program of record at U.S. Cyber Command is a rare, concrete example of federally-funded AI research transitioning into real national security infrastructure.",
+      "editorial_note": "A DARPA-developed AI cyber planning platform becoming an official program of record at U.S. Cyber Command marks a rare transition from academic/government research prototype to operational national security infrastructure.",
       "impact_category": "Policy Impact",
       "title": "DARPA-developed cyber planning tech transitions to U.S. Cyber Command",
       "url": "https://www.darpa.mil/news/2026/ipto",
@@ -23,18 +23,8 @@
     },
     {
       "rank": 3,
-      "article_id": 87740,
-      "editorial_note": "An AI tool that caught every confirmed kidney cancer case in a real-world UK screening trial is a major clinical validation milestone, pointing toward AI-assisted cancer screening becoming standard practice.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
-      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
-      "university": "University of Cambridge",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 4,
       "article_id": 86874,
-      "editorial_note": "A $15 million NSF Expeditions grant to Princeton-led researchers for next-generation brain-computer interfaces represents a significant federal bet on a technology with direct clinical applications for neurological disorders and prosthetics.",
+      "editorial_note": "A $15 million NSF Expeditions award to Princeton-led researchers for next-generation brain-computer interfaces represents major federal investment with direct potential to transform treatment of neurological disorders and prosthetics.",
       "impact_category": "Major Funding",
       "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
       "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
@@ -42,9 +32,19 @@
       "published_date": "2026-12-04"
     },
     {
+      "rank": 4,
+      "article_id": 87740,
+      "editorial_note": "Cambridge's RADAR tool correctly identifying every confirmed kidney cancer case in a real-world UK screening trial is a rare case of an AI diagnostic tool proving itself under real clinical conditions rather than in a lab setting.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
+      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
+      "university": "University of Cambridge",
+      "published_date": "2026-12-04"
+    },
+    {
       "rank": 5,
       "article_id": 87180,
-      "editorial_note": "MIT's CLEF foundation model, which reads raw EEG signals to detect hundreds of diseases and drug effects, is a notable scientific advance from a leading AI-for-health researcher with broad diagnostic potential.",
+      "editorial_note": "MIT CSAIL's CLEF foundation model reading EEG signals to detect hundreds of diseases and drug effects directly from brain activity is a significant advance toward generalizable, non-invasive diagnostic AI.",
       "impact_category": "Scientific Breakthrough",
       "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
       "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
@@ -53,8 +53,18 @@
     },
     {
       "rank": 6,
+      "article_id": 86401,
+      "editorial_note": "Stony Brook's expanding role in the DOE's Genesis Mission ties a major university into a national-scale initiative using AI and advanced computing to accelerate scientific discovery, reflecting deepening academic-government AI integration.",
+      "impact_category": "Strategic Partnership",
+      "title": "With Genesis Mission, SBU Expands Role in AI-Powered Discovery",
+      "url": "https://news.stonybrook.edu/university/one-year-into-genesis-mission-stony-brook-expands-its-role-in-ai-powered-scientific-discovery/",
+      "university": "Stony Brook University",
+      "published_date": "2026-12-02"
+    },
+    {
+      "rank": 7,
       "article_id": 87900,
-      "editorial_note": "An $18.4 million NSF renewal for Georgia Tech's AI-ALOE institute underscores sustained, large-scale federal investment in AI-driven adult and online education research.",
+      "editorial_note": "An $18.4 million NSF renewal for Georgia Tech's AI-ALOE institute, with Georgia State's involvement, sustains a major multi-institution effort applying AI to adult learning and online education at national scale.",
       "impact_category": "Major Funding",
       "title": "Georgia State Researcher to Help Advance AI-Powered Adult Learning Through Major NSF Grant - Georgia State University News",
       "url": "https://news.gsu.edu/2026/12/04/georgia-state-researcher-to-help-advance-ai-powered-adult-learning-through-major-nsf-grant/",
@@ -62,19 +72,9 @@
       "published_date": "2026-12-04"
     },
     {
-      "rank": 7,
-      "article_id": 85940,
-      "editorial_note": "Northeastern and NVIDIA's Colosseum 2.0 platform pairs AI with next-generation 6G wireless research, a strategic industry-academia partnership that could shape future telecom infrastructure standards.",
-      "impact_category": "Strategic Partnership",
-      "title": "Northeastern and NVIDIA to launch AI-native 6G research platform",
-      "url": "https://news.northeastern.edu/2026/12/01/nvidia-wireless-data-center-6g/",
-      "university": "Northeastern University",
-      "published_date": "2026-12-01"
-    },
-    {
       "rank": 8,
       "article_id": 85944,
-      "editorial_note": "TUM's 7nm chiplet-based AI chip is Europe's first university-developed design at that process node, a notable step toward European technological autonomy in advanced AI hardware.",
+      "editorial_note": "TUM researchers built Europe's first university-developed 7nm chiplet-based AI chip, a notable step toward European technological autonomy in advanced AI hardware amid global chip supply tensions.",
       "impact_category": "Scientific Breakthrough",
       "title": "Greater Technological Autonomy Through New AI Chips",
       "url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/new-autonomous-ai-chips-deliver-several-times-the-performance",
@@ -83,23 +83,23 @@
     },
     {
       "rank": 9,
-      "article_id": 87921,
-      "editorial_note": "An MIT-Kaiser Permanente collaboration trained an AI model on over 400,000 pregnancies to flag complication risk, pairing a large real-world dataset with a major healthcare partner to address a serious maternal health problem.",
+      "article_id": 86989,
+      "editorial_note": "MIT CSAIL and Carnegie Mellon's new 'Workspace Models' memory approach lets robots recall past visual context to plan complex tasks, a meaningful advance for embodied AI and robotic skill learning.",
       "impact_category": "Scientific Breakthrough",
-      "title": "Could AI be used to predict pregnancy complications?",
-      "url": "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203",
+      "title": "A new form of memory helps robots learn complex skills",
+      "url": "https://www.eecs.mit.edu/a-new-form-of-memory-helps-robots-learn-complex-skills/",
       "university": "Massachusetts Institute of Technology",
       "published_date": "2026-12-03"
     },
     {
       "rank": 10,
-      "article_id": 86401,
-      "editorial_note": "Stony Brook's expanded role in the DOE's national Genesis Mission reflects a broader federal push to embed AI and advanced computing across scientific discovery, linking university research directly to national lab priorities.",
+      "article_id": 85948,
+      "editorial_note": "UNSW's letter of intent with Silicon Valley accelerator Plug and Play to build an Australian AI Centre of Excellence is a strategic bridge connecting Australian AI research and startups to major global capital and networks.",
       "impact_category": "Strategic Partnership",
-      "title": "With Genesis Mission, SBU Expands Role in AI-Powered Discovery",
-      "url": "https://news.stonybrook.edu/university/one-year-into-genesis-mission-stony-brook-expands-its-role-in-ai-powered-scientific-discovery/",
-      "university": "Stony Brook University",
-      "published_date": "2026-12-02"
+      "title": "UNSW plugs into Silicon Valley kingmaker to supercharge Australian AI startups",
+      "url": "https://www.unsw.edu.au/newsroom/news/2026/12/unsw-plugs-into-silicon-valley-kingmaker-to-supercharge-australian-ai-startups",
+      "university": "University of New South Wales",
+      "published_date": "2026-12-03"
     }
   ]
 }
