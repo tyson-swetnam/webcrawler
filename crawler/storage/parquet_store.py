@@ -23,6 +23,7 @@ import duckdb
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
+from crawler.ai.topics import validate_topics
 from crawler.db.models import URL, Article, AIAnalysis
 
 logger = logging.getLogger(__name__)
@@ -71,7 +72,20 @@ ARTICLE_COLUMNS = [
     "date_estimated",
     "categories",
     "tags",
+    # Coverage topics (added 2026-12): multi-label list from crawler/config/
+    # topics.json. NULL = unlabelled, [] = out of scope, non-empty = in scope.
+    # Invariant: is_ai_related == ('ai' in topics) whenever topics is a list.
+    "topics",
+    "topics_source",
 ]
+
+# Derive topics for snapshots that predate the column: unanalyzed rows stay
+# unlabelled (NULL); analyzed rows are ['ai'] or [] from is_ai_related.
+_LEGACY_TOPICS_SQL = (
+    "CASE WHEN last_analyzed IS NULL THEN CAST(NULL AS VARCHAR[]) "
+    "WHEN is_ai_related THEN ['ai'] "
+    "ELSE CAST([] AS VARCHAR[]) END AS topics"
+)
 
 # Columns added after the original schema, with the SQL used to back-fill
 # them when hydrating an older snapshot that predates them.
@@ -83,6 +97,9 @@ _LATE_COLUMNS = {
     "date_estimated": "CAST(NULL AS BOOLEAN) AS date_estimated",
     "categories": "CAST(NULL AS VARCHAR[]) AS categories",
     "tags": "CAST(NULL AS VARCHAR[]) AS tags",
+    # Keep these last: hydrate's unpack tuple is positional (dict order).
+    "topics": _LEGACY_TOPICS_SQL,
+    "topics_source": "CAST(NULL AS VARCHAR) AS topics_source",
 }
 
 # Warn (GitHub Actions annotation) when the export is slow again; it was the
@@ -137,6 +154,8 @@ class ParquetStore:
             impact = metadata.get("impact_scores") or {}
             themes = metadata.get("themes")
             date_estimated = metadata.get("date_estimated")
+            topics = _export_topics(metadata, article)
+            topics_source = metadata.get("topics_source")
 
             rows.append(
                 {
@@ -175,6 +194,8 @@ class ParquetStore:
                     "date_estimated": bool(date_estimated) if date_estimated is not None else None,
                     "categories": _str_list_or_none(metadata.get("categories")),
                     "tags": _str_list_or_none(metadata.get("tags")),
+                    "topics": topics,
+                    "topics_source": str(topics_source) if topics_source else None,
                 }
             )
 
@@ -251,14 +272,29 @@ class ParquetStore:
         )
 
     def export_themes_daily(self) -> int:
-        """Pre-aggregate themes per published day into themes_daily.parquet.
+        """Pre-aggregate themes per published day and topic into themes_daily.parquet.
+
+        Columns: (date DATE, topic VARCHAR, theme VARCHAR, n INTEGER).
+
+        - One row group per topic id: every in-scope article contributes to
+          each of its topics × each of its themes. The topic comes from the
+          article's own topics (not a theme→topic table), so a quantum
+          article's ``hpc_systems`` theme is filed under quantum.
+        - Explicit ``topic='all'`` rows count each in-scope article once per
+          theme, so the dashboard never has to sum across topics (which would
+          double-count multi-topic articles).
+
+        In scope = analyzed and ``len(topics) > 0``. Snapshots that predate
+        the topics column get the legacy shim (['ai'] / [] / NULL from
+        is_ai_related), which reproduces the previous AI-only file exactly
+        for ``topic='ai'``.
 
         The dashboard's themes-over-time chart prefers this file because the
-        scan is ~22 themes × N days instead of UNNEST-ing the full articles
-        table. Built directly from articles.parquet (already on disk after
-        export_from_postgres()), so no Postgres roundtrip needed.
+        scan is themes × topics × N days instead of UNNEST-ing the full
+        articles table. Built directly from articles.parquet (already on disk
+        after export_from_postgres()), so no Postgres roundtrip needed.
 
-        Returns the number of (date, theme) pairs written.
+        Returns the number of (date, topic, theme) rows written.
         """
         if not self.articles_path.exists():
             logger.info("export_themes_daily: no articles.parquet yet, skipping")
@@ -267,23 +303,44 @@ class ParquetStore:
         tmp = self.themes_daily_path.with_suffix(".parquet.tmp")
         con = duckdb.connect()
         try:
+            available = {
+                c[0]
+                for c in con.execute(
+                    f"SELECT * FROM read_parquet('{self.articles_path}') LIMIT 0"
+                ).description
+            }
+            topics_expr = "topics" if "topics" in available else _LEGACY_TOPICS_SQL
+            con.execute(
+                f"""
+                CREATE TEMP VIEW scoped AS
+                SELECT CAST(published_date AS DATE) AS date, themes, topics
+                FROM (
+                    SELECT published_date, last_analyzed, themes, {topics_expr}
+                    FROM read_parquet('{self.articles_path}')
+                )
+                WHERE last_analyzed IS NOT NULL
+                  AND published_date IS NOT NULL
+                  AND topics IS NOT NULL
+                  AND len(topics) > 0
+                  AND themes IS NOT NULL
+                  AND len(themes) > 0
+                """
+            )
             con.execute(
                 f"""
                 COPY (
-                    SELECT
-                        CAST(published_date AS DATE) AS date,
-                        theme,
-                        COUNT(*)::INT AS n
+                    SELECT date, topic, theme, COUNT(*)::INT AS n
                     FROM (
-                        SELECT published_date, UNNEST(themes) AS theme
-                        FROM read_parquet('{self.articles_path}')
-                        WHERE is_ai_related
-                          AND published_date IS NOT NULL
-                          AND themes IS NOT NULL
-                          AND len(themes) > 0
+                        SELECT s.date, t.topic, h.theme
+                        FROM scoped s,
+                             UNNEST(list_distinct(s.topics)) AS t(topic),
+                             UNNEST(s.themes) AS h(theme)
+                        UNION ALL
+                        SELECT s.date, 'all' AS topic, h.theme
+                        FROM scoped s, UNNEST(s.themes) AS h(theme)
                     )
-                    GROUP BY 1, 2
-                    ORDER BY 1, 2
+                    GROUP BY 1, 2, 3
+                    ORDER BY 1, 2, 3
                 ) TO '{tmp}' (FORMAT 'parquet', COMPRESSION 'zstd')
                 """
             )
@@ -293,7 +350,7 @@ class ParquetStore:
 
         tmp.replace(self.themes_daily_path)
         logger.info(
-            "export_themes_daily: wrote %d (date, theme) pairs to %s",
+            "export_themes_daily: wrote %d (date, topic, theme) rows to %s",
             rowcount,
             self.themes_daily_path,
         )
@@ -459,6 +516,8 @@ class ParquetStore:
                 date_estimated,
                 categories,
                 tags,
+                topics,
+                topics_source,
             ) = r
 
             url_id = _stable_url_id(url)
@@ -490,6 +549,12 @@ class ParquetStore:
                 metadata["categories"] = list(categories)
             if tags is not None:
                 metadata["tags"] = list(tags)
+            # [] (labelled, out of scope) is distinct from NULL (unlabelled):
+            # only a missing value leaves the key absent.
+            if topics is not None:
+                metadata["topics"] = [str(t) for t in topics if t is not None]
+            if topics_source:
+                metadata["topics_source"] = topics_source
 
             article_id = int(article_id)
             if article_id in seen_article_ids:
@@ -645,6 +710,30 @@ def _real_content_hash(article, url_row) -> Optional[str]:
     return None if stored == placeholder else stored
 
 
+def _export_topics(metadata: dict, article) -> Optional[List[str]]:
+    """Topics for the snapshot row, with is_ai_related winning any conflict.
+
+    A stored list is used as-is (validated); otherwise analyzed rows derive
+    ['ai'] / [] from is_ai_related and unanalyzed rows stay NULL, so an older
+    Postgres without metadata topics exports correctly. Several code paths
+    write is_ai_related directly, so the column decides whether 'ai' is in
+    the list.
+    """
+    raw = metadata.get("topics")
+    if isinstance(raw, list):
+        topics = validate_topics(raw) or []
+    elif article.last_analyzed is None:
+        return None
+    else:
+        topics = ["ai"] if article.is_ai_related else []
+    if article.is_ai_related:
+        if "ai" not in topics:
+            topics = ["ai"] + topics
+    else:
+        topics = [t for t in topics if t != "ai"]
+    return topics
+
+
 def _str_list_or_none(value) -> Optional[List[str]]:
     if not isinstance(value, (list, tuple)):
         return None
@@ -716,5 +805,7 @@ def _arrow_schema():
             ("date_estimated", pa.bool_()),
             ("categories", pa.list_(pa.string())),
             ("tags", pa.list_(pa.string())),
+            ("topics", pa.list_(pa.string())),
+            ("topics_source", pa.string()),
         ]
     )
