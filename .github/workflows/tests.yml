@@ -21,6 +21,20 @@ jobs:
   pytest:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Throwaway server for the JSONB tests (tests/test_topics_postgres.py),
+    # which skip when TEST_POSTGRES_URL is unset. Same major as production.
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +49,9 @@ jobs:
           pip install -r requirements.txt -c constraints.txt
 
       - name: Run unit tests
-        run: pytest tests/ -q
+        env:
+          TEST_POSTGRES_URL: postgresql://postgres:test@localhost:5432/postgres
+        run: pytest tests/ -q -rs
 
   analytics-wasm-smoke:
     # Writes Parquet with the pipeline's own writer (python duckdb pinned in
@@ -68,9 +84,13 @@ jobs:
         working-directory: tests/wasm_smoke
         run: npm ci --no-audit --no-fund
 
-      - name: Write Parquet fixtures
-        run: python tests/wasm_smoke/make_fixtures.py
+      # current = today's writer (topics columns, themes_daily by topic);
+      # legacy = a pre-topics snapshot, which the page must still load.
+      - name: Write Parquet fixtures (current + legacy)
+        run: |
+          python tests/wasm_smoke/make_fixtures.py tests/wasm_smoke/fixtures/current
+          python tests/wasm_smoke/make_fixtures.py --legacy tests/wasm_smoke/fixtures/legacy
 
       - name: Run analytics queries in duckdb-wasm
         working-directory: tests/wasm_smoke
-        run: node smoke.mjs
+        run: node smoke.mjs fixtures/current fixtures/legacy

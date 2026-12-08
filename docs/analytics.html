@@ -279,8 +279,10 @@
     // Every SQL string lives in analytics-queries.js so the CI smoke test
     // (tests/wasm_smoke) runs exactly what this page runs.
     import {
-        ARTICLES_VIEW_SQL,
-        THEMES_DAILY_VIEW_SQL,
+        ARTICLES_COLUMNS_PROBE_SQL,
+        THEMES_DAILY_COLUMNS_PROBE_SQL,
+        articlesViewSql,
+        themesDailyViewSql,
         EXAMPLES,
         META_QUERIES,
         THEMES_OVER_TIME_DAILY_SQL,
@@ -341,8 +343,11 @@
         await db.registerFileURL("articles.parquet", articlesUrl, duckdb.DuckDBDataProtocol.HTTP, false);
 
         const c = await db.connect();
-        // Required: fails cleanly if articles file is missing or empty
-        await c.query(ARTICLES_VIEW_SQL);
+        // Required: fails cleanly if articles file is missing or empty.
+        // Probe the columns first so an older snapshot without the topic
+        // columns still loads through the legacy view.
+        const describeRows = async (sql) => (await c.query(sql)).toArray().map((r) => r.toJSON());
+        await c.query(articlesViewSql(await describeRows(ARTICLES_COLUMNS_PROBE_SQL)));
 
         // Optional pre-aggregate. Probe via HEAD; register only if available.
         const themesDailyUrl = new URL("./data/themes_daily.parquet", location.href).toString();
@@ -350,7 +355,7 @@
             const head = await fetch(themesDailyUrl, { method: "HEAD" });
             if (head.ok) {
                 await db.registerFileURL("themes_daily.parquet", themesDailyUrl, duckdb.DuckDBDataProtocol.HTTP, false);
-                await c.query(THEMES_DAILY_VIEW_SQL);
+                await c.query(themesDailyViewSql(await describeRows(THEMES_DAILY_COLUMNS_PROBE_SQL)));
                 HAS_THEMES_DAILY = true;
                 console.info("themes_daily.parquet registered — themes chart will use the pre-aggregate");
             }
@@ -379,7 +384,7 @@
     // ── Panel: meta bar ─────────────────────────────────────────────────
     async function renderMetaBar() {
         const [{ total }] = await queryRows(META_QUERIES.total);
-        const [{ ai_total }] = await queryRows(META_QUERIES.aiTotal);
+        const [{ ai_total }] = await queryRows(META_QUERIES.topicCounts);
         const [{ unis }] = await queryRows(META_QUERIES.universities);
         const [{ first, last }] = await queryRows(META_QUERIES.dateRange);
         const [{ picks }] = await queryRows(META_QUERIES.picks);

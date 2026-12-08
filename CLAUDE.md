@@ -78,6 +78,8 @@ pytest tests/ -k source_health                                                  
 
 Unit tests need no Postgres or Claude CLI: `tests/conftest.py` sets a dummy `DATABASE_URL` before import, because `crawler.config.settings` instantiates the global `Settings()` at import time. CI uses Python 3.11. Root-level `test_*.py` files, if present, are untracked ad-hoc scripts, not part of the suite. `tests/test_workflows.py` asserts workflow invariants (publish guard, pinned Pagefind, `.nojekyll`).
 
+`tests/test_topics_postgres.py` covers JSONB behaviour that SQLite can't (metadata reassignment surviving commit, the `in_scope()` filter). It skips unless `TEST_POSTGRES_URL` is set; CI provides a postgres:15 service. Locally: `docker run --rm -d -p 55432:5432 -e POSTGRES_PASSWORD=test postgres:15` then `TEST_POSTGRES_URL=postgresql://postgres:test@localhost:55432/postgres pytest tests/test_topics_postgres.py`.
+
 Dashboard smoke test (needs Node):
 ```bash
 (cd tests/wasm_smoke && npm ci) && venv/bin/python tests/wasm_smoke/make_fixtures.py && (cd tests/wasm_smoke && node smoke.mjs)
@@ -108,7 +110,7 @@ sudo -u postgres psql -c "CREATE DATABASE ai_news_crawler; CREATE USER crawler W
 3. **Analyze incrementally**: `ClaudeCodeAnalyzer.batch_analyze()` processes articles while the crawl runs; `drain_unanalyzed()` catches stragglers afterwards. Analysis stops cleanly at the `max_pipeline_minutes` wall-clock deadline or the `max_articles_per_run` cap so later phases always run; `analyze_only` mode skips the crawl entirely (Backlog Analyzer). Zero analyses with pending articles fails the run, unless the stop was expected (quota, deadline, cap)
 4. **Source health**: per-group `spider_health_<group>.json` reports merge into `docs/data/source_health.json`; domains failing 7 consecutive runs are auto-disabled and listed on `docs/source-health.html`
 5. **Curate**: `EditorialCurator.curate_top_news()` ranks the top ~50 candidates (last 7 days, by composite impact score) and has Claude pick ≤10 Top News stories with editorial notes and impact categories; snapshot saved to `docs/data/top_news.json` so the tab survives empty runs. Curation runs once *before* analysis (on already-analyzed articles) so a quota-exhausting analysis phase can't leave the run without picks, and is retried afterwards only if new AI articles were analyzed
-6. **Snapshot**: `ParquetStore.export_from_postgres()` writes `docs/data/articles.parquet` (editorial picks stamped on; latest analysis per article chosen with a `row_number()` window — a correlated `IN … LIMIT 1` subquery here once took 46–84 min and caused most run timeouts, so keep it set-based), plus `export_themes_daily()` → `themes_daily.parquet` for the dashboard
+6. **Snapshot**: `ParquetStore.export_from_postgres()` writes `docs/data/articles.parquet` (editorial picks stamped on; latest analysis per article chosen with a `row_number()` window — a correlated `IN … LIMIT 1` subquery here once took 46–84 min and caused most run timeouts, so keep it set-based), plus `export_themes_daily()` → `themes_daily.parquet` (`date, topic, theme, n`; per-topic rows plus `topic='all'` rows that count each in-scope article once — always filter on `topic`, or sums double-count)
 7. **Export**: `LocalExporter.export_all()` writes JSON/CSV/HTML/TXT to `output/`
 8. **Website**: `HTMLReportGenerator` renders the static site to both `output/` and `docs/`; `_heal_archive_pages()` fills in day pages for any date that has stored articles but no page (the archive index is a scan of `docs/archive/*.html`, so a missing page = an invisible day); per-article search stubs are indexed with the `pagefind` CLI into `docs/pagefind/`
 9. **Notify**: optional Slack/email daily reports
@@ -125,6 +127,7 @@ sudo -u postgres psql -c "CREATE DATABASE ai_news_crawler; CREATE USER crawler W
 | `crawler/ai/claude_code_analyzer.py` | `ClaudeCodeAnalyzer` — batched structured-output analysis, resumable on quota exhaustion |
 | `crawler/ai/editor.py` | `EditorialCurator` — Top News picks via one structured CLI call |
 | `crawler/ai/themes.py` | Closed-vocabulary theme taxonomy helpers (`themes.json`, 22 theme ids) |
+| `crawler/ai/topics.py` | Topic model (`ai`/`quantum`/`robotics`, from `topics.json`). `article_metadata['topics']`: NULL = unlabelled, `[]` = out of scope. `set_topics()` is the only writer — it reassigns the JSONB dict (not mutable-tracked) and keeps `is_ai_related == ('ai' in topics)`. Exported as parquet `topics VARCHAR[]` + `topics_source`; `crawler/db/filters.py` `in_scope()` is the visibility clause (wired in from PR2+3) |
 | `crawler/storage/parquet_store.py` | `ParquetStore` — durable Parquet source of truth (`articles.parquet`, `themes_daily.parquet`), bi-directional Postgres sync, stable hash-derived ids. `pending_content` carries full text for unanalyzed articles only, so the backlog survives ephemeral CI databases |
 | `crawler/db/models.py` | SQLAlchemy ORM: `URL`, `Article`, `AIAnalysis`, `NotificationSent`, `HostCrawlState` |
 | `crawler/db/session.py` | `DatabaseManager` — connection pooling, `create_tables()`, session management |

@@ -18,6 +18,7 @@ from crawler.db.session import init_db, get_db_manager
 from crawler.db.models import Article, URL, AIAnalysis, NotificationSent
 from crawler.ai.claude_cli import telemetry as claude_telemetry
 from crawler.ai.claude_code_analyzer import ClaudeCodeAnalyzer
+from crawler.ai.topics import set_topics
 from crawler.notifiers.slack import SlackNotifier
 from crawler.notifiers.email import EmailNotifier
 from crawler.utils.local_exporter import LocalExporter
@@ -522,7 +523,7 @@ async def main():
                 # Pre-aggregate themes for fast dashboard rendering
                 theme_rows = parquet_store.export_themes_daily()
                 if theme_rows:
-                    logger.info(f"📦 Phase 4a: Pre-aggregated {theme_rows} (date, theme) rows for the dashboard")
+                    logger.info(f"📦 Phase 4a: Pre-aggregated {theme_rows} (date, topic, theme) rows for the dashboard")
             except Exception as e:
                 logger.warning(f"Parquet export failed (non-fatal): {e}", exc_info=True)
 
@@ -799,6 +800,10 @@ def _store_batch(db, batch, analyses) -> int:
                 **(article.article_metadata or {}),
                 **meta_update,
             }
+        # Topics are derived from is_ai_related until the analyzer emits them.
+        # set_topics re-reads article_metadata (after the merge above) and
+        # reassigns a new dict, so themes/impact_scores survive.
+        set_topics(article, ["ai"] if article.is_ai_related else [], "analysis")
         stored += 1
     return stored
 
