@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-08T08:17:17",
+  "generated_at": "2026-12-08T13:03:26",
   "picks": [
     {
       "rank": 1,
       "article_id": 87011,
-      "editorial_note": "Nvidia CEO Jensen Huang's bipartisan congressional grilling over alleged illegal chip exports to China puts US AI export-control policy squarely in the national spotlight, with direct implications for the global AI hardware supply chain.",
+      "editorial_note": "A bipartisan congressional grilling of Nvidia's CEO over alleged illegal chip smuggling to China puts AI export-control enforcement squarely in the political spotlight, with direct implications for university and lab access to advanced compute.",
       "impact_category": "Policy Impact",
       "title": "Jensen Huang defends Nvidia\u2019s chip exports in contentious hearing",
       "url": "https://news.northeastern.edu/2026/12/03/nvidia-chip-smuggling-hearing/",
@@ -13,8 +13,18 @@
     },
     {
       "rank": 2,
+      "article_id": 88242,
+      "editorial_note": "A DARPA-incubated AI cyber-planning platform has moved out of the lab and into operational use at U.S. Cyber Command, a rare and consequential example of academic/government AI research transitioning directly into national security infrastructure.",
+      "impact_category": "Policy Impact",
+      "title": "DARPA-developed cyber planning tech transitions to U.S. Cyber Command",
+      "url": "https://www.darpa.mil/news/2026/ipto",
+      "university": "DARPA",
+      "published_date": "2026-12-04"
+    },
+    {
+      "rank": 3,
       "article_id": 87740,
-      "editorial_note": "Cambridge's RADAR tool caught every confirmed kidney cancer case in a real-world UK screening trial, a rare example of an AI diagnostic clearing the bar of actual clinical deployment rather than a retrospective benchmark.",
+      "editorial_note": "Cambridge's RADAR tool caught every confirmed kidney cancer case in a real-world UK screening trial, a strong signal that AI-assisted cancer screening is ready to move from research into clinical practice.",
       "impact_category": "Scientific Breakthrough",
       "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
       "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
@@ -22,19 +32,9 @@
       "published_date": "2026-12-04"
     },
     {
-      "rank": 3,
-      "article_id": 87180,
-      "editorial_note": "MIT's CLEF model reads disease and drug effects directly from raw EEG signals without hand-engineered features, a foundation-model approach that could reshape low-cost neurological diagnostics.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
-      "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-03"
-    },
-    {
       "rank": 4,
       "article_id": 86874,
-      "editorial_note": "A $15M NSF Expeditions award gives Princeton-led researchers multi-year runway to push brain-computer interfaces toward real treatments for neurological disorders and prosthetics.",
+      "editorial_note": "A $15 million NSF Expeditions award gives Princeton-led researchers rare large-scale, long-horizon funding to push brain-computer interfaces toward real treatments for neurological disorders and prosthetics.",
       "impact_category": "Major Funding",
       "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
       "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
@@ -43,18 +43,18 @@
     },
     {
       "rank": 5,
-      "article_id": 88242,
-      "editorial_note": "DARPA's cyber mission-planning platform going live as a program of record at U.S. Cyber Command shows federally funded AI/cyber research converting directly into operational national-security infrastructure.",
-      "impact_category": "Policy Impact",
-      "title": "DARPA-developed cyber planning tech transitions to U.S. Cyber Command",
-      "url": "https://www.darpa.mil/news/2026/ipto",
-      "university": "DARPA",
-      "published_date": "2026-12-04"
+      "article_id": 87180,
+      "editorial_note": "MIT's CLEF model reading diseases and drug effects directly from raw EEG signals is a notable foundation-model advance for noninvasive brain diagnostics, with broad potential clinical reach.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
+      "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-03"
     },
     {
       "rank": 6,
       "article_id": 87900,
-      "editorial_note": "An $18.4M NSF renewal keeps the AI-ALOE institute's work on AI-powered adult learning funded at scale, a major federal bet on AI in workforce education.",
+      "editorial_note": "An $18.4 million NSF renewal keeps the Georgia Tech-led AI-ALOE institute funded to scale AI-driven adult and online education nationally, a significant bet on AI's role in workforce learning.",
       "impact_category": "Major Funding",
       "title": "Georgia State Researcher to Help Advance AI-Powered Adult Learning Through Major NSF Grant - Georgia State University News",
       "url": "https://news.gsu.edu/2026/12/04/georgia-state-researcher-to-help-advance-ai-powered-adult-learning-through-major-nsf-grant/",
@@ -63,18 +63,8 @@
     },
     {
       "rank": 7,
-      "article_id": 86401,
-      "editorial_note": "Stony Brook's expanding role in DOE's Genesis Mission ties a university directly into a national strategic push to use AI and advanced computing for scientific discovery.",
-      "impact_category": "Strategic Partnership",
-      "title": "With Genesis Mission, SBU Expands Role in AI-Powered Discovery",
-      "url": "https://news.stonybrook.edu/university/one-year-into-genesis-mission-stony-brook-expands-its-role-in-ai-powered-scientific-discovery/",
-      "university": "Stony Brook University",
-      "published_date": "2026-12-02"
-    },
-    {
-      "rank": 8,
       "article_id": 88505,
-      "editorial_note": "HKUST's PathSegmentor lets clinicians segment pathology images using plain-language prompts, potentially cutting the manual annotation bottleneck that slows AI-assisted cancer diagnosis.",
+      "editorial_note": "HKUST's PathSegmentor lets pathologists segment tumor and cell images using plain-language prompts, a meaningful step toward making AI foundation models practically usable in diagnostic medicine.",
       "impact_category": "Scientific Breakthrough",
       "title": "HKUST Researchers Develop Natural-Language-Guided AI Foundation Model to Streamline Pathology Image Segmentation",
       "url": "https://hkust.edu.hk/news/hkust-researchers-develop-natural-language-guided-ai-foundation-model-streamline-pathology",
@@ -82,9 +72,9 @@
       "published_date": "2026-12-07"
     },
     {
-      "rank": 9,
+      "rank": 8,
       "article_id": 88477,
-      "editorial_note": "EPFL's open-source MatInvent model uses reinforcement learning to design new materials with far fewer costly simulations, accelerating materials discovery pipelines broadly.",
+      "editorial_note": "EPFL's open-source MatInvent model sharply cuts the computational cost of discovering new materials with targeted properties, a breakthrough with wide downstream impact across energy, electronics, and manufacturing research.",
       "impact_category": "Scientific Breakthrough",
       "title": "AI designs new materials with fewer calculations",
       "url": "https://news.epfl.ch/news/ai-designs-new-materials-with-fewer-calculations/",
@@ -92,14 +82,24 @@
       "published_date": "2026-12-07"
     },
     {
-      "rank": 10,
+      "rank": 9,
       "article_id": 88527,
-      "editorial_note": "Oak Ridge's Frontier supercomputer nearly doubled the Graph500 record, a concrete demonstration of US leadership in the large-scale graph computation that underpins next-generation AI and scientific workloads.",
+      "editorial_note": "Oak Ridge's Frontier supercomputer nearly doubled the world record on the Graph500 benchmark, demonstrating major gains in the large-scale graph-search capability that underpins AI-driven scientific discovery at national-lab scale.",
       "impact_category": "Scientific Breakthrough",
       "title": "DOE\u2019s Frontier supercomputer sets record with new algorithm for data-intensive problems",
       "url": "https://www.ornl.gov/news/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
       "university": "Oak Ridge National Laboratory",
       "published_date": "2026-12-07"
+    },
+    {
+      "rank": 10,
+      "article_id": 86401,
+      "editorial_note": "Stony Brook's expanded role in the DOE's Genesis Mission ties a major university into a national strategic push to use AI and advanced computing for scientific discovery, reflecting deepening academia-government AI integration.",
+      "impact_category": "Strategic Partnership",
+      "title": "With Genesis Mission, SBU Expands Role in AI-Powered Discovery",
+      "url": "https://news.stonybrook.edu/university/one-year-into-genesis-mission-stony-brook-expands-its-role-in-ai-powered-scientific-discovery/",
+      "university": "Stony Brook University",
+      "published_date": "2026-12-02"
     }
   ]
 }
