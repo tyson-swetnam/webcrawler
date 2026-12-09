@@ -1,20 +1,10 @@
 {
-  "generated_at": "2026-12-09T08:18:53",
+  "generated_at": "2026-12-09T13:04:20",
   "picks": [
     {
       "rank": 1,
-      "article_id": 86874,
-      "editorial_note": "A $15M NSF Expeditions in Computing award is one of the most prestigious and well-funded grant categories in computing research, signaling strong federal commitment to next-generation brain-computer interfaces for treating neurological disorders and improving prosthetics.",
-      "impact_category": "Major Funding",
-      "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
-      "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
-      "university": "Princeton University",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 2,
       "article_id": 87011,
-      "editorial_note": "Nvidia's CEO facing bipartisan congressional scrutiny over alleged illegal chip smuggling to China underscores how AI hardware export controls have become a central geopolitical battleground with direct consequences for the global AI research and industry supply chain.",
+      "editorial_note": "Nvidia's CEO facing bipartisan congressional scrutiny over alleged chip smuggling to China puts the entire AI export-control regime in the spotlight, with direct consequences for university research funding, hardware access, and U.S.-China tech competition.",
       "impact_category": "Policy Impact",
       "title": "Jensen Huang defends Nvidia\u2019s chip exports in contentious hearing",
       "url": "https://news.northeastern.edu/2026/12/03/nvidia-chip-smuggling-hearing/",
@@ -22,19 +12,29 @@
       "published_date": "2026-12-03"
     },
     {
+      "rank": 2,
+      "article_id": 87900,
+      "editorial_note": "An $18.4 million NSF renewal for Georgia Tech's AI-ALOE institute is a major, multi-year federal commitment to AI-driven adult education research, signaling sustained national investment in applying AI to workforce learning.",
+      "impact_category": "Major Funding",
+      "title": "Georgia State Researcher to Help Advance AI-Powered Adult Learning Through Major NSF Grant - Georgia State University News",
+      "url": "https://news.gsu.edu/2026/12/04/georgia-state-researcher-to-help-advance-ai-powered-adult-learning-through-major-nsf-grant/",
+      "university": "Georgia State University",
+      "published_date": "2026-12-04"
+    },
+    {
       "rank": 3,
-      "article_id": 87180,
-      "editorial_note": "MIT's CLEF model reading EEG signals to detect hundreds of diseases and drug effects directly from brain activity represents a genuine foundation-model breakthrough with broad diagnostic potential across neurology.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
-      "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-03"
+      "article_id": 86874,
+      "editorial_note": "A $15 million NSF Expeditions award to Princeton-led researchers for next-generation brain-computer interfaces represents one of NSF's flagship funding mechanisms backing a technology with direct clinical promise for neurological disorders and prosthetics.",
+      "impact_category": "Major Funding",
+      "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
+      "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
+      "university": "Princeton University",
+      "published_date": "2026-12-04"
     },
     {
       "rank": 4,
       "article_id": 87740,
-      "editorial_note": "Cambridge's RADAR tool correctly identifying every confirmed kidney cancer case in a real-world UK screening trial is a rare example of an AI diagnostic tool proving itself in live clinical deployment rather than a retrospective study.",
+      "editorial_note": "Cambridge's RADAR tool caught every confirmed kidney cancer case in a real-world UK screening trial, a rare example of an AI diagnostic clearing the much harder bar of prospective clinical validation rather than retrospective benchmarks.",
       "impact_category": "Scientific Breakthrough",
       "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
       "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
@@ -43,38 +43,18 @@
     },
     {
       "rank": 5,
-      "article_id": 88477,
-      "editorial_note": "EPFL's MatInvent uses generative AI and reinforcement learning to design new materials with targeted properties while sharply cutting computational cost, opening a faster path for materials discovery across energy and manufacturing applications.",
+      "article_id": 87180,
+      "editorial_note": "MIT's CLEF model reading diseases and drug effects directly from raw EEG signals is a significant foundation-model advance for neurology, potentially enabling cheap, noninvasive diagnostics across hundreds of conditions.",
       "impact_category": "Scientific Breakthrough",
-      "title": "AI designs new materials with fewer calculations",
-      "url": "https://news.epfl.ch/news/ai-designs-new-materials-with-fewer-calculations/",
-      "university": "EPFL",
-      "published_date": "2026-12-07"
+      "title": "Reading the brain\u2019s own language: AI model learns to spot diseases and drug effects directly from EEG",
+      "url": "https://www.csail.mit.edu/news/reading-brains-own-language-ai-model-learns-spot-diseases-and-drug-effects-directly-eeg",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-03"
     },
     {
       "rank": 6,
-      "article_id": 87900,
-      "editorial_note": "An $18.4M NSF renewal for Georgia Tech's AI-ALOE institute, with Georgia State's Min Kyu Kim helping lead the effort, represents sustained, large-scale federal investment in AI-driven adult and online education.",
-      "impact_category": "Major Funding",
-      "title": "Georgia State Researcher to Help Advance AI-Powered Adult Learning Through Major NSF Grant - Georgia State University News",
-      "url": "https://news.gsu.edu/2026/12/04/georgia-state-researcher-to-help-advance-ai-powered-adult-learning-through-major-nsf-grant/",
-      "university": "Georgia State University",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 7,
-      "article_id": 88505,
-      "editorial_note": "HKUST's PathSegmentor lets clinicians segment pathology images using plain-language medical descriptions, a foundation-model advance that could meaningfully reduce manual workload in cancer diagnostics.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "HKUST Researchers Develop Natural-Language-Guided AI Foundation Model to Streamline Pathology Image Segmentation",
-      "url": "https://hkust.edu.hk/news/hkust-researchers-develop-natural-language-guided-ai-foundation-model-streamline-pathology",
-      "university": "Hong Kong Univ. of Science and Technology",
-      "published_date": "2026-12-07"
-    },
-    {
-      "rank": 8,
       "article_id": 88527,
-      "editorial_note": "ORNL's Frontier supercomputer nearly doubling the prior Graph500 world record demonstrates major new large-scale graph-processing capability that directly supports next-generation AI and scientific computing workloads.",
+      "editorial_note": "Oak Ridge's Frontier supercomputer nearly doubling the previous Graph500 record is a major computational infrastructure milestone with direct implications for the large-scale graph-search workloads underlying AI systems.",
       "impact_category": "Scientific Breakthrough",
       "title": "DOE\u2019s Frontier supercomputer sets record with new algorithm for data-intensive problems",
       "url": "https://www.ornl.gov/news/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
@@ -82,9 +62,29 @@
       "published_date": "2026-12-07"
     },
     {
+      "rank": 7,
+      "article_id": 88477,
+      "editorial_note": "EPFL's open-source MatInvent model sharply cuts the computational cost of generative materials design, a breakthrough that could accelerate discovery across energy, electronics, and manufacturing.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI designs new materials with fewer calculations",
+      "url": "https://news.epfl.ch/news/ai-designs-new-materials-with-fewer-calculations/",
+      "university": "EPFL",
+      "published_date": "2026-12-07"
+    },
+    {
+      "rank": 8,
+      "article_id": 88526,
+      "editorial_note": "France's new AI Security Institute publishing its first national-security risk assessments on AI agents, cybersecurity, and CBRN-E threats marks a concrete step in European AI governance with potential influence on EU-wide policy.",
+      "impact_category": "Policy Impact",
+      "title": "INESIA \u2013 France\u2019s AI Security Institute \u2013 publishes its first reports on the national security risks posed by AI",
+      "url": "https://www.inria.fr/en/inesia-resultats-travaux-evaluation-securite-ia",
+      "university": "INRIA",
+      "published_date": "2026-12-04"
+    },
+    {
       "rank": 9,
       "article_id": 88242,
-      "editorial_note": "DARPA's cyber mission planning platform transitioning to U.S. Cyber Command as a formal program of record marks a concrete handoff of AI-enabled research technology into operational national defense use.",
+      "editorial_note": "A DARPA-developed cyber mission planning platform formally transitioning to U.S. Cyber Command as a program of record shows academic/government AI research moving from prototype into operational national-security use.",
       "impact_category": "Policy Impact",
       "title": "DARPA-developed cyber planning tech transitions to U.S. Cyber Command",
       "url": "https://www.darpa.mil/news/2026/ipto",
@@ -93,13 +93,13 @@
     },
     {
       "rank": 10,
-      "article_id": 88526,
-      "editorial_note": "France's new AI Security Institute publishing its first national-security risk assessments covering cyberattacks, AI agents, and CBRN-E threats marks a significant step in government-level AI safety governance in Europe.",
-      "impact_category": "Policy Impact",
-      "title": "INESIA \u2013 France\u2019s AI Security Institute \u2013 publishes its first reports on the national security risks posed by AI",
-      "url": "https://www.inria.fr/en/inesia-resultats-travaux-evaluation-securite-ia",
-      "university": "INRIA",
-      "published_date": "2026-12-04"
+      "article_id": 85948,
+      "editorial_note": "UNSW's agreement with Silicon Valley accelerator Plug and Play to build an Australian AI Centre of Excellence is a notable cross-border bridge connecting academic AI research with global startup and investment networks.",
+      "impact_category": "Strategic Partnership",
+      "title": "UNSW plugs into Silicon Valley kingmaker to supercharge Australian AI startups",
+      "url": "https://www.unsw.edu.au/newsroom/news/2026/12/unsw-plugs-into-silicon-valley-kingmaker-to-supercharge-australian-ai-startups",
+      "university": "University of New South Wales",
+      "published_date": "2026-12-03"
     }
   ]
 }
