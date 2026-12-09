@@ -151,7 +151,7 @@ class ReportGenerator:
         lines = [
             f"AI News Digest - {datetime.utcnow().strftime('%Y-%m-%d')}",
             "=" * 60,
-            f"\nFound {len(articles)} AI-related articles\n"
+            f"\nFound {len(articles)} AI, quantum & robotics articles\n"
         ]
 
         for i, article in enumerate(articles, 1):
@@ -179,7 +179,7 @@ class ReportGenerator:
         lines = [
             f"# AI News Digest - {datetime.utcnow().strftime('%Y-%m-%d')}",
             "",
-            f"**{len(articles)} AI-related articles** from US universities",
+            f"**{len(articles)} AI, quantum & robotics articles** from university and lab news",
             ""
         ]
 
@@ -317,7 +317,7 @@ class ReportGenerator:
     </div>
 
     <div class="stats">
-        <p><strong>{len(articles)} new AI-related articles</strong> from US university press releases</p>
+        <p><strong>{len(articles)} new AI, quantum &amp; robotics articles</strong> from university and lab press releases</p>
     </div>
 
     {article_html}

@@ -10,6 +10,10 @@ messages instead of 3N API calls.
 Result dicts keep the exact shape the storage loops in crawler/__main__.py
 already unpack, so the ai_analyses table and downstream HTML/parquet
 exports are unchanged (openai_*/gemini_* columns simply stay NULL).
+
+The model labels each article with multi-label coverage ``topics`` (ai /
+quantum / robotics, ``[]`` = out of scope); the consensus dict carries
+``topics`` plus ``is_ai_related``, which is derived as ``'ai' in topics``.
 """
 
 import asyncio
@@ -24,6 +28,7 @@ from crawler.ai.claude_cli import (
     run_structured_prompt,
 )
 from crawler.ai.themes import THEMES_PROMPT_BLOCK, validate_themes
+from crawler.ai.topics import TOPIC_IDS, TOPICS_PROMPT_BLOCK, validate_topics
 from crawler.config.settings import settings
 
 logger = logging.getLogger(__name__)
@@ -41,14 +46,22 @@ ANALYSIS_SCHEMA: Dict[str, Any] = {
                 "additionalProperties": False,
                 "required": [
                     "article_id",
-                    "is_ai_related",
+                    "topics",
                     "confidence",
                     "summary",
                     "relevance_score",
                 ],
                 "properties": {
                     "article_id": {"type": "integer"},
-                    "is_ai_related": {"type": "boolean"},
+                    # Multi-label coverage topics; [] = out of scope.
+                    # is_ai_related is derived ('ai' in topics), not asked.
+                    # No uniqueItems: structured-output support is uncertain,
+                    # and validate_topics dedupes anyway.
+                    "topics": {
+                        "type": "array",
+                        "items": {"type": "string", "enum": list(TOPIC_IDS)},
+                        "maxItems": 3,
+                    },
                     "confidence": {"type": "number", "minimum": 0, "maximum": 1},
                     "summary": {"type": "string"},
                     "key_points": {
@@ -169,17 +182,25 @@ class ClaudeCodeAnalyzer:
             )
         articles_block = "\n\n---\n\n".join(blocks)
 
-        return f"""You are an analyst for a university AI-news aggregator. Analyze EVERY article below and return one result per article via the structured output schema. Do not use any tools; answer from the provided text only.
+        return f"""You are an analyst for a university research-news aggregator covering AI, quantum technology and robotics. Analyze EVERY article below and return one result per article via the structured output schema. Do not use any tools; answer from the provided text only.
+
+Topics (multi-label: list every topic the article is substantively about, most central first; use [] if none applies, which means the article is out of scope):
+{TOPICS_PROMPT_BLOCK}
+Examples: a learned (machine-learning) robot controller -> ["robotics","ai"]; machine-learning-designed qubits -> ["quantum","ai"].
 
 For each article provide:
 - article_id: echoed exactly from the input
-- is_ai_related: whether the article is genuinely about artificial intelligence research, applications, policy, education, or infrastructure
-- confidence: 0.0-1.0, your confidence in the is_ai_related judgment
+- topics: as defined above
+- confidence: 0.0-1.0, your confidence in the topics judgment
 - summary: a concise 2-3 sentence summary of the main findings
-- key_points: 3-5 key points or innovations
-- relevance_score: 1-10, how significant this is as AI news (10 = major breakthrough)
-- themes: 1-5 ids from the fixed taxonomy below (best matches only; use general_ai only if nothing else fits; empty if not AI-related)
+- key_points: 3-5 key points or innovations (omit if topics is [])
+- relevance_score: 1-10, how significant this is as news within its topic(s) (10 = major breakthrough)
+- themes: 1-5 ids from the fixed taxonomy below, chosen from the groups for the article's topics or Cross-topic (best matches only; use a topic's general theme only if nothing else fits; empty if topics is [])
 - impact_scores: each 1-10 — scientific (significance of the innovation), financial (billions=9-10, hundreds of millions=7-8, tens of millions=5-6, smaller/none=1-4), partnership (significance of academia/government/industry partnerships)
+
+Theme rules:
+- Tag frontier_ai for AGI/ASI and superintelligence, capabilities and scaling of frontier models, alignment and control of advanced AI, catastrophic or existential risk, and governance of frontier AI. Do NOT tag it for routine applications of LLMs. For alignment of advanced AI tag both frontier_ai and ai_safety.
+- Using a robotics theme implies the robotics topic, and using a quantum theme implies the quantum topic: include that topic in topics.
 
 Theme taxonomy (use these exact ids):
 {THEMES_PROMPT_BLOCK}
@@ -208,19 +229,29 @@ Articles ({len(chunk)} total — return exactly one result for each ARTICLE_ID):
             if article_id not in expected_ids or article_id in reconciled:
                 continue
 
-            themes = validate_themes(item.get("themes"))
+            topics = validate_topics(item.get("topics")) or []
+            in_scope = bool(topics)
+            is_ai_related = "ai" in topics
+            # Out-of-scope rows keep summary + impact scores as before but
+            # drop key points and themes (nothing on the site shows them).
+            themes = validate_themes(item.get("themes"), topics) if in_scope else []
+            key_points = (
+                [str(p) for p in (item.get("key_points") or [])][:5] if in_scope else []
+            )
             raw_scores = item.get("impact_scores") or {}
             impact_scores = {
-                "scientific": float(raw_scores.get("scientific", 1.0)),
-                "financial": float(raw_scores.get("financial", 1.0)),
-                "partnership": float(raw_scores.get("partnership", 1.0)),
+                "scientific": _score(raw_scores.get("scientific"), 1.0),
+                "financial": _score(raw_scores.get("financial"), 1.0),
+                "partnership": _score(raw_scores.get("partnership"), 1.0),
             }
+            relevance_score = _score(item.get("relevance_score"), 5.0)
             summary = (item.get("summary") or "").strip()
             claude_payload = {
                 "summary": summary,
-                "key_points": [str(p) for p in (item.get("key_points") or [])][:5],
-                "relevance_score": float(item.get("relevance_score", 5)),
-                "is_ai_related": bool(item.get("is_ai_related")),
+                "key_points": key_points,
+                "relevance_score": relevance_score,
+                "topics": list(topics),
+                "is_ai_related": is_ai_related,
                 "themes": themes,
                 "impact_scores": impact_scores,
                 "model": settings.claude_code_model,
@@ -232,9 +263,10 @@ Articles ({len(chunk)} total — return exactly one result for each ARTICLE_ID):
                 "haiku": None,
                 "consensus": {
                     "summary": summary,
-                    "is_ai_related": bool(item.get("is_ai_related")),
-                    "confidence": max(0.0, min(1.0, float(item.get("confidence", 0.5)))),
-                    "relevance_score": float(item.get("relevance_score", 5)),
+                    "topics": list(topics),
+                    "is_ai_related": is_ai_related,
+                    "confidence": max(0.0, min(1.0, _score(item.get("confidence"), 0.5))),
+                    "relevance_score": relevance_score,
                     "providers_count": 1,
                 },
                 "processing_time_ms": per_article_ms,
@@ -247,3 +279,13 @@ Articles ({len(chunk)} total — return exactly one result for each ARTICLE_ID):
                 f"({sorted(missing)[:5]}...) — they stay unanalyzed for next run"
             )
         return reconciled
+
+
+def _score(value: Any, default: float) -> float:
+    """Coerce a model-provided number to float; None/garbage -> default."""
+    if value is None:
+        return default
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default

@@ -18,7 +18,7 @@ def _articles(n):
 def _result(article_id, **overrides):
     base = {
         "article_id": article_id,
-        "is_ai_related": True,
+        "topics": ["ai"],
         "confidence": 0.9,
         "summary": f"Summary {article_id}",
         "key_points": ["a", "b"],
@@ -146,6 +146,132 @@ def test_theme_validation_filters_unknown_ids(analyzer, monkeypatch):
     results = asyncio.run(analyzer.batch_analyze(_articles(1)))
     themes = results[0]["claude"]["themes"]
     assert "not_a_real_theme" not in themes
+
+
+def _run_one(analyzer, monkeypatch, **overrides):
+    """Analyze a single article whose model result carries ``overrides``."""
+    async def fake_run(prompt, schema, on_attempt=None, **kwargs):
+        if on_attempt:
+            on_attempt()
+        return {"results": [_result(1, **overrides)]}
+
+    monkeypatch.setattr(cca, "run_structured_prompt", fake_run)
+    return asyncio.run(analyzer.batch_analyze(_articles(1)))[0]
+
+
+@pytest.mark.parametrize(
+    "topics,expected_topics,expected_ai",
+    [
+        (["ai"], ["ai"], True),
+        (["quantum"], ["quantum"], False),
+        (["robotics", "ai"], ["robotics", "ai"], True),
+        (["quantum", "robotics"], ["quantum", "robotics"], False),
+        (["AI", "ai", "bogus"], ["ai"], True),
+    ],
+)
+def test_is_ai_related_is_derived_from_topics(analyzer, monkeypatch, topics, expected_topics, expected_ai):
+    result = _run_one(analyzer, monkeypatch, topics=topics, is_ai_related=not expected_ai)
+    consensus = result["consensus"]
+    assert consensus["topics"] == expected_topics
+    assert consensus["is_ai_related"] is expected_ai
+    assert result["claude"]["topics"] == expected_topics
+    assert result["claude"]["is_ai_related"] is expected_ai
+    # Every pre-topics consensus key is still present
+    assert {"summary", "is_ai_related", "confidence", "relevance_score", "providers_count"} <= set(consensus)
+
+
+@pytest.mark.parametrize("topics", [[], None, "garbage", ["nonsense"]])
+def test_out_of_scope_clears_key_points_and_themes(analyzer, monkeypatch, topics):
+    result = _run_one(
+        analyzer, monkeypatch,
+        topics=topics, themes=["quantum_computing", "general_ai"], key_points=["x", "y"],
+    )
+    assert result["consensus"]["topics"] == []
+    assert result["consensus"]["is_ai_related"] is False
+    assert result["claude"]["themes"] == []
+    assert result["claude"]["key_points"] == []
+    # Summary and impact scores are kept as before
+    assert result["consensus"]["summary"] == "Summary 1"
+    assert result["claude"]["impact_scores"] == {"scientific": 5.0, "financial": 2.0, "partnership": 3.0}
+
+
+def test_missing_topics_key_is_out_of_scope(analyzer, monkeypatch):
+    async def fake_run(prompt, schema, on_attempt=None, **kwargs):
+        item = _result(1)
+        del item["topics"]
+        return {"results": [item]}
+
+    monkeypatch.setattr(cca, "run_structured_prompt", fake_run)
+    result = asyncio.run(analyzer.batch_analyze(_articles(1)))[0]
+    assert result["consensus"]["topics"] == []
+    assert result["consensus"]["is_ai_related"] is False
+
+
+def test_frontier_theme_survives_the_five_theme_cap(analyzer, monkeypatch):
+    themes = ["nlp_llms", "generative_ai", "ai_ethics", "ai_policy", "ai_funding", "frontier_ai"]
+    result = _run_one(analyzer, monkeypatch, themes=themes)
+    assert result["claude"]["themes"][0] == "frontier_ai"
+    assert len(result["claude"]["themes"]) == 5
+
+
+def test_off_topic_theme_is_kept_and_logged(analyzer, monkeypatch, caplog):
+    caplog.set_level("INFO", logger="crawler.ai.themes")
+    result = _run_one(analyzer, monkeypatch, topics=["ai"], themes=["robotics", "nlp_llms"])
+    assert result["claude"]["themes"] == ["robotics", "nlp_llms"]
+    assert "Off-topic themes kept" in caplog.text
+
+
+def test_null_scores_fall_back_to_defaults(analyzer, monkeypatch):
+    result = _run_one(
+        analyzer, monkeypatch,
+        relevance_score=None, confidence=None,
+        impact_scores={"scientific": None, "financial": 4},
+    )
+    assert result["consensus"]["relevance_score"] == 5.0
+    assert result["consensus"]["confidence"] == 0.5
+    assert result["claude"]["impact_scores"] == {"scientific": 1.0, "financial": 4.0, "partnership": 1.0}
+
+
+def test_schema_asks_for_topics_not_is_ai_related():
+    from crawler.ai.topics import TOPIC_IDS
+
+    item = cca.ANALYSIS_SCHEMA["properties"]["results"]["items"]
+    assert item["required"] == ["article_id", "topics", "confidence", "summary", "relevance_score"]
+    assert "is_ai_related" not in item["properties"]
+    topics = item["properties"]["topics"]
+    assert topics["type"] == "array"
+    assert topics["maxItems"] == 3
+    assert topics["items"]["enum"] == list(TOPIC_IDS) == ["ai", "quantum", "robotics"]
+    assert "uniqueItems" not in topics
+    for optional in ("key_points", "themes", "impact_scores"):
+        assert optional in item["properties"]
+
+
+def test_prompt_covers_topics_examples_and_theme_rules(analyzer):
+    prompt = analyzer._build_prompt(_articles(1))
+    assert "university research-news aggregator covering AI, quantum technology and robotics" in prompt
+    # Topic definitions with their exclusions
+    for tid in ("ai", "quantum", "robotics"):
+        assert f"- {tid} (" in prompt
+    assert "quantum dots" in prompt
+    assert "condensed-matter" in prompt
+    assert "cameras" in prompt
+    assert "non-robotic prosthetics" in prompt
+    assert "joint infections" in prompt
+    # Two worked examples
+    assert '["robotics","ai"]' in prompt
+    assert '["quantum","ai"]' in prompt
+    assert "within its topic(s)" in prompt
+    assert "frontier_ai" in prompt and "AGI/ASI" in prompt
+    assert "routine applications of LLMs" in prompt
+    assert "robotics theme implies the robotics topic" in prompt
+    assert "out of scope" in prompt
+    assert "is_ai_related" not in prompt
+    # Grouped taxonomy
+    for heading in ("AI:", "Quantum:", "Robotics:", "Cross-topic (any topic):"):
+        assert f"\n{heading}\n" in prompt
+    # No unformatted f-string placeholders left behind
+    assert "{TOPICS_PROMPT_BLOCK}" not in prompt and "{THEMES_PROMPT_BLOCK}" not in prompt
 
 
 def test_message_budget_cap_counts_every_attempt(analyzer, monkeypatch):

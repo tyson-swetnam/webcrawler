@@ -51,6 +51,10 @@ def test_prompt_block_carries_exclusions():
         assert f"- {tid} (" in TOPICS_PROMPT_BLOCK
     assert "quantum dots" in TOPICS_PROMPT_BLOCK
     assert "cameras" in TOPICS_PROMPT_BLOCK
+    assert "condensed-matter" in TOPICS_PROMPT_BLOCK
+    assert "non-robotic prosthetics" in TOPICS_PROMPT_BLOCK
+    assert "joint infections" in TOPICS_PROMPT_BLOCK
+    assert "passing mention" in TOPICS_PROMPT_BLOCK
 
 
 @pytest.mark.parametrize(
