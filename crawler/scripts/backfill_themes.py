@@ -5,6 +5,12 @@ to bring older articles in line with new themes. Uses the Claude Code CLI
 (subscription auth) with a slim themes-only prompt, batching many articles
 per message to keep quota usage down.
 
+AI-only: this script re-tags AI-related rows (``is_ai_related``) only.
+Non-AI quantum/robotics rows are labelled by the analyzer (or the topic
+relabel), not here. The full taxonomy is still offered so AI articles about
+robots or qubits keep their robotics/quantum themes (validate_themes only
+logs themes outside the ``ai`` topic).
+
 Usage:
     # Tag only articles missing themes, max 500
     python -m crawler.scripts.backfill_themes --limit 500
@@ -57,6 +63,9 @@ _THEMES_SCHEMA = {
 
 _BATCH_SIZE = 25
 
+# The topic this script tags for (AI-related rows only).
+_TOPICS = ["ai"]
+
 
 def _build_prompt(batch: List[Article]) -> str:
     blocks = []
@@ -87,12 +96,16 @@ async def _tag_batch(batch: List[Article]) -> Dict[int, List[str]]:
     for item in raw_results or []:
         article_id = item.get("article_id")
         if article_id in expected and article_id not in tagged:
-            tagged[article_id] = validate_themes(item.get("themes"))
+            tagged[article_id] = validate_themes(item.get("themes"), topics=_TOPICS)
     return tagged
 
 
 def _build_query(db, retag_all: bool):
-    """Articles to tag: AI-related + analyzed, plus the themes-missing filter."""
+    """Articles to tag: AI-related + analyzed, plus the themes-missing filter.
+
+    Deliberately AI-only (not ``in_scope()``): the prompt and the
+    ``general_ai`` fallback only make sense for AI articles.
+    """
     q = db.query(Article).filter(
         and_(
             Article.is_ai_related == True,

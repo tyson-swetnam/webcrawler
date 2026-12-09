@@ -18,7 +18,8 @@ from crawler.db.session import init_db, get_db_manager
 from crawler.db.models import Article, URL, AIAnalysis, NotificationSent
 from crawler.ai.claude_cli import telemetry as claude_telemetry
 from crawler.ai.claude_code_analyzer import ClaudeCodeAnalyzer
-from crawler.ai.topics import set_topics
+from crawler.ai.topics import TOPIC_IDS, article_topics, is_in_scope, set_topics
+from crawler.db.filters import in_scope
 from crawler.notifiers.slack import SlackNotifier
 from crawler.notifiers.email import EmailNotifier
 from crawler.utils.local_exporter import LocalExporter
@@ -100,8 +101,7 @@ def _heal_archive_pages(html_gen, db, limit: int = 500) -> int:
         db.query(Article.published_date)
         .filter(
             and_(
-                Article.is_ai_related == True,
-                Article.last_analyzed != None,
+                in_scope(),
                 Article.published_date != None,
                 Article.published_date >= ARCHIVE_FLOOR_DATE,
                 Article.published_date <= today,
@@ -155,17 +155,30 @@ def _update_source_health():
 
 
 # Editorial (Top News) candidates come from this many days of analyzed
-# AI-related articles.
+# in-scope (AI / quantum / robotics) articles.
 EDITORIAL_LOOKBACK_DAYS = 7
 
 
+def _article_fields(art) -> list:
+    """Topic ids for an article, in TOPIC_IDS order.
+
+    Legacy rows have no stored topics; the ``is_ai_related`` column decides
+    AI membership (it is kept equal to ``'ai' in topics`` by set_topics, and
+    wins on conflict because several paths write the column directly).
+    """
+    stored = article_topics(art) or []
+    fields = {t for t in stored if t != "ai"}
+    if art.is_ai_related:
+        fields.add("ai")
+    return [t for t in TOPIC_IDS if t in fields]
+
+
 def _editorial_candidates(db) -> list:
-    """Analyzed AI-related articles from the editorial window, as plain dicts."""
+    """Analyzed in-scope articles from the editorial window, as plain dicts."""
     editorial_lookback = datetime.now(timezone.utc) - timedelta(days=EDITORIAL_LOOKBACK_DAYS)
     editorial_articles = db.query(Article).filter(
         and_(
-            Article.is_ai_related == True,
-            Article.last_analyzed != None,
+            in_scope(),
             Article.published_date >= editorial_lookback,
         )
     ).all()
@@ -183,6 +196,10 @@ def _editorial_candidates(db) -> list:
             'published_date': str(art.published_date) if art.published_date else '',
             'consensus_summary': analysis.consensus_summary if analysis else '',
             'article_metadata': art.article_metadata or {},
+            # Topic ids (not key points) and theme ids; the editor ignores
+            # keys it doesn't know.
+            'topics': _article_fields(art),
+            'themes': list((art.article_metadata or {}).get('themes') or []),
         })
     return candidates
 
@@ -202,6 +219,9 @@ def _save_top_news_snapshot(picks: list, candidates: list) -> None:
                 'url': c.get('url', ''),
                 'university': c.get('university_name', ''),
                 'published_date': c.get('published_date', ''),
+                # Snapshot readers default missing fields to ["ai"].
+                'fields': list(c.get('topics') or ['ai']),
+                'frontier': 'frontier_ai' in (c.get('themes') or []),
             }
             for c in candidates
         }
@@ -244,23 +264,23 @@ async def _curate_top_news(phase: str, candidates: list = None) -> list:
     return picks
 
 
-def _count_new_ai_articles(since) -> int:
-    """AI-related articles analyzed since `since` inside the editorial window."""
+def _count_new_relevant_articles(since) -> int:
+    """In-scope articles analyzed since `since` inside the editorial window."""
     editorial_lookback = datetime.now(timezone.utc) - timedelta(days=EDITORIAL_LOOKBACK_DAYS)
     with get_db_manager().session_scope() as db:
         return db.query(Article).filter(
             and_(
-                Article.is_ai_related == True,
+                in_scope(),
                 Article.last_analyzed >= since,
                 Article.published_date >= editorial_lookback,
             )
         ).count()
 
 
-async def _refresh_top_news(first_picks: list, new_ai_articles: int, quota_hit: bool, curate) -> tuple:
+async def _refresh_top_news(first_picks: list, new_relevant_articles: int, quota_hit: bool, curate) -> tuple:
     """Decide the run's final Top News picks after analysis.
 
-    The pre-analysis picks stand unless this run analyzed new AI-related
+    The pre-analysis picks stand unless this run analyzed new in-scope
     articles AND the subscription window still has room; a failed or empty
     re-curation never replaces picks that already exist.
 
@@ -268,8 +288,8 @@ async def _refresh_top_news(first_picks: list, new_ai_articles: int, quota_hit: 
     or "none".
     """
     fallback_source = "pre_analysis" if first_picks else "none"
-    if new_ai_articles <= 0:
-        logger.info("Top News: no new AI-related articles this run; keeping pre-analysis picks")
+    if new_relevant_articles <= 0:
+        logger.info("Top News: no new in-scope articles this run; keeping pre-analysis picks")
         return first_picks, fallback_source
     if quota_hit:
         logger.info("Top News: subscription window exhausted; keeping pre-analysis picks")
@@ -473,17 +493,17 @@ async def main():
         except Exception as e:
             logger.warning(f"Could not write pipeline stats (non-fatal): {e}")
 
-        # Phase 3.5: Refresh Top News only if this run analyzed new AI
+        # Phase 3.5: Refresh Top News only if this run analyzed new in-scope
         # articles and quota remains; otherwise the pre-analysis picks stand.
         if settings.enable_ai_analysis:
             try:
-                new_ai_articles = _count_new_ai_articles(start_time)
+                new_relevant_articles = _count_new_relevant_articles(start_time)
             except Exception as e:
-                logger.warning(f"Could not count newly analyzed AI articles (non-fatal): {e}")
-                new_ai_articles = 0
+                logger.warning(f"Could not count newly analyzed in-scope articles (non-fatal): {e}")
+                new_relevant_articles = 0
             editorial_picks, top_news_source = await _refresh_top_news(
                 editorial_picks,
-                new_ai_articles,
+                new_relevant_articles,
                 claude_telemetry.quota_hit,
                 _curate_top_news,
             )
@@ -782,7 +802,6 @@ def _store_batch(db, batch, analyses) -> int:
             relevance_score=analysis["consensus"].get("relevance_score"),
             processing_time_ms=analysis.get("processing_time_ms"),
         )
-        article.is_ai_related = analysis["consensus"]["is_ai_related"]
         article.ai_confidence_score = analysis["consensus"]["confidence"]
         article.last_analyzed = datetime.now(timezone.utc)
         db.add(ai_analysis)
@@ -800,10 +819,16 @@ def _store_batch(db, batch, analyses) -> int:
                 **(article.article_metadata or {}),
                 **meta_update,
             }
-        # Topics are derived from is_ai_related until the analyzer emits them.
-        # set_topics re-reads article_metadata (after the merge above) and
-        # reassigns a new dict, so themes/impact_scores survive.
-        set_topics(article, ["ai"] if article.is_ai_related else [], "analysis")
+        # set_topics is the single writer of topics and derives
+        # is_ai_related = 'ai' in topics. It re-reads article_metadata (after
+        # the merge above) and reassigns a new dict, so themes/impact_scores
+        # survive. Defensive: a consensus without a topics list falls back to
+        # the legacy boolean.
+        consensus = analysis["consensus"]
+        topics = consensus.get("topics")
+        if not isinstance(topics, list):
+            topics = ["ai"] if consensus.get("is_ai_related") else []
+        set_topics(article, topics, "analysis")
         stored += 1
     return stored
 
@@ -1055,11 +1080,11 @@ async def send_notifications(articles, analyses, db, editorial_picks=None):
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     exported_files = {}
 
-    # Filter for AI-related articles only
-    ai_articles = [art for art in articles if art.is_ai_related]
+    # Keep in-scope articles only (AI, quantum or robotics)
+    relevant_articles = [art for art in articles if is_in_scope(art)]
 
-    if not ai_articles:
-        logger.info("No AI-related articles found")
+    if not relevant_articles:
+        logger.info("No in-scope articles found")
         # Still export empty results if enabled
         if settings.save_results_to_file:
             try:
@@ -1069,7 +1094,7 @@ async def send_notifications(articles, analyses, db, editorial_picks=None):
             except Exception as e:
                 logger.error(f"Failed to export empty results: {e}")
 
-        # Generate HTML report even with no AI articles (for docs/ folder)
+        # Generate HTML report even with no in-scope articles (for docs/ folder)
         try:
             logger.info("Generating HTML report website (empty results)...")
             html_gen = HTMLReportGenerator(
@@ -1129,11 +1154,11 @@ async def send_notifications(articles, analyses, db, editorial_picks=None):
 
         return exported_files
 
-    logger.info(f"Processing {len(ai_articles)} AI-related articles")
+    logger.info(f"Processing {len(relevant_articles)} in-scope articles")
 
     # Prepare article data for notifications/export
     report_articles = []
-    for art in ai_articles:
+    for art in relevant_articles:
         # Get AI analysis for this article
         analysis = db.query(AIAnalysis).filter(
             AIAnalysis.article_id == art.article_id
@@ -1150,7 +1175,8 @@ async def send_notifications(articles, analyses, db, editorial_picks=None):
             'author': art.author,
             'word_count': art.word_count,
             'is_ai_related': art.is_ai_related,
-            'ai_confidence_score': art.ai_confidence_score
+            'ai_confidence_score': art.ai_confidence_score,
+            'topics': _article_fields(art),
         })
 
     # Export to local files (always runs if enabled)
@@ -1236,7 +1262,7 @@ async def send_notifications(articles, analyses, db, editorial_picks=None):
                 notification = NotificationSent(
                     notification_date=datetime.now(timezone.utc).date(),
                     channel='slack',
-                    articles_count=len(ai_articles),
+                    articles_count=len(relevant_articles),
                     recipients=[],  # Slack webhooks don't expose recipients
                     status='success'
                 )
@@ -1263,7 +1289,7 @@ async def send_notifications(articles, analyses, db, editorial_picks=None):
                 notification = NotificationSent(
                     notification_date=datetime.now(timezone.utc).date(),
                     channel='email',
-                    articles_count=len(ai_articles),
+                    articles_count=len(relevant_articles),
                     recipients=settings.email_to,
                     status='success'
                 )

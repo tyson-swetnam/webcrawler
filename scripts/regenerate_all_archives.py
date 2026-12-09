@@ -2,8 +2,9 @@
 """
 Rebuild the archive: one page per publication date, plus the search index.
 
-Finds every date (>= --since) on which an analyzed, AI-related article was
-published and regenerates its archive page. Pages are keyed by publication
+Finds every date (>= --since) on which an analyzed, in-scope article (AI,
+quantum or robotics — crawler.db.filters.in_scope) was published and
+regenerates its archive page. Pages are keyed by publication
 date — the axis the archive index displays — not by crawl date, so articles
 backfilled long after publication land on the correct pages.
 
@@ -31,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from crawler.config.settings import settings
 from crawler.db.session import init_db, get_db
 from crawler.db.models import Article
+from crawler.db.filters import in_scope
 from crawler.utils.html_generator import HTMLReportGenerator
 
 
@@ -53,13 +55,12 @@ def main():
         echo=False
     )
 
-    print(f"Finding publication dates with analyzed AI articles (since {since})...")
+    print(f"Finding publication dates with analyzed in-scope articles (since {since})...")
     with get_db() as session:
         stmt = (
             session.query(Article.published_date)
             .filter(
-                Article.is_ai_related == True,
-                Article.last_analyzed != None,
+                in_scope(),  # analyzed AND (AI OR quantum OR robotics)
                 Article.published_date != None,
                 Article.published_date >= since,
                 Article.published_date <= today,

@@ -49,6 +49,16 @@ def test_validate_themes_caps_at_five():
     assert len(validate_themes(ids)) <= 5
 
 
+def test_validate_themes_dedupes_and_lowercases():
+    assert validate_themes(["NLP_LLMS", "nlp_llms", " 'general_ai' "]) == ["nlp_llms", "general_ai"]
+
+
+def test_validate_themes_with_topics_is_log_only():
+    # Off-topic themes are logged, not dropped (for now)
+    assert validate_themes(["robotics", "nlp_llms"], ["ai"]) == ["robotics", "nlp_llms"]
+    assert validate_themes(["quantum_sensing"], ["robotics"]) == ["quantum_sensing"]
+
+
 def _candidates(n):
     return [
         {"article_id": i, "title": f"T{i}", "consensus_summary": "s",
