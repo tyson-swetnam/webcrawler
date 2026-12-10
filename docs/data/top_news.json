@@ -1,10 +1,20 @@
 {
-  "generated_at": "2026-12-10T03:17:43",
+  "generated_at": "2026-12-10T08:19:39",
   "picks": [
     {
       "rank": 1,
+      "article_id": 89447,
+      "editorial_note": "A $74.8 million grant from the OpenAI Foundation to the Global Prisma Consortium, anchored at the University of Lagos, is one of the largest AI-for-development funding commitments of the year and directly targets maternal and child mortality in Nigeria.",
+      "impact_category": "Major Funding",
+      "title": "CCTRIS, Nigeria to Advance Maternal, Newborn and Child Health Research in Nigeria through $74.8 Million OpenAI Foundation Award to Global Prisma Consortium - University Of Lagos",
+      "url": "https://unilag.edu.ng/cctris-nigeria-to-advance-maternal-newborn-and-child-health-research-in-nigeria-through-74-8-million-openai-foundation-award-to-global-prisma-consortium/",
+      "university": "University of Lagos",
+      "published_date": "2026-12-09"
+    },
+    {
+      "rank": 2,
       "article_id": 86874,
-      "editorial_note": "A $15M NSF Expeditions award is one of the most competitive and largest basic-research grants in computing \u2014 this funds a multi-year push to build brain-computer interfaces for treating neurological disorders and improving prosthetics.",
+      "editorial_note": "A $15 million NSF Expeditions award puts Princeton at the center of next-generation brain-computer interface research, with direct potential to improve treatment for neurological disorders and prosthetics.",
       "impact_category": "Major Funding",
       "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
       "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
@@ -12,9 +22,19 @@
       "published_date": "2026-12-04"
     },
     {
-      "rank": 2,
+      "rank": 3,
+      "article_id": 89251,
+      "editorial_note": "Fermilab and Lawrence Berkeley National Laboratory's AI inference-as-service pipeline on the DOE's American Science Cloud marks a genuine infrastructure breakthrough for processing massive physics datasets, with implications well beyond particle physics.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "SI-powered platform turbocharges physics data processing with inference as a service",
+      "url": "https://news.fnal.gov/2026/12/si-powered-platform-turbocharges-physics-data-processing-with-inference-as-a-service/",
+      "university": "Fermi National Accelerator Laboratory",
+      "published_date": "2026-12-09"
+    },
+    {
+      "rank": 4,
       "article_id": 87740,
-      "editorial_note": "An AI tool that caught every confirmed kidney cancer case in a real-world UK screening trial demonstrates clinical-grade diagnostic performance outside the lab, with direct potential to improve early cancer detection at scale.",
+      "editorial_note": "Cambridge's RADAR tool correctly flagged every confirmed kidney cancer case in a real-world UK screening trial, a rare example of an AI diagnostic clearing the bar of real clinical deployment rather than a lab benchmark.",
       "impact_category": "Scientific Breakthrough",
       "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
       "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
@@ -22,9 +42,9 @@
       "published_date": "2026-12-04"
     },
     {
-      "rank": 3,
+      "rank": 5,
       "article_id": 88527,
-      "editorial_note": "ORNL's Frontier supercomputer nearly doubled the world record on the Graph500 benchmark, a milestone in large-scale graph processing that underpins next-generation AI and data-intensive scientific computing.",
+      "editorial_note": "Oak Ridge's Frontier supercomputer nearly doubled the previous Graph500 world record, a superlative achievement in the data-intensive computing that underpins large-scale AI and scientific discovery.",
       "impact_category": "Scientific Breakthrough",
       "title": "DOE\u2019s Frontier supercomputer sets record with new algorithm for data-intensive problems",
       "url": "https://www.ornl.gov/news/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
@@ -32,9 +52,19 @@
       "published_date": "2026-12-07"
     },
     {
-      "rank": 4,
+      "rank": 6,
+      "article_id": 89553,
+      "editorial_note": "HPE's $10 million investment is the largest corporate cash gift in the University of Houston's history, signaling deepening industry commitment to AI education and research infrastructure.",
+      "impact_category": "Major Funding",
+      "title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
+      "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
+      "university": "University of Houston",
+      "published_date": "2026-12-09"
+    },
+    {
+      "rank": 7,
       "article_id": 88477,
-      "editorial_note": "EPFL's open-source MatInvent model uses generative AI and reinforcement learning to design new materials with target properties, sharply cutting the costly simulation work traditionally required for materials discovery.",
+      "editorial_note": "EPFL's open-source MatInvent model uses reinforcement learning to design new materials with targeted properties, sharply cutting the computational cost of materials discovery across chemistry and engineering.",
       "impact_category": "Scientific Breakthrough",
       "title": "AI designs new materials with fewer calculations",
       "url": "https://news.epfl.ch/news/ai-designs-new-materials-with-fewer-calculations/",
@@ -42,64 +72,34 @@
       "published_date": "2026-12-07"
     },
     {
-      "rank": 5,
-      "article_id": 88505,
-      "editorial_note": "HKUST's PathSegmentor lets pathologists segment tumor and cell structures in medical images using plain-language prompts, a foundation-model advance that could meaningfully speed up cancer diagnostics workflows.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "HKUST Researchers Develop Natural-Language-Guided AI Foundation Model to Streamline Pathology Image Segmentation",
-      "url": "https://hkust.edu.hk/news/hkust-researchers-develop-natural-language-guided-ai-foundation-model-streamline-pathology",
-      "university": "Hong Kong Univ. of Science and Technology",
-      "published_date": "2026-12-07"
-    },
-    {
-      "rank": 6,
-      "article_id": 87900,
-      "editorial_note": "An $18.4M NSF renewal for Georgia Tech's AI-ALOE institute, with Georgia State leadership, sustains a major national effort to apply AI to adult learning and online education at scale.",
-      "impact_category": "Major Funding",
-      "title": "Georgia State Researcher to Help Advance AI-Powered Adult Learning Through Major NSF Grant - Georgia State University News",
-      "url": "https://news.gsu.edu/2026/12/04/georgia-state-researcher-to-help-advance-ai-powered-adult-learning-through-major-nsf-grant/",
-      "university": "Georgia State University",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 7,
-      "article_id": 88512,
-      "editorial_note": "Three new grants, including $1.94M from NASA, back edge-AI systems spanning wildfire prediction, satellite/drone communications, and smart manufacturing \u2014 a broad, well-funded push toward deployable AI infrastructure.",
-      "impact_category": "Major Funding",
-      "title": "New advances in Edge AI could help predict wildfires, improve satellite communications and make manufacturing smarter",
-      "url": "https://news.clemson.edu/new-advances-in-edge-ai-could-help-predict-wildfires-improve-satellite-communications-and-make-manufacturing-smarter/",
-      "university": "Clemson University",
-      "published_date": "2026-12-07"
-    },
-    {
       "rank": 8,
-      "article_id": 89151,
-      "editorial_note": "Purdue engineers working with Saab and DARPA developed adaptive algorithms enabling autonomous marine vehicles to dock in rough, unpredictable waters \u2014 a notable academia-defense-industry partnership with real operational stakes.",
+      "article_id": 89568,
+      "editorial_note": "EPFL's collaboration with Anthropic and MIT produced FlashProve, a zero-knowledge cryptographic system that can verify which AI model generated a response \u2014 a meaningful step toward trustworthy, auditable AI.",
       "impact_category": "Strategic Partnership",
-      "title": "Boats dock autonomously in unpredictable waters using adaptive algorithms",
-      "url": "https://www.purdue.edu/newsroom/2026/Q4/boats-dock-autonomously-in-unpredictable-waters-using-adaptive-algorithms/",
-      "university": "Purdue University-Main Campus",
-      "published_date": "2026-12-08"
+      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
+      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
+      "university": "EPFL",
+      "published_date": "2026-12-10"
     },
     {
       "rank": 9,
-      "article_id": 88242,
-      "editorial_note": "A DARPA-developed cyber mission planning platform has officially transitioned to U.S. Cyber Command as a program of record, marking a rare and significant move of defense R&D into live operational policy.",
-      "impact_category": "Policy Impact",
-      "title": "DARPA-developed cyber planning tech transitions to U.S. Cyber Command",
-      "url": "https://www.darpa.mil/news/2026/ipto",
-      "university": "DARPA",
-      "published_date": "2026-12-04"
+      "article_id": 89458,
+      "editorial_note": "UT Arlington's leadership of a new global AI-for-agriculture consortium, built on a Feed the Future-style partnership with Kansas State and international partners, extends AI's real-world reach to smallholder farmers across Asia.",
+      "impact_category": "Strategic Partnership",
+      "title": "UTA leads global AI effort to help farmers",
+      "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers",
+      "university": "The University of Texas at Arlington",
+      "published_date": "2026-12-09"
     },
     {
       "rank": 10,
-      "article_id": 88935,
-      "editorial_note": "Manchester and agribusiness giant Syngenta signed an MoU combining AI, digital twins, and quantum computing to tackle global agriculture and supply-chain challenges \u2014 a significant industry-academia alliance with global reach.",
-      "impact_category": "Strategic Partnership",
-      "title": "New collaboration to accelerate innovation in AI and supply chainsl",
-      "url": "https://www.manchester.ac.uk/about/news/new-collaboration-to-accelerate-innovation-in-ai-digital-twins-and-global-supply-chains/",
-      "university": "University of Manchester",
-      "published_date": "2026-12-08"
+      "article_id": 89329,
+      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework, responding to the 2025 White House AI Action Plan, shapes how AI research and deployment risk will be governed nationally.",
+      "impact_category": "Policy Impact",
+      "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
+      "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+      "university": "NIST",
+      "published_date": "2026-12-09"
     }
   ]
 }
