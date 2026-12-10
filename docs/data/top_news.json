@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T08:19:39",
+  "generated_at": "2026-12-10T13:04:24",
   "picks": [
     {
       "rank": 1,
       "article_id": 89447,
-      "editorial_note": "A $74.8 million grant from the OpenAI Foundation to the Global Prisma Consortium, anchored at the University of Lagos, is one of the largest AI-for-development funding commitments of the year and directly targets maternal and child mortality in Nigeria.",
+      "editorial_note": "A $74.8 million award from the OpenAI Foundation \u2014 one of the largest single AI-for-good grants seen this week \u2014 will fund a global consortium led through the University of Lagos to expand maternal, newborn, and child health research across Nigeria, showing AI philanthropy driving real public-health infrastructure in the Global South.",
       "impact_category": "Major Funding",
       "title": "CCTRIS, Nigeria to Advance Maternal, Newborn and Child Health Research in Nigeria through $74.8 Million OpenAI Foundation Award to Global Prisma Consortium - University Of Lagos",
       "url": "https://unilag.edu.ng/cctris-nigeria-to-advance-maternal-newborn-and-child-health-research-in-nigeria-through-74-8-million-openai-foundation-award-to-global-prisma-consortium/",
@@ -14,7 +14,7 @@
     {
       "rank": 2,
       "article_id": 86874,
-      "editorial_note": "A $15 million NSF Expeditions award puts Princeton at the center of next-generation brain-computer interface research, with direct potential to improve treatment for neurological disorders and prosthetics.",
+      "editorial_note": "Princeton-led researchers secured $15 million from NSF's prestigious Expeditions in Computing program to build next-generation brain-computer interfaces, a flagship federal bet on a technology with direct implications for treating neurological disorders and advancing prosthetics.",
       "impact_category": "Major Funding",
       "title": "Initiative to develop brain-computer interfaces receives $15 million in federal funding",
       "url": "https://www.cs.princeton.edu/news/initiative-develop-brain-computer-interfaces-receives-15-million-federal-funding",
@@ -23,8 +23,28 @@
     },
     {
       "rank": 3,
+      "article_id": 89329,
+      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework, written in direct response to the 2025 White House AI Action Plan, signals how the U.S. government's official approach to governing advanced AI systems is evolving and will shape compliance expectations nationwide.",
+      "impact_category": "Policy Impact",
+      "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
+      "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+      "university": "NIST",
+      "published_date": "2026-12-09"
+    },
+    {
+      "rank": 4,
+      "article_id": 88242,
+      "editorial_note": "A DARPA-developed AI-driven cyber mission planning platform has graduated into a formal U.S. Cyber Command program of record, a rare and consequential example of defense-research AI moving from lab prototype to operational national security infrastructure.",
+      "impact_category": "Policy Impact",
+      "title": "DARPA-developed cyber planning tech transitions to U.S. Cyber Command",
+      "url": "https://www.darpa.mil/news/2026/ipto",
+      "university": "DARPA",
+      "published_date": "2026-12-04"
+    },
+    {
+      "rank": 5,
       "article_id": 89251,
-      "editorial_note": "Fermilab and Lawrence Berkeley National Laboratory's AI inference-as-service pipeline on the DOE's American Science Cloud marks a genuine infrastructure breakthrough for processing massive physics datasets, with implications well beyond particle physics.",
+      "editorial_note": "Fermilab and Lawrence Berkeley National Laboratory's new AI inference-as-a-service pipeline on the DOE's American Science Cloud dramatically accelerates processing of massive physics datasets, a scientific-computing breakthrough with broad implications for how national labs deploy AI at scale.",
       "impact_category": "Scientific Breakthrough",
       "title": "SI-powered platform turbocharges physics data processing with inference as a service",
       "url": "https://news.fnal.gov/2026/12/si-powered-platform-turbocharges-physics-data-processing-with-inference-as-a-service/",
@@ -32,19 +52,9 @@
       "published_date": "2026-12-09"
     },
     {
-      "rank": 4,
-      "article_id": 87740,
-      "editorial_note": "Cambridge's RADAR tool correctly flagged every confirmed kidney cancer case in a real-world UK screening trial, a rare example of an AI diagnostic clearing the bar of real clinical deployment rather than a lab benchmark.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
-      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
-      "university": "University of Cambridge",
-      "published_date": "2026-12-04"
-    },
-    {
-      "rank": 5,
+      "rank": 6,
       "article_id": 88527,
-      "editorial_note": "Oak Ridge's Frontier supercomputer nearly doubled the previous Graph500 world record, a superlative achievement in the data-intensive computing that underpins large-scale AI and scientific discovery.",
+      "editorial_note": "Oak Ridge's Frontier supercomputer nearly doubled the previous Graph500 world record, processing over 750 trillion connections per second \u2014 a landmark demonstration of the graph-search capability underpinning next-generation AI and scientific discovery workloads.",
       "impact_category": "Scientific Breakthrough",
       "title": "DOE\u2019s Frontier supercomputer sets record with new algorithm for data-intensive problems",
       "url": "https://www.ornl.gov/news/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
@@ -52,9 +62,19 @@
       "published_date": "2026-12-07"
     },
     {
-      "rank": 6,
+      "rank": 7,
+      "article_id": 87740,
+      "editorial_note": "Cambridge's RADAR tool correctly flagged every confirmed kidney cancer case in a real-world UK screening trial, a rare instance of an AI diagnostic tool proving itself not just in the lab but in live clinical deployment with potential to reshape cancer screening.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI tool detects all confirmed kidney cancers in real-world UK cancer screening trial",
+      "url": "https://www.cam.ac.uk/research/news/ai-tool-detects-all-confirmed-kidney-cancers-in-real-world-uk-cancer-screening-trial",
+      "university": "University of Cambridge",
+      "published_date": "2026-12-04"
+    },
+    {
+      "rank": 8,
       "article_id": 89553,
-      "editorial_note": "HPE's $10 million investment is the largest corporate cash gift in the University of Houston's history, signaling deepening industry commitment to AI education and research infrastructure.",
+      "editorial_note": "HPE's $10 million investment in the University of Houston \u2014 the largest corporate cash gift in the university's history \u2014 funds a new AI professorship and expanded computing infrastructure, illustrating how major tech firms are directly shaping university AI research capacity.",
       "impact_category": "Major Funding",
       "title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
       "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
@@ -62,19 +82,9 @@
       "published_date": "2026-12-09"
     },
     {
-      "rank": 7,
-      "article_id": 88477,
-      "editorial_note": "EPFL's open-source MatInvent model uses reinforcement learning to design new materials with targeted properties, sharply cutting the computational cost of materials discovery across chemistry and engineering.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI designs new materials with fewer calculations",
-      "url": "https://news.epfl.ch/news/ai-designs-new-materials-with-fewer-calculations/",
-      "university": "EPFL",
-      "published_date": "2026-12-07"
-    },
-    {
-      "rank": 8,
+      "rank": 9,
       "article_id": 89568,
-      "editorial_note": "EPFL's collaboration with Anthropic and MIT produced FlashProve, a zero-knowledge cryptographic system that can verify which AI model generated a response \u2014 a meaningful step toward trustworthy, auditable AI.",
+      "editorial_note": "EPFL, Anthropic, and MIT jointly built FlashProve, a cryptographic zero-knowledge-proof system that can verify which AI model actually generated a response \u2014 a notable academia-industry collaboration addressing the growing problem of AI trust and provenance.",
       "impact_category": "Strategic Partnership",
       "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
       "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
@@ -82,24 +92,14 @@
       "published_date": "2026-12-10"
     },
     {
-      "rank": 9,
-      "article_id": 89458,
-      "editorial_note": "UT Arlington's leadership of a new global AI-for-agriculture consortium, built on a Feed the Future-style partnership with Kansas State and international partners, extends AI's real-world reach to smallholder farmers across Asia.",
-      "impact_category": "Strategic Partnership",
-      "title": "UTA leads global AI effort to help farmers",
-      "url": "https://www.uta.edu/news/news-releases/2026/12/09/uta-leads-global-ai-effort-to-help-farmers",
-      "university": "The University of Texas at Arlington",
-      "published_date": "2026-12-09"
-    },
-    {
       "rank": 10,
-      "article_id": 89329,
-      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework, responding to the 2025 White House AI Action Plan, shapes how AI research and deployment risk will be governed nationally.",
-      "impact_category": "Policy Impact",
-      "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
-      "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
-      "university": "NIST",
-      "published_date": "2026-12-09"
+      "article_id": 87900,
+      "editorial_note": "Georgia Tech's AI-ALOE institute secured an $18.4 million NSF renewal, with Georgia State's Min Kyu Kim helping lead the effort, extending a major federal investment in using AI to transform adult learning and online education.",
+      "impact_category": "Major Funding",
+      "title": "Georgia State Researcher to Help Advance AI-Powered Adult Learning Through Major NSF Grant - Georgia State University News",
+      "url": "https://news.gsu.edu/2026/12/04/georgia-state-researcher-to-help-advance-ai-powered-adult-learning-through-major-nsf-grant/",
+      "university": "Georgia State University",
+      "published_date": "2026-12-04"
     }
   ]
 }
