@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11T08:21:58",
+  "generated_at": "2026-12-11T13:04:11",
   "picks": [
     {
       "rank": 1,
       "article_id": 89447,
-      "editorial_note": "A $74.8 million award from the OpenAI Foundation to the Global PRISMA Consortium, channeled through University of Lagos's CCTRIS center, is one of the largest AI-linked philanthropic commitments this week and directly targets maternal and child health outcomes in Nigeria.",
+      "editorial_note": "A $74.8M award from the OpenAI Foundation to the Global PRISMA Consortium, channeled through University of Lagos's CCTRIS center, is one of the largest AI-philanthropy commitments yet aimed at maternal and child health in the developing world \u2014 a rare case of a major AI lab's foundation funding frontline global health research at this scale.",
       "impact_category": "Major Funding",
       "title": "CCTRIS, Nigeria to Advance Maternal, Newborn and Child Health Research in Nigeria through $74.8 Million OpenAI Foundation Award to Global Prisma Consortium - University Of Lagos",
       "url": "https://unilag.edu.ng/cctris-nigeria-to-advance-maternal-newborn-and-child-health-research-in-nigeria-through-74-8-million-openai-foundation-award-to-global-prisma-consortium/",
@@ -14,7 +14,7 @@
     {
       "rank": 2,
       "article_id": 89877,
-      "editorial_note": "RWTH Aachen's \u20ac22M share of a \u20ac100M, six-university/two-Fraunhofer-Institute consortium (KIRO.NRW) represents a major regional bet on building real-world robotics research infrastructure, with high scientific and partnership value.",
+      "editorial_note": "RWTH Aachen's \u20ac22M stake in the \u20ac100M NRW-funded KIRO.NRW consortium \u2014 spanning six universities and two Fraunhofer Institutes \u2014 represents a major regional bet on real-world robotics infrastructure, the kind of multi-institution capital investment that reshapes a field's research capacity for years.",
       "impact_category": "Major Funding",
       "title": "RWTH Receives Millions in Funding to Advance the Field of Robotics | RWTH Aachen University | EN",
       "url": "https://www.rwth-aachen.de/go/id/bstuqt?lidx=1",
@@ -23,18 +23,8 @@
     },
     {
       "rank": 3,
-      "article_id": 89329,
-      "editorial_note": "NIST's draft Super Intelligence Risk Management Framework 2.0, responding to the White House AI Action Plan, is a concrete policy development that will shape how institutions and industry govern advanced AI risk.",
-      "impact_category": "Policy Impact",
-      "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
-      "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
-      "university": "NIST",
-      "published_date": "2026-12-09"
-    },
-    {
-      "rank": 4,
       "article_id": 89251,
-      "editorial_note": "Fermilab and Lawrence Berkeley National Lab's AI inference-as-a-service pipeline on DOE's American Science Cloud dramatically accelerates physics data processing, a scientific-computing breakthrough with broad applicability across experiments.",
+      "editorial_note": "Fermilab and Lawrence Berkeley National Laboratory's AI-driven inference-as-a-service pipeline on DOE's American Science Cloud dramatically accelerates processing of massive physics datasets, a concrete demonstration of national-lab-scale AI infrastructure paying off for fundamental science.",
       "impact_category": "Scientific Breakthrough",
       "title": "SI-powered platform turbocharges physics data processing with inference as a service",
       "url": "https://news.fnal.gov/2026/12/si-powered-platform-turbocharges-physics-data-processing-with-inference-as-a-service/",
@@ -42,19 +32,19 @@
       "published_date": "2026-12-09"
     },
     {
-      "rank": 5,
-      "article_id": 89568,
-      "editorial_note": "EPFL's FlashProve, built with Anthropic and MIT, uses zero-knowledge cryptography to verify AI-generated content without revealing model internals \u2014 a novel trust mechanism increasingly critical as AI outputs proliferate.",
+      "rank": 4,
+      "article_id": 89766,
+      "editorial_note": "ORNL's STORM framework, trained on the Frontier supercomputer, unifies simulation and observational data assimilation into generative AI weather forecasting \u2014 a methodological advance with direct implications for forecast accuracy and speed at a national scale.",
       "impact_category": "Scientific Breakthrough",
-      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
-      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
-      "university": "EPFL",
+      "title": "ORNL\u2019s Frontier supercharges weather forecasts for science",
+      "url": "https://www.ornl.gov/news/ornls-frontier-supercharges-weather-forecasts-for-science/",
+      "university": "Oak Ridge National Laboratory",
       "published_date": "2026-12-10"
     },
     {
-      "rank": 6,
+      "rank": 5,
       "article_id": 88527,
-      "editorial_note": "ORNL's Frontier supercomputer nearly doubled the previous Graph500 world record at 750 trillion connections per second, a benchmark result with direct implications for large-scale AI and data-intensive science.",
+      "editorial_note": "Frontier's new Graph500 world record \u2014 nearly double the prior best at over 750 trillion connections per second \u2014 pushes forward the graph-search capability that underpins large-scale AI and data-intensive scientific computing.",
       "impact_category": "Scientific Breakthrough",
       "title": "DOE\u2019s Frontier supercomputer sets record with new algorithm for data-intensive problems",
       "url": "https://www.ornl.gov/news/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
@@ -62,9 +52,19 @@
       "published_date": "2026-12-07"
     },
     {
+      "rank": 6,
+      "article_id": 89568,
+      "editorial_note": "EPFL's FlashProve, built with Anthropic and MIT researchers, uses zero-knowledge proofs to cryptographically verify which AI model generated a response \u2014 a notable academia-industry collaboration tackling AI trust and provenance at a technical level.",
+      "impact_category": "Strategic Partnership",
+      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
+      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
+      "university": "EPFL",
+      "published_date": "2026-12-10"
+    },
+    {
       "rank": 7,
       "article_id": 88505,
-      "editorial_note": "HKUST's PathSegmentor lets clinicians segment pathology images using natural language, a foundation-model advance that could meaningfully reduce diagnostic workload in cancer pathology.",
+      "editorial_note": "HKUST's PathSegmentor lets clinicians segment pathology images using natural-language descriptions instead of manual annotation, a foundation-model advance that could meaningfully reduce diagnostic workload in cancer pathology.",
       "impact_category": "Scientific Breakthrough",
       "title": "HKUST Researchers Develop Natural-Language-Guided AI Foundation Model to Streamline Pathology Image Segmentation",
       "url": "https://hkust.edu.hk/news/hkust-researchers-develop-natural-language-guided-ai-foundation-model-streamline-pathology",
@@ -73,33 +73,33 @@
     },
     {
       "rank": 8,
-      "article_id": 89307,
-      "editorial_note": "HKUST and Sun Yat-sen University's CRISP model aids real-time intraoperative cancer diagnosis, a direct clinical application of AI with immediate patient-care impact.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "HKUST and Sun Yat-sen University Jointly Develop AI Model to Enhance Intraoperative Frozen Section Diagnosis",
-      "url": "https://hkust.edu.hk/news/hkust-and-sun-yat-sen-university-jointly-develop-ai-model-enhance-intraoperative-frozen",
-      "university": "Hong Kong Univ. of Science and Technology",
+      "article_id": 89329,
+      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework, responding to the White House AI Action Plan and opened for public comment, is a concrete step in federal AI governance that will shape how institutions assess frontier-AI risk.",
+      "impact_category": "Policy Impact",
+      "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
+      "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+      "university": "NIST",
       "published_date": "2026-12-09"
     },
     {
       "rank": 9,
+      "article_id": 89731,
+      "editorial_note": "A University of Auckland mathematician's discussion of a claimed AI-assisted proof of the Riemann hypothesis spotlights a potentially field-defining moment for mathematics \u2014 if substantiated, one of the most significant applications of AI to pure research ever reported.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Mathematician Cristian Calude on the AI maths revolution",
+      "url": "https://www.auckland.ac.nz/en/news/2026/12/11/maths-revolution-cristian-calude.html",
+      "university": "University of Auckland",
+      "published_date": "2026-12-11"
+    },
+    {
+      "rank": 10,
       "article_id": 89553,
-      "editorial_note": "HPE's $10 million investment \u2014 the largest corporate cash gift in University of Houston's history \u2014 funds a new AI professorship and expanded computing capacity, a significant industry-academia funding commitment.",
+      "editorial_note": "HPE's $10 million investment at the University of Houston \u2014 the largest corporate cash gift in the university's history \u2014 funds a new AI professorship and expanded computing infrastructure, a significant vote of industry confidence in university-based AI research.",
       "impact_category": "Major Funding",
       "title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
       "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
       "university": "University of Houston",
       "published_date": "2026-12-09"
-    },
-    {
-      "rank": 10,
-      "article_id": 89151,
-      "editorial_note": "Purdue's work with Saab and DARPA on adaptive algorithms for autonomous marine docking demonstrates a defense-relevant partnership translating AI research into real-world robotics capability.",
-      "impact_category": "Strategic Partnership",
-      "title": "Boats dock autonomously in unpredictable waters using adaptive algorithms",
-      "url": "https://www.purdue.edu/newsroom/2026/Q4/boats-dock-autonomously-in-unpredictable-waters-using-adaptive-algorithms/",
-      "university": "Purdue University-Main Campus",
-      "published_date": "2026-12-08"
     }
   ]
 }
