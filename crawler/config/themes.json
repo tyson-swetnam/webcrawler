@@ -1,116 +1,222 @@
 {
-  "version": 1,
-  "description": "Fixed taxonomy of AI-research themes used to tag every article during Claude analysis. Closed-vocabulary tagging keeps the analytics dashboard's charts comparable across time. Add new themes here (with stable ids — never rename existing ids) and run a backfill to retag historical articles.",
+  "version": 2,
+  "description": "Fixed taxonomy of research themes used to tag every article during Claude analysis. Each theme lists the coverage topics (crawler/config/topics.json: ai, quantum, robotics) it belongs to; themes listing all three are cross-topic. Closed-vocabulary tagging keeps the analytics dashboard's charts comparable across time. Add new themes here (with stable ids — never rename existing ids) and run a backfill to retag historical articles.",
   "themes": [
     {
       "id": "biomedical_ai",
       "label": "Biomedical AI",
+      "topics": ["ai"],
       "description": "AI applied to medicine, drug discovery, diagnostics, genomics, clinical trials, biology."
     },
     {
       "id": "neuroscience_ai",
       "label": "Neuroscience & BCI",
+      "topics": ["ai"],
       "description": "Brain-computer interfaces, computational neuroscience, AI-decoded neural signals."
     },
     {
       "id": "robotics",
-      "label": "Robotics",
-      "description": "Robots, mechatronics, embodied AI, drones, prosthetics, manipulation, mobility."
+      "label": "Robotics (general)",
+      "topics": ["robotics"],
+      "description": "Robotics news that doesn't fit a more specific robotics theme: general robot design, mechatronics, manipulation, locomotion, humanoid hardware, robotics competitions and education. Robot learning goes to embodied_ai; drones and space/underwater robots to field_robotics; prosthetics and exoskeletons to medical_robotics."
     },
     {
       "id": "autonomous_vehicles",
       "label": "Autonomous Vehicles",
-      "description": "Self-driving cars, drones with autonomy, autonomous shipping, navigation systems."
+      "topics": ["ai", "robotics"],
+      "description": "Self-driving cars, autonomous drones/aircraft, autonomous shipping and vessels, autonomous navigation systems."
     },
     {
       "id": "nlp_llms",
       "label": "NLP & LLMs",
+      "topics": ["ai"],
       "description": "Large language models, chatbots, machine translation, text understanding, retrieval-augmented generation."
     },
     {
       "id": "computer_vision",
       "label": "Computer Vision",
+      "topics": ["ai"],
       "description": "Image and video understanding, object detection, segmentation, medical imaging analysis."
     },
     {
       "id": "generative_ai",
       "label": "Generative AI",
+      "topics": ["ai"],
       "description": "Image, audio, video, or 3D generation; diffusion models; creative AI; deepfakes."
     },
     {
       "id": "ai_ethics",
       "label": "AI Ethics & Fairness",
+      "topics": ["ai"],
       "description": "Bias, fairness, accountability, responsible AI, sociotechnical critiques, equity."
     },
     {
       "id": "ai_safety",
       "label": "AI Safety & Alignment",
-      "description": "Alignment, red-teaming, model robustness, adversarial attacks, content safety."
+      "topics": ["ai"],
+      "description": "Near-term safety and robustness of deployed AI systems: red-teaming, adversarial attacks, model robustness, content safety, reliability testing. For alignment of advanced AI tag both frontier_ai and ai_safety."
     },
     {
       "id": "ai_policy",
-      "label": "AI Policy & Governance",
-      "description": "Regulation, government policy, AI in national security/defense, export controls, legal frameworks."
+      "label": "Policy & Governance",
+      "topics": ["ai", "quantum", "robotics"],
+      "description": "Regulation, government policy, national security/defense, export controls and legal frameworks for AI, quantum or robotics."
     },
     {
       "id": "climate_ai",
       "label": "Climate & Environment",
+      "topics": ["ai"],
       "description": "Climate modeling, weather, environmental monitoring, sustainability, conservation, ocean/forest science."
     },
     {
       "id": "agriculture_ai",
       "label": "Agriculture & Food",
+      "topics": ["ai"],
       "description": "Precision agriculture, crop modeling, food systems, agricultural security."
     },
     {
       "id": "education_ai",
       "label": "AI in Education",
+      "topics": ["ai"],
       "description": "AI for teaching and learning, ChatGPT-in-classroom, academic-integrity policies, ed-tech."
     },
     {
       "id": "materials_ai",
       "label": "Materials & Chemistry",
+      "topics": ["ai"],
       "description": "AI-driven materials discovery, computational chemistry, energy materials, novel compounds."
     },
     {
       "id": "physics_ai",
       "label": "Physics & Astronomy",
+      "topics": ["ai"],
       "description": "AI applied to physics, astronomy, particle physics, cosmology, scientific simulation."
     },
     {
       "id": "hpc_systems",
       "label": "HPC & AI Systems",
-      "description": "Supercomputing, AI infrastructure, GPU/TPU clusters, distributed training, AI hardware/chips, thermodynamic or neuromorphic computing."
+      "topics": ["ai", "quantum", "robotics"],
+      "description": "Supercomputing, AI infrastructure, GPU/TPU clusters, distributed training, AI hardware/chips, thermodynamic or neuromorphic computing. Quantum processors and quantum hardware go to the quantum themes."
     },
     {
       "id": "ai_security",
       "label": "AI & Cybersecurity",
+      "topics": ["ai"],
       "description": "AI for cybersecurity, threat detection, AI-assisted defense or attack, vulnerability discovery."
     },
     {
       "id": "ai_partnerships",
       "label": "Partnerships & Industry",
-      "description": "Industry-academia collaborations, MOUs, cloud-provider partnerships, joint research centers."
+      "topics": ["ai", "quantum", "robotics"],
+      "description": "Industry-academia collaborations, MOUs, cloud-provider partnerships, joint research centers (AI, quantum or robotics)."
     },
     {
       "id": "ai_funding",
       "label": "Funding & Awards",
-      "description": "Grants, awards, named professorships, philanthropic gifts, federal funding announcements."
+      "topics": ["ai", "quantum", "robotics"],
+      "description": "Grants, awards, named professorships, philanthropic gifts, federal funding announcements (AI, quantum or robotics)."
     },
     {
       "id": "ai_workforce",
       "label": "Workforce & Training",
-      "description": "AI workforce development, micro-credentials, professional training, AI literacy initiatives."
+      "topics": ["ai", "quantum", "robotics"],
+      "description": "Workforce development, micro-credentials, professional training, degree programs and literacy initiatives (AI, quantum or robotics)."
     },
     {
       "id": "explainable_ai",
       "label": "Explainable AI",
+      "topics": ["ai"],
       "description": "Interpretability, model explanation, mechanistic understanding, transparency tools."
     },
     {
       "id": "general_ai",
       "label": "General / Other",
-      "description": "AI news that doesn't fit any specific theme above (broad announcements, events, opinion pieces)."
+      "topics": ["ai"],
+      "description": "AI news that doesn't fit a more specific AI theme (broad announcements, events, opinion pieces)."
+    },
+    {
+      "id": "frontier_ai",
+      "label": "Frontier AI & Superintelligence",
+      "topics": ["ai"],
+      "description": "AGI/ASI and superintelligence; capabilities and scaling of frontier/foundation models and the labs building them; alignment and control of advanced AI; catastrophic or existential risk; governance aimed at frontier systems. Not routine applications of off-the-shelf LLMs."
+    },
+    {
+      "id": "embodied_ai",
+      "label": "Embodied AI & Robot Learning",
+      "topics": ["ai", "robotics"],
+      "description": "Robot learning, vision-language-action and foundation models for robots, learned controllers, humanoid intelligence, sim-to-real transfer."
+    },
+    {
+      "id": "quantum_computing",
+      "label": "Quantum Computing Hardware & Error Correction",
+      "topics": ["quantum"],
+      "description": "Qubit hardware (superconducting, trapped-ion, neutral-atom, photonic, spin), quantum processors, quantum error correction, quantum advantage demonstrations."
+    },
+    {
+      "id": "quantum_algorithms",
+      "label": "Quantum Algorithms, Software & Simulation",
+      "topics": ["quantum"],
+      "description": "Quantum algorithms, software and compilers, quantum simulation of physical systems, quantum-HPC integration."
+    },
+    {
+      "id": "quantum_networking",
+      "label": "Quantum Networking & Communication",
+      "topics": ["quantum"],
+      "description": "Quantum internet, entanglement distribution, quantum key distribution (QKD), quantum repeaters and memories, quantum satellites."
+    },
+    {
+      "id": "quantum_sensing",
+      "label": "Quantum Sensing & Metrology",
+      "topics": ["quantum"],
+      "description": "Quantum sensors, metrology, atomic and optical clocks, atom interferometry, NV-center magnetometry."
+    },
+    {
+      "id": "post_quantum_crypto",
+      "label": "Post-Quantum Cryptography",
+      "topics": ["quantum"],
+      "description": "Post-quantum (quantum-resistant) cryptography, standards and migration of classical systems to quantum-safe encryption."
+    },
+    {
+      "id": "quantum_materials",
+      "label": "Quantum Materials & Devices",
+      "topics": ["quantum"],
+      "description": "Materials and devices built for quantum technology (topological qubits, superconducting circuits, single-photon sources). Not general condensed-matter physics."
+    },
+    {
+      "id": "general_quantum",
+      "label": "Quantum (general)",
+      "topics": ["quantum"],
+      "description": "Quantum-technology news that doesn't fit a more specific quantum theme (centers, initiatives, events, broad announcements)."
+    },
+    {
+      "id": "medical_robotics",
+      "label": "Medical & Assistive Robotics",
+      "topics": ["robotics"],
+      "description": "Surgical robots, robotic prosthetics, exoskeletons, rehabilitation and assistive robots."
+    },
+    {
+      "id": "field_robotics",
+      "label": "Field, Aerial & Space Robotics",
+      "topics": ["robotics"],
+      "description": "Drones/UAVs that act autonomously, underwater, space, agricultural, inspection and other field robots."
+    },
+    {
+      "id": "soft_robotics",
+      "label": "Soft & Bio-inspired Robotics",
+      "topics": ["robotics"],
+      "description": "Soft, micro and bio-inspired robots, artificial muscles and actuators, robotic materials."
+    },
+    {
+      "id": "industrial_robotics",
+      "label": "Industrial & Manufacturing Robotics",
+      "topics": ["robotics"],
+      "description": "Manufacturing, warehouse and logistics robots, collaborative robots (cobots), robotic automation."
+    },
+    {
+      "id": "human_robot_interaction",
+      "label": "Human-Robot Interaction",
+      "topics": ["robotics"],
+      "description": "How people and robots interact and collaborate: social robots, trust, teleoperation, shared autonomy."
     }
   ]
 }

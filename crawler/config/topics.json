@@ -6,21 +6,21 @@
       "id": "ai",
       "label": "Artificial Intelligence",
       "badge": "AI",
-      "description": "Artificial intelligence and machine learning research, applications, policy, education and infrastructure, including large language models, computer vision, AI for science, AI safety and alignment, and frontier AI / superintelligence (AGI/ASI, frontier model capabilities and scaling, catastrophic or existential risk, frontier governance). Excludes stories that merely mention software or data analysis without an AI/ML component.",
+      "description": "Artificial intelligence and machine learning research, applications, policy, education and infrastructure, including large language models, computer vision, AI for science, AI safety and alignment, and frontier AI / superintelligence (AGI/ASI, frontier model capabilities and scaling, catastrophic or existential risk, frontier governance). AI must be a substantive subject of the story, not a passing mention; excludes stories that merely mention software or data analysis without an AI/ML component.",
       "fallback_theme": "general_ai"
     },
     {
       "id": "quantum",
       "label": "Quantum Technology",
       "badge": "Quantum",
-      "description": "Quantum information science and technology: quantum computing (qubits, processors, error correction, algorithms and software), quantum networking and communication, quantum cryptography including post-quantum cryptography, quantum sensing and metrology, and devices or materials built for quantum technology. Excludes physics that merely involves quantum effects, such as quantum dots in LEDs or displays, or routine condensed-matter results with no quantum-technology aim.",
+      "description": "Quantum information science and technology: quantum computing (qubits, processors, error correction, algorithms and software), quantum networking and communication, quantum cryptography including post-quantum cryptography, quantum sensing and metrology, and devices or materials built for quantum technology. Excludes physics that merely involves quantum effects, such as quantum dots in LEDs or displays, or routine condensed-matter results with no quantum-technology aim, unless the article ties them to quantum technology.",
       "fallback_theme": "general_quantum"
     },
     {
       "id": "robotics",
       "label": "Robotics",
       "badge": "Robotics",
-      "description": "Robots and robotic systems: manipulation, locomotion, humanoids, medical and surgical robots, field and space robots, soft robotics, industrial automation with robots, human-robot interaction, exoskeletons and robotic prosthetics, and autonomous vehicles, drones or vessels that sense and act on their own. Excludes drones used only as cameras or survey platforms, and non-robotic prosthetics.",
+      "description": "Robots and robotic systems: manipulation, locomotion, humanoids, medical and surgical robots, field and space robots, soft robotics, industrial automation with robots, human-robot interaction, exoskeletons and robotic prosthetics, and autonomous vehicles, drones or vessels that sense and act on their own. Excludes drones used only as cameras or survey platforms, non-robotic prosthetics and implants, and medical stories that only involve prosthetic joints (e.g. joint replacements or prosthetic-joint infections).",
       "fallback_theme": "robotics"
     }
   ]

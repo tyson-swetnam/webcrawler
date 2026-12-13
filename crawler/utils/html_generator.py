@@ -15,8 +15,10 @@ from sqlalchemy import select, func, and_
 from sqlalchemy.orm import Session
 
 from crawler.db.models import Article, AIAnalysis
+from crawler.db.filters import in_scope
 from crawler.db.session import get_db
 from crawler.ai.themes import THEME_TAXONOMY
+from crawler.ai.topics import TOPIC_IDS, TOPICS_BY_ID, article_topics, validate_topics
 from crawler.utils.university_classifier import UniversityClassifier
 
 # id -> human label for the closed theme taxonomy (e.g. "biomedical_ai"
@@ -25,6 +27,68 @@ THEME_LABELS = {
     t["id"]: (t.get("label") or t["id"])
     for t in THEME_TAXONOMY.get("themes", [])
 }
+
+# Matches article-row + article-detail pairs in generated pages (old and new
+# formats) for the Pagefind search stubs. It stops at the first
+# "</div></div>", so never nest a <div> inside an .article-detail child.
+ARTICLE_BLOCK_RE = re.compile(
+    r'<div class="article-row[^"]*"[^>]*data-category="([^"]*)"[^>]*>'
+    r'.*?<a class="headline-link" href="([^"]*)"[^>]*>([^<]*)</a>'
+    r'.*?<span class="univ-label">([^<]*)</span>'
+    r'.*?<div class="article-detail[^"]*"[^>]*>(.*?)</div>\s*</div>',
+    re.DOTALL
+)
+
+# Theme id that marks frontier-AI / superintelligence coverage.
+FRONTIER_THEME = "frontier_ai"
+
+
+def field_badge_label(field_id: str) -> str:
+    """Short display label for a topic ("AI", "Quantum", "Robotics")."""
+    topic = TOPICS_BY_ID.get(field_id) or {}
+    return topic.get("badge") or topic.get("label") or field_id
+
+
+def normalize_fields(topics, is_ai_related: bool = False) -> List[str]:
+    """Topic ids in canonical TOPIC_IDS order, unknown ids dropped.
+
+    Rows labelled before topics existed (no stored list) fall back to
+    ``['ai']`` when they are AI-related — older pages only ever showed AI.
+    """
+    validated = validate_topics(topics) or []
+    fields = [t for t in TOPIC_IDS if t in validated]
+    if not fields and is_ai_related:
+        fields = ["ai"]
+    return fields
+
+
+def fields_and_frontier(article: Dict) -> tuple:
+    """(fields, frontier) for a render/snapshot dict.
+
+    Prefers explicit ``fields``/``frontier`` keys; otherwise derives them
+    from ``article_metadata`` (``topics``, ``themes``); otherwise defaults
+    to ``(['ai'], False)`` — every pre-topics article was AI-only.
+    """
+    metadata = article.get("article_metadata")
+    metadata = metadata if isinstance(metadata, dict) else {}
+
+    if article.get("fields") is not None:
+        fields = normalize_fields(article.get("fields"))
+    elif isinstance(metadata.get("topics"), list):
+        fields = normalize_fields(
+            metadata.get("topics"), bool(article.get("is_ai_related", True))
+        )
+    else:
+        fields = []
+    if not fields:
+        fields = ["ai"]
+
+    if article.get("frontier") is not None:
+        frontier = bool(article.get("frontier"))
+    else:
+        themes = metadata.get("themes")
+        frontier = isinstance(themes, list) and FRONTIER_THEME in themes
+    return fields, frontier
 
 
 class HTMLReportGenerator:
@@ -379,6 +443,66 @@ class HTMLReportGenerator:
         .dot-lab { background: var(--color-lab); }
         .dot-global { background: var(--color-global); }
 
+        /* ── Field Bar (AI / Quantum / Robotics) ── */
+        .field-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: var(--space-sm);
+        }
+        .field-btn {
+            padding: 4px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 999px;
+            background: var(--color-bg);
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color var(--transition-fast), color var(--transition-fast);
+        }
+        .field-btn:hover { background: var(--color-surface); }
+        .field-btn.active {
+            background: var(--color-text);
+            border-color: var(--color-text);
+            color: var(--color-bg);
+        }
+        .field-btn.active .field-count { color: inherit; opacity: 0.75; }
+        .field-btn:disabled { opacity: 0.4; cursor: default; }
+        .field-count {
+            font-weight: 400;
+            color: var(--color-text-faint);
+            margin-left: 3px;
+        }
+
+        /* ── Topic badges ── */
+        .field-badges {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+            white-space: nowrap;
+        }
+        .field-badge, .frontier-badge {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+        .field-badge-ai { color: #334155; background: #f1f5f9; }
+        .field-badge-quantum { color: #155e75; background: #cffafe; }
+        .field-badge-robotics { color: #9f1239; background: #ffe4e6; }
+        .frontier-badge {
+            color: #ffffff;
+            background: #111827;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
         /* ── Tab Bar ── */
         .tab-bar {
             display: flex;
@@ -438,7 +562,7 @@ class HTMLReportGenerator:
         /* ── Article Row ── */
         .article-row {
             display: grid;
-            grid-template-columns: 8px 1fr auto auto 20px;
+            grid-template-columns: 8px 1fr auto auto auto 20px;
             align-items: center;
             gap: var(--space-sm);
             padding: 10px var(--space-sm);
@@ -545,7 +669,7 @@ class HTMLReportGenerator:
         /* ── Responsive ── */
         @media (max-width: 768px) {
             .article-row {
-                grid-template-columns: 6px 1fr 20px;
+                grid-template-columns: 6px 1fr auto 20px;
                 gap: var(--space-xs);
                 padding: var(--space-sm) var(--space-xs);
             }
@@ -557,6 +681,11 @@ class HTMLReportGenerator:
             }
             .tab-bar { gap: 0; }
             .tab-btn { padding: 8px 10px; font-size: 12px; }
+            .field-btn { padding: 4px 10px; }
+        }
+        @media (max-width: 640px) {
+            /* AI is the majority topic: drop its badge on small screens */
+            .field-badge-ai { display: none; }
         }
         @media (max-width: 480px) {
             .stats-line { font-size: 12px; }
@@ -988,8 +1117,13 @@ class HTMLReportGenerator:
     def generate_search_stubs(self, staging_dir: str) -> tuple:
         """Generate lightweight per-article HTML stubs for Pagefind indexing.
 
-        Returns (stub_count, top_20_topics) where top_20_topics is a list of
-        (topic_name, count) tuples sorted by frequency.
+        Returns (stub_count, top_20_themes) where top_20_themes is a list of
+        (theme_label, count) tuples sorted by frequency (the archive index's
+        popular-topic pills).
+
+        Facets: ``topic`` = AI / Quantum / Robotics (from the row's
+        ``data-field``), ``theme`` = closed-taxonomy theme labels,
+        plus ``category``, ``university`` and ``date``.
         """
         staging = Path(staging_dir)
         staging.mkdir(parents=True, exist_ok=True)
@@ -1006,17 +1140,11 @@ class HTMLReportGenerator:
         stub_count = 0
         topic_counts = {}
 
-        # Regex to match article-row + article-detail pairs from generated HTML.
-        # Works on both old format (no data-title attrs) and new format.
-        article_block_re = re.compile(
-            r'<div class="article-row[^"]*"[^>]*data-category="([^"]*)"[^>]*>'
-            r'.*?<a class="headline-link" href="([^"]*)"[^>]*>([^<]*)</a>'
-            r'.*?<span class="univ-label">([^<]*)</span>'
-            r'.*?<div class="article-detail[^"]*"[^>]*>(.*?)</div>\s*</div>',
-            re.DOTALL
-        )
+        article_block_re = ARTICLE_BLOCK_RE
         summary_re = re.compile(r'<div class="summary">([^<]*(?:<[^/][^<]*)*?)</div>')
         themes_attr_re = re.compile(r'data-themes="([^"]*)"')
+        # \s prefix so data-field-filter (field-bar buttons) never matches.
+        field_attr_re = re.compile(r'\sdata-field="([^"]*)"')
 
         for html_file in sorted(archive_dir.glob("20*.html")):
             date_str = html_file.stem  # e.g. "2026-03-07"
@@ -1038,31 +1166,43 @@ class HTMLReportGenerator:
                     if len(summary) > 200:
                         summary = summary[:200].rsplit(' ', 1)[0] + '...'
 
-                # Topic facet = theme labels from the row's data-themes
-                # attribute (closed 22-item taxonomy). Older pages carried
-                # only key-point pills — sentence fragments that made a
-                # useless, unbounded facet — so rows without data-themes
-                # simply get no topic filter.
-                topics = []
+                # Theme facet = theme labels from the row's data-themes
+                # attribute (closed taxonomy). Older pages carried only
+                # key-point pills — sentence fragments that made a useless,
+                # unbounded facet — so rows without data-themes simply get
+                # no theme filter.
+                themes = []
                 ta = themes_attr_re.search(m.group(0))
                 if ta and ta.group(1):
-                    topics = [
+                    themes = [
                         html_mod.unescape(t)
                         for t in ta.group(1).split('|') if t.strip()
                     ]
 
-                # Track topic frequency
-                for t in topics:
+                # Topic facet = AI / Quantum / Robotics from data-field.
+                # Pages rendered before topics existed only ever listed
+                # AI-related rows, so a missing attribute means AI.
+                fa = field_attr_re.search(m.group(0))
+                if fa is None:
+                    fields = ['ai']
+                else:
+                    fields = normalize_fields(html_mod.unescape(fa.group(1)).split()) or ['ai']
+
+                # Track theme frequency (popular-topic pills)
+                for t in themes:
                     topic_counts[t] = topic_counts.get(t, 0) + 1
 
                 # Generate stable filename from URL
                 url_hash = hashlib.sha256(url.encode()).hexdigest()[:12]
                 stub_file = staging / f"{url_hash}.html"
 
-                # Build topic filter spans
+                # Build topic + theme filter spans
                 topic_spans = ''.join(
-                    f'  <span data-pagefind-filter="topic">{html_mod.escape(t)}</span>\n'
-                    for t in topics
+                    f'  <span data-pagefind-filter="topic">{html_mod.escape(field_badge_label(f))}</span>\n'
+                    for f in fields
+                ) + ''.join(
+                    f'  <span data-pagefind-filter="theme">{html_mod.escape(t)}</span>\n'
+                    for t in themes
                 )
 
                 stub_html = (
@@ -1105,7 +1245,7 @@ class HTMLReportGenerator:
     # ── Private Methods ────────────────────────────────────────────────────
 
     def _fetch_articles_for_date(self, session: Session, date: datetime) -> List[Dict]:
-        """Fetch AI-related articles published in the last 5 days"""
+        """Fetch in-scope (AI / quantum / robotics) articles published in the last 5 days"""
         end_date = date.replace(hour=23, minute=59, second=59, microsecond=999999)
         start_date = end_date - timedelta(days=5)
 
@@ -1114,7 +1254,7 @@ class HTMLReportGenerator:
             .outerjoin(AIAnalysis, Article.article_id == AIAnalysis.article_id)
             .where(
                 and_(
-                    Article.is_ai_related == True,
+                    in_scope(),
                     Article.published_date >= start_date,
                     Article.published_date <= end_date
                 )
@@ -1137,6 +1277,14 @@ class HTMLReportGenerator:
 
         articles = []
         for url, (article, ai_analysis) in seen_urls.items():
+            metadata = article.article_metadata if isinstance(article.article_metadata, dict) else {}
+            themes = metadata.get('themes') if isinstance(metadata.get('themes'), list) else []
+            # The indexed is_ai_related column decides AI membership (several
+            # writers set it directly); other topics come from metadata.
+            stored = [t for t in (article_topics(article) or []) if t != 'ai']
+            fields = normalize_fields(
+                stored + (['ai'] if article.is_ai_related else [])
+            )
             articles.append({
                 'article_id': article.article_id,
                 'url': url,
@@ -1145,9 +1293,13 @@ class HTMLReportGenerator:
                 'timestamp': article.first_scraped,
                 'published_date': article.published_date,
                 'summary': ai_analysis.consensus_summary if ai_analysis else None,
+                # NOTE: 'topics' holds KEY POINTS (pills); topic ids are 'fields'.
                 'topics': ai_analysis.claude_key_points if ai_analysis else [],
                 'category': ai_analysis.openai_category if ai_analysis else None,
                 'article_metadata': article.article_metadata,
+                'fields': fields,
+                'themes': list(themes),
+                'frontier': FRONTIER_THEME in themes,
             })
 
         # Re-sort by published_date descending (dict iteration lost ordering)
@@ -1168,6 +1320,11 @@ class HTMLReportGenerator:
         Writes to <github_pages_dir>/data/top_news.json (and the local output_dir
         equivalent). The schema is intentionally flat to simplify a future
         migration to Parquet/DuckDB.
+
+        Each record carries ``fields`` (topic ids) and ``frontier`` (bool),
+        taken from the article dict's own ``fields``/``frontier`` keys or
+        derived from its ``article_metadata`` (``topics``/``themes``);
+        readers default missing values to ``['ai']`` / ``False``.
         """
         if not picks:
             return None
@@ -1181,6 +1338,7 @@ class HTMLReportGenerator:
             pub = article.get('published_date')
             if hasattr(pub, 'isoformat'):
                 pub = pub.isoformat()
+            fields, frontier = fields_and_frontier(article)
             records.append({
                 'rank': pick.get('rank'),
                 'article_id': aid,
@@ -1190,6 +1348,8 @@ class HTMLReportGenerator:
                 'url': article.get('url', ''),
                 'university': article.get('university') or article.get('university_name') or '',
                 'published_date': pub or '',
+                'fields': fields,
+                'frontier': frontier,
             })
 
         if not records:
@@ -1213,6 +1373,29 @@ class HTMLReportGenerator:
 
         return snapshot_path
 
+    @staticmethod
+    def _render_field_badges(fields: List[str], frontier: bool, show_ai: bool = True) -> str:
+        """Topic badges (+ FRONTIER) for a row. The AI badge is only shown on
+        pages that mix topics; on AI-only pages it would label every row."""
+        parts = []
+        if frontier:
+            parts.append('<span class="frontier-badge" title="Frontier AI &amp; superintelligence">Frontier</span>')
+        for f in fields:
+            if f == 'ai' and not show_ai:
+                continue
+            parts.append(
+                f'<span class="field-badge field-badge-{f}">{html_mod.escape(field_badge_label(f))}</span>'
+            )
+        return ''.join(parts)
+
+    @staticmethod
+    def _field_attrs(fields: List[str], frontier: bool) -> str:
+        """data-field / data-frontier attributes for a row or pick."""
+        attrs = f' data-field="{html_mod.escape(" ".join(fields), quote=True)}"'
+        if frontier:
+            attrs += ' data-frontier="1"'
+        return attrs
+
     def _load_top_news_fallback(self) -> Optional[Dict]:
         """Load the most recent persisted snapshot. Returns the parsed payload
         or None if no snapshot exists or is unreadable.
@@ -1234,9 +1417,11 @@ class HTMLReportGenerator:
         self._fallback_snapshot = {}
         return None
 
-    def _render_top_news_from_snapshot(self, snapshot: Dict) -> tuple:
+    def _render_top_news_from_snapshot(self, snapshot: Dict, show_ai_badge: bool = True) -> tuple:
         """Render the Top News section from a persisted snapshot. Used when the
         current run has no editorial picks (e.g. curation failed or DB is empty).
+        Snapshots written before topics existed lack ``fields``/``frontier``;
+        those picks default to ``['ai']`` / not frontier.
 
         Returns (html_string, matched_count).
         """
@@ -1259,15 +1444,19 @@ class HTMLReportGenerator:
             note = pick.get('editorial_note', '')
             impact_cat = pick.get('impact_category', 'Scientific Breakthrough')
             badge_cls = category_class.get(impact_cat, 'scientific')
+            fields = normalize_fields(pick.get('fields')) or ['ai']
+            frontier = bool(pick.get('frontier', False))
+            badges = self._render_field_badges(fields, frontier, show_ai_badge)
 
             rows.append(
-                f'<div class="top-article">'
+                f'<div class="top-article"{self._field_attrs(fields, frontier)}>'
                 f'<div class="top-article-header">'
                 f'<span class="top-rank">{idx}</span>'
                 f'<div class="top-article-info">'
                 f'<a class="top-headline" href="{url}" target="_blank">{title}</a>'
                 f'<div class="top-article-meta">'
                 f'<span class="impact-badge {badge_cls}">{impact_cat}</span>'
+                f'{badges}'
                 f'<span class="top-univ">{university}</span>'
                 f'</div>'
                 f'</div>'
@@ -1283,7 +1472,7 @@ class HTMLReportGenerator:
         )
         return html, len(rows)
 
-    def _render_top_news_section(self, articles: List[Dict]) -> tuple:
+    def _render_top_news_section(self, articles: List[Dict], show_ai_badge: bool = True) -> tuple:
         """Render the Top News editorial picks section.
 
         Returns:
@@ -1295,7 +1484,7 @@ class HTMLReportGenerator:
         if not self.editorial_picks:
             snapshot = self._load_top_news_fallback()
             if snapshot:
-                return self._render_top_news_from_snapshot(snapshot)
+                return self._render_top_news_from_snapshot(snapshot, show_ai_badge)
             return '', 0
 
         # Build article_id -> article lookup
@@ -1324,15 +1513,18 @@ class HTMLReportGenerator:
             impact_cat = pick.get('impact_category', 'Scientific Breakthrough')
             badge_cls = category_class.get(impact_cat, 'scientific')
             display_name = self.clean_university_name(article.get('university') or 'Unknown')
+            fields, frontier = fields_and_frontier(article)
+            badges = self._render_field_badges(fields, frontier, show_ai_badge)
 
             rows.append(
-                f'<div class="top-article">'
+                f'<div class="top-article"{self._field_attrs(fields, frontier)}>'
                 f'<div class="top-article-header">'
                 f'<span class="top-rank">{rank}</span>'
                 f'<div class="top-article-info">'
                 f'<a class="top-headline" href="{article["url"]}" target="_blank">{article["title"]}</a>'
                 f'<div class="top-article-meta">'
                 f'<span class="impact-badge {badge_cls}">{impact_cat}</span>'
+                f'{badges}'
                 f'<span class="top-univ">{display_name}</span>'
                 f'</div>'
                 f'</div>'
@@ -1347,7 +1539,7 @@ class HTMLReportGenerator:
             # so the tab still renders.
             snapshot = self._load_top_news_fallback()
             if snapshot:
-                return self._render_top_news_from_snapshot(snapshot)
+                return self._render_top_news_from_snapshot(snapshot, show_ai_badge)
             return '', 0
 
         html = (
@@ -1406,8 +1598,44 @@ class HTMLReportGenerator:
             f'</div>'
         )
 
+        # Per-topic counts. The field bar (and the AI badge) only appear when
+        # at least two topics have rows, so AI-only pages look as before.
+        field_counts = {f: 0 for f in TOPIC_IDS}
+        for a in annotated:
+            a_fields = a.get('fields')
+            if a_fields is None:
+                a_fields, _ = fields_and_frontier(a)
+            for f in a_fields:
+                if f in field_counts:
+                    field_counts[f] += 1
+        multi_field = sum(1 for n in field_counts.values() if n > 0) >= 2
+
+        field_bar_html = ''
+        if multi_field:
+            field_buttons = [
+                '<button class="field-btn active" data-field-filter="all" '
+                'role="tab" aria-selected="true" onclick="switchField(\'all\')">'
+                f'All<span class="field-count">({total})</span></button>'
+            ]
+            for f in TOPIC_IDS:
+                n = field_counts[f]
+                disabled = ' disabled' if n == 0 else ''
+                field_buttons.append(
+                    f'<button class="field-btn" data-field-filter="{f}" role="tab" '
+                    f'aria-selected="false" onclick="switchField(\'{f}\')"{disabled}>'
+                    f'{html_mod.escape(field_badge_label(f))}'
+                    f'<span class="field-count">({n})</span></button>'
+                )
+            field_bar_html = (
+                '<div class="field-bar" role="tablist" aria-label="Filter by topic">'
+                + ''.join(field_buttons) + '</div>'
+            )
+
         # Render Top News section first to get matched count
-        top_news_html, top_count = self._render_top_news_section(annotated) if not is_archive_page else ('', 0)
+        top_news_html, top_count = (
+            self._render_top_news_section(annotated, show_ai_badge=multi_field)
+            if not is_archive_page else ('', 0)
+        )
 
         # Tab bar
         tab_labels = []
@@ -1508,18 +1736,31 @@ class HTMLReportGenerator:
             # Theme labels (closed taxonomy) — carried as a data attribute so
             # the Pagefind search stubs can offer a small, meaningful topic
             # facet instead of frequency-ranked key-point fragments.
-            theme_ids = (article.get('article_metadata') or {}).get('themes') or []
+            theme_ids = article.get('themes')
+            if theme_ids is None:
+                theme_ids = (article.get('article_metadata') or {}).get('themes') or []
             theme_labels = [THEME_LABELS[t] for t in theme_ids if t in THEME_LABELS]
             data_themes = html_mod.escape('|'.join(theme_labels), quote=True)
+
+            # Topic ids (AI / Quantum / Robotics) drive the field bar, the
+            # badges and the Pagefind topic facet. Every row carries the
+            # badges span (possibly empty) so the grid columns line up.
+            if article.get('fields') is not None:
+                fields = normalize_fields(article.get('fields'))
+                frontier = bool(article.get('frontier', FRONTIER_THEME in theme_ids))
+            else:
+                fields, frontier = fields_and_frontier(article)
+            badges_html = self._render_field_badges(fields, frontier, show_ai=multi_field)
 
             row_html = (
                 f'<div class="article-row{overflow_cls}" data-category="{cat}" '
                 f'data-title="{data_title}" data-university="{data_univ}" '
                 f'data-summary="{data_summary}" data-topics="{data_topics}" '
-                f'data-themes="{data_themes}" '
+                f'data-themes="{data_themes}"{self._field_attrs(fields, frontier)} '
                 f'onclick="toggleDetail(this)">'
                 f'<span class="cat-dot {dot_cls}"></span>'
                 f'<a class="headline-link" href="{article["url"]}" target="_blank" onclick="event.stopPropagation()">{article["title"]}</a>'
+                f'<span class="field-badges">{badges_html}</span>'
                 f'<span class="univ-label">{display_name}</span>'
                 f'<span class="date-label">{pub_short}</span>'
                 f'<span class="chevron">&#9654;</span>'
@@ -1568,7 +1809,7 @@ class HTMLReportGenerator:
                 snap_when = snapshot.get('generated_at', '')[:10]
                 banner = (
                     '<p class="no-results" style="margin: 24px 0 8px 0; font-size: 14px;">'
-                    f'No new AI-related articles crawled today &middot; showing recent Top News'
+                    f'No new articles crawled today &middot; showing recent Top News'
                     f'{" from " + snap_when if snap_when else ""}.'
                     '</p>'
                 )
@@ -1580,9 +1821,9 @@ class HTMLReportGenerator:
                 )
                 articles_html = banner + fallback_tab_bar + top_news_html
             else:
-                articles_html = '<p class="no-results">No AI-related articles found for this date.</p>'
+                articles_html = '<p class="no-results">No AI, quantum or robotics articles found for this date.</p>'
         else:
-            articles_html = stats_html + search_bar_html + tab_bar_html + top_news_html + list_html
+            articles_html = stats_html + search_bar_html + field_bar_html + tab_bar_html + top_news_html + list_html
 
         base_css = self._get_base_css()
         main_css = self._get_main_page_css()
@@ -1594,99 +1835,171 @@ class HTMLReportGenerator:
 
         # JavaScript — plain string (no f-string) to avoid brace escaping
         page_js = '''<script>
-function switchTab(cat) {
-    var btns = document.querySelectorAll('.tab-btn');
-    btns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-tab') === cat); });
+// One view state drives the topic (field) bar, the institution tabs, the
+// inline filter box and the 25-row cap: {field, tab, q}.
+var MAX_VISIBLE = 25;
+var S = { field: 'all', tab: 'all', q: '' };
 
-    // Handle Top News section visibility
+function _all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+function hasField(el, f) {
+    if (f === 'all') return true;
+    var v = ' ' + (el.getAttribute('data-field') || 'ai') + ' ';
+    return v.indexOf(' ' + f + ' ') !== -1;
+}
+function fieldOk(el) { return hasField(el, S.field); }
+
+// Top News picks for the selected topic; when none match, show every pick
+// rather than an empty tab.
+function topPicksShown() {
+    var picks = _all('.top-article');
+    var matched = picks.filter(fieldOk);
+    return matched.length ? matched : picks;
+}
+
+function recount() {
+    var c = { all: 0 };
+    _all('.article-row').forEach(function(r) {
+        if (!fieldOk(r)) return;
+        c.all++;
+        var k = r.getAttribute('data-category');
+        c[k] = (c[k] || 0) + 1;
+    });
+    c.top = topPicksShown().length;
+    _all('.tab-btn').forEach(function(b) {
+        var t = b.getAttribute('data-tab');
+        var n = c[t] || 0;
+        var span = b.querySelector('.tab-count');
+        if (span) span.textContent = '(' + n + ')';
+        b.classList.toggle('tab-empty', n === 0 && t !== 'all' && t !== 'top');
+    });
+}
+
+function syncDetail(row, state) {
+    // state: 'shown' | 'capped' | 'hidden'
+    var d = row.nextElementSibling;
+    if (!d || !d.classList.contains('article-detail')) return;
+    if (state === 'shown') {
+        d.style.removeProperty('display');
+    } else {
+        d.classList.remove('open');
+        row.classList.remove('expanded');
+        if (state === 'hidden') d.style.display = 'none';
+        else d.style.removeProperty('display');
+    }
+}
+
+function haystack(r) {
+    return ((r.getAttribute('data-title') || '') + ' ' +
+            (r.getAttribute('data-university') || '') + ' ' +
+            (r.getAttribute('data-summary') || '') + ' ' +
+            (r.getAttribute('data-topics') || '')).toLowerCase();
+}
+
+function applyView() {
+    _all('.tab-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === S.tab);
+    });
+    _all('.field-btn').forEach(function(b) {
+        var on = b.getAttribute('data-field-filter') === S.field;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var clearBtn = document.getElementById('clear-search');
+    if (clearBtn) clearBtn.style.display = S.q ? '' : 'none';
+
     var topSection = document.getElementById('top-news-section');
     var articleList = document.querySelector('.article-list');
+    var btn = document.querySelector('.show-more-btn');
 
-    if (cat === 'top') {
-        if (topSection) topSection.classList.add('active');
+    // Top News tab (the inline filter always searches the article list)
+    if (S.tab === 'top' && !S.q) {
+        if (topSection) {
+            topSection.classList.add('active');
+            var shown = topPicksShown();
+            _all('.top-article').forEach(function(p) {
+                p.style.display = shown.indexOf(p) !== -1 ? '' : 'none';
+            });
+        }
         if (articleList) articleList.style.display = 'none';
         return;
-    } else {
-        if (topSection) topSection.classList.remove('active');
-        if (articleList) articleList.style.removeProperty('display');
     }
+    if (topSection) topSection.classList.remove('active');
+    if (articleList) articleList.style.removeProperty('display');
 
-    var MAX_VISIBLE = 25;
-    var rows = document.querySelectorAll('.article-row');
-    var details = document.querySelectorAll('.article-detail');
-
-    // Count matching articles for this tab
-    var matchCount = 0;
-    rows.forEach(function(r) {
-        if (cat === 'all' || r.getAttribute('data-category') === cat) matchCount++;
+    var rows = _all('.article-row');
+    var matches = rows.filter(function(r) {
+        if (!fieldOk(r)) return false;
+        if (S.q) return haystack(r).indexOf(S.q) !== -1;
+        return S.tab === 'all' || r.getAttribute('data-category') === S.tab;
     });
-
-    // Show/hide rows with per-tab overflow logic
-    var visibleIndex = 0;
+    var capped = !S.q && matches.length > MAX_VISIBLE;
+    var rank = 0;
     rows.forEach(function(r) {
-        var match = (cat === 'all' || r.getAttribute('data-category') === cat);
-        if (match) {
-            if (matchCount <= MAX_VISIBLE || visibleIndex < MAX_VISIBLE) {
-                r.style.removeProperty('display');
-                r.classList.remove('tab-hidden');
-            } else {
-                r.style.display = 'none';
-                r.classList.add('tab-hidden');
-                r.classList.remove('expanded');
-            }
-            visibleIndex++;
-        } else {
+        if (matches.indexOf(r) === -1) {
             r.style.display = 'none';
-            r.classList.remove('expanded');
             r.classList.remove('tab-hidden');
+            syncDetail(r, 'hidden');
+            return;
         }
-    });
-    details.forEach(function(d) {
-        var match = (cat === 'all' || d.getAttribute('data-category') === cat);
-        if (!match) {
-            d.classList.remove('open');
-            d.style.display = 'none';
+        if (capped && rank >= MAX_VISIBLE) {
+            r.style.display = 'none';
+            r.classList.add('tab-hidden');
+            syncDetail(r, 'capped');
         } else {
-            d.style.removeProperty('display');
+            r.style.removeProperty('display');
+            r.classList.remove('tab-hidden');
+            syncDetail(r, 'shown');
         }
+        rank++;
     });
 
-    // Show-more button: only if this tab has more than MAX_VISIBLE articles
-    var btn = document.querySelector('.show-more-btn');
     if (btn) {
-        var overflow = matchCount - MAX_VISIBLE;
-        if (overflow > 0) {
+        var overflow = matches.length - MAX_VISIBLE;
+        if (capped && overflow > 0) {
             btn.style.display = '';
             btn.setAttribute('data-expanded', 'false');
             btn.setAttribute('data-show-text', 'Show ' + overflow + ' more');
             btn.setAttribute('data-hide-text', 'Show fewer');
             btn.textContent = 'Show ' + overflow + ' more';
-            btn.setAttribute('data-tab', cat);
         } else {
             btn.style.display = 'none';
         }
     }
 }
+
+function updateHash() {
+    if (!window.history || !history.replaceState) return;
+    try {
+        var base = location.pathname + location.search;
+        history.replaceState(null, '', S.field === 'all' ? base : base + '#field=' + S.field);
+    } catch (e) {}
+}
+
+function switchField(f) {
+    if (!document.querySelector('.field-btn[data-field-filter="' + f + '"]:not([disabled])')) f = 'all';
+    S.field = f;
+    recount();
+    applyView();
+    updateHash();
+}
+function switchTab(cat) {
+    S.tab = cat;
+    applyView();
+}
 function toggleDetail(row) {
     var detail = row.nextElementSibling;
     if (detail && detail.classList.contains('article-detail')) {
-        var isOpen = detail.classList.contains('open');
         detail.classList.toggle('open');
         row.classList.toggle('expanded');
     }
 }
 function toggleMore(btn) {
     var showing = btn.getAttribute('data-expanded') === 'true';
-    var hidden = document.querySelectorAll('.article-row.tab-hidden');
-    hidden.forEach(function(el) {
+    _all('.article-row.tab-hidden').forEach(function(el) {
         if (showing) {
             el.style.display = 'none';
-            // Collapse any open detail panels
-            var next = el.nextElementSibling;
-            if (next && next.classList.contains('article-detail')) {
-                next.classList.remove('open');
-                el.classList.remove('expanded');
-            }
+            syncDetail(el, 'capped');
         } else {
             el.style.removeProperty('display');
         }
@@ -1694,72 +2007,29 @@ function toggleMore(btn) {
     btn.setAttribute('data-expanded', showing ? 'false' : 'true');
     btn.textContent = showing ? btn.getAttribute('data-show-text') : btn.getAttribute('data-hide-text');
 }
-// Apply overflow logic on initial page load
-(function() {
-    var activeBtn = document.querySelector('.tab-btn.active');
-    if (activeBtn) switchTab(activeBtn.getAttribute('data-tab'));
-})();
 
-// ── Client-side article search filter ──
+// ── Client-side article search filter (within the selected topic) ──
 function filterArticles(query) {
-    var q = query.toLowerCase().trim();
-    var rows = document.querySelectorAll('.article-row');
-    var details = document.querySelectorAll('.article-detail');
-    var btn = document.querySelector('.show-more-btn');
-    var clearBtn = document.getElementById('clear-search');
-
-    if (clearBtn) clearBtn.style.display = q ? '' : 'none';
-
-    if (!q) {
-        // Re-apply current tab filter
-        var activeBtn = document.querySelector('.tab-btn.active');
-        if (activeBtn) switchTab(activeBtn.getAttribute('data-tab'));
-        return;
-    }
-
-    // Hide show-more button during search
-    if (btn) btn.style.display = 'none';
-
-    var matchCount = 0;
-    rows.forEach(function(r, i) {
-        var title = (r.getAttribute('data-title') || '').toLowerCase();
-        var univ = (r.getAttribute('data-university') || '').toLowerCase();
-        var summary = (r.getAttribute('data-summary') || '').toLowerCase();
-        var topics = (r.getAttribute('data-topics') || '').toLowerCase();
-        var haystack = title + ' ' + univ + ' ' + summary + ' ' + topics;
-        var match = haystack.indexOf(q) !== -1;
-
-        r.style.display = match ? '' : 'none';
-        r.classList.remove('tab-hidden');
-        if (!match) r.classList.remove('expanded');
-        if (match) matchCount++;
-
-        // Also hide/show corresponding detail panel
-        var detail = r.nextElementSibling;
-        if (detail && detail.classList.contains('article-detail')) {
-            if (!match) {
-                detail.classList.remove('open');
-                detail.style.display = 'none';
-            } else {
-                detail.style.removeProperty('display');
-            }
-        }
-    });
-
-    // Also hide Top News section during search
-    var topSection = document.getElementById('top-news-section');
-    if (topSection) topSection.classList.remove('active');
-    var articleList = document.querySelector('.article-list');
-    if (articleList) articleList.style.removeProperty('display');
+    S.q = (query || '').toLowerCase().trim();
+    applyView();
 }
-
 function clearSearch() {
     var input = document.getElementById('article-search');
     if (input) { input.value = ''; input.focus(); }
     filterArticles('');
 }
 
+// Initial view: default tab from the server-rendered active button, topic
+// from a shareable "#field=quantum" hash (ignored when that button is absent).
 (function() {
+    var activeBtn = document.querySelector('.tab-btn.active');
+    if (activeBtn) S.tab = activeBtn.getAttribute('data-tab');
+    var m = /(?:^#|&)field=([a-z_]+)/.exec(location.hash || '');
+    var f = m ? m[1] : 'all';
+    S.field = document.querySelector('.field-btn[data-field-filter="' + f + '"]:not([disabled])') ? f : 'all';
+    recount();
+    applyView();
+
     var input = document.getElementById('article-search');
     if (!input) return;
     var timer;
@@ -1845,11 +2115,16 @@ function clearSearch() {
         fonts = self._get_google_fonts_link()
 
         # Build popular topics pills
-        # Belt and braces: theme labels are short, but never render anything
-        # sentence-length as a "topic" even if fed stale counts.
-        topics_list = [(n, c) for n, c in (popular_topics or []) if len(n) <= 40]
+        # Taxonomy labels always qualify (some quantum labels exceed 40
+        # chars); anything outside the closed taxonomy is length-capped so
+        # stale counts never render sentence-length text as a pill.
+        known_labels = set(THEME_LABELS.values())
+        topics_list = [
+            (n, c) for n, c in (popular_topics or [])
+            if n in known_labels or len(n) <= 40
+        ]
         topic_pills = ''.join(
-            f'<span class="topic-pill topic-pill-clickable" onclick="searchTopic(this)">{html_mod.escape(name)}</span>'
+            f'<span class="topic-pill topic-pill-clickable" onclick="searchTheme(this)">{html_mod.escape(name)}</span>'
             for name, _count in topics_list
         )
         topics_section = ''
@@ -1910,16 +2185,17 @@ function clearSearch() {
         pagefind_js = '''<script>
 window.addEventListener('DOMContentLoaded', function() {
     if (typeof PagefindUI === 'undefined') return;
-    new PagefindUI({
+    // Facets: topic (AI / Quantum / Robotics), theme, category, university, date
+    window.pfUI = new PagefindUI({
         element: "#search",
         showSubResults: false,
         showImages: false,
         pageSize: 15,
         excerptLength: 40,
-        openFilters: ["category"],
+        openFilters: ["topic", "category"],
         showEmptyFilters: false,
         translations: {
-            placeholder: "Search AI news articles...",
+            placeholder: "Search AI, quantum & robotics news...",
             zero_results: "No articles found for [SEARCH_TERM]"
         },
         processResult: function(result) {
@@ -1930,13 +2206,19 @@ window.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
-function searchTopic(pill) {
+// Popular-theme pills run a full-text search for the theme label. (Pagefind
+// UI 1.x does not search on filters alone, so the pills deliberately do not
+// depend on the "theme" facet; that facet is offered in the filter panel.)
+function searchTheme(pill) {
     var input = document.querySelector('.pagefind-ui--input');
     if (input) {
         input.value = pill.textContent;
         input.dispatchEvent(new Event('input', { bubbles: true }));
+    } else if (window.pfUI && window.pfUI.triggerSearch) {
+        window.pfUI.triggerSearch(pill.textContent);
     }
 }
+var searchTopic = searchTheme;  // pages cached with the old handler name
 </script>'''
 
         return f'''<!DOCTYPE html>
@@ -2058,8 +2340,9 @@ function searchTopic(pill) {
         <h2>Overview</h2>
         <p>
             AI University News is an automated web crawler that monitors press releases and news articles from
-            universities, national laboratories, and research institutions worldwide, focusing specifically on
-            AI-related research and developments. Every day it discovers new articles, has Claude analyze and
+            universities, national laboratories, and research institutions worldwide, focusing on research and
+            developments in artificial intelligence, quantum technology, and robotics &mdash; with a special eye on
+            frontier AI and superintelligence. Every day it discovers new articles, has Claude analyze and
             curate them, and republishes this site — including the Top News picks, full-text search, and an
             analytics dashboard.
         </p>
@@ -2067,7 +2350,7 @@ function searchTopic(pill) {
         <div class="highlight-box">
             <strong>What makes this unique:</strong> Unlike general news aggregators, this crawler specifically
             targets university and laboratory press offices and applies Claude-powered analysis and editorial
-            curation to identify truly significant AI research, filtering out noise and delivering high-quality,
+            curation to identify truly significant AI, quantum, and robotics research, filtering out noise and delivering high-quality,
             relevant content.
         </div>
 
@@ -2119,11 +2402,25 @@ function searchTopic(pill) {
 
         <h3>Phase 4: AI Analysis</h3>
         <p>
-            New articles are analyzed by Claude in batches of ~15 per prompt through the Claude Code CLI,
-            returning structured JSON for every article: whether it is genuinely AI-related (with a confidence
-            score), a concise summary, key points, a 1&ndash;10 relevance score, up to five themes from a fixed
-            22-theme taxonomy (from biomedical AI to policy to HPC systems), and 1&ndash;10 impact scores along
-            scientific, financial, and partnership dimensions.
+            New articles are analyzed by Claude in batches of ~15 per prompt through the Claude Code CLI.
+            Coverage spans three topics, and each article is labelled with every one that applies (or none):
+        </p>
+        <ul>
+            <li><strong>AI:</strong> artificial intelligence and machine learning research, applications, policy and infrastructure</li>
+            <li><strong>Quantum:</strong> quantum information science and technology &mdash; computing, networking, cryptography (including post-quantum), sensing, and devices built for quantum technology</li>
+            <li><strong>Robotics:</strong> robots and robotic systems, from manipulation and humanoids to medical, field and space robots and autonomous vehicles</li>
+        </ul>
+        <p>
+            Claude returns structured JSON for every article: its topics (with a confidence score), a concise
+            summary, key points, a 1&ndash;10 relevance score within its topic(s), up to five themes from a fixed
+            {len(THEME_LABELS)}-theme taxonomy (from biomedical AI to quantum sensing to medical robotics), and
+            1&ndash;10 impact scores along scientific, financial, and partnership dimensions. Articles outside
+            all three topics are stored but not shown.
+        </p>
+        <p>
+            A special focus is <strong>frontier AI and superintelligence</strong>: research on AGI/ASI, the
+            capabilities and scaling of frontier models, alignment and control, catastrophic or existential
+            risk, and frontier governance. These stories carry a <strong>FRONTIER</strong> badge.
         </p>
 
         <h3>Phase 5: Editorial Curation</h3>
@@ -2140,7 +2437,7 @@ function searchTopic(pill) {
             Articles are automatically organized into five categories:
         </p>
         <ul>
-            <li><strong>Peer Institutions:</strong> Elite research universities with the highest AI research output</li>
+            <li><strong>Peer Institutions:</strong> Elite research universities with the highest research output in these fields</li>
             <li><strong>R1 Institutions:</strong> All US Carnegie R1 research universities</li>
             <li><strong>HPC &amp; Research Centers:</strong> NSF supercomputing centers and DOE computing facilities</li>
             <li><strong>National Laboratories:</strong> DOE national labs, federal government research labs, and FFRDCs</li>
@@ -2152,8 +2449,8 @@ function searchTopic(pill) {
             The crawler automatically regenerates this website with:
         </p>
         <ul>
-            <li><strong>Today's Page:</strong> Articles from the past 5 days in a tabbed list — Top News, All, and the five categories — with inline filtering and expandable summaries</li>
-            <li><strong>Archive:</strong> Historical daily reports by date, plus full-text search across every article (Pagefind, with category/university/topic/date filters)</li>
+            <li><strong>Today's Page:</strong> Articles from the past 5 days in a tabbed list — Top News, All, and the five categories — with an AI / Quantum / Robotics topic filter, topic badges, inline filtering and expandable summaries</li>
+            <li><strong>Archive:</strong> Historical daily reports by date, plus full-text search across every article (Pagefind, with topic/theme/category/university/date filters)</li>
             <li><strong>Analytics:</strong> A DuckDB-WASM dashboard that queries the Parquet snapshot directly in your browser — themes over time, impact categories, a university leaderboard, per-day volume, and a free-form SQL playground</li>
             <li><strong>Source Health:</strong> A rolling per-domain health report; sources that fail seven consecutive runs are auto-disabled and periodically re-probed</li>
         </ul>

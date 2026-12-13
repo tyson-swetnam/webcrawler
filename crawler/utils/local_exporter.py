@@ -12,10 +12,28 @@ from typing import List, Dict, Any
 from datetime import datetime
 import logging
 
+from crawler.ai.topics import NON_AI_TOPICS
 from crawler.config.settings import settings
 from crawler.utils.report_generator import ReportGenerator
 
 logger = logging.getLogger(__name__)
+
+
+def _topics_list(article: Dict[str, Any]) -> List[str]:
+    """An article dict's topic ids as a list (accepts list or comma string)."""
+    topics = article.get('topics')
+    if isinstance(topics, str):
+        return [t.strip() for t in topics.split(',') if t.strip()]
+    if isinstance(topics, (list, tuple)):
+        return [str(t) for t in topics]
+    return []
+
+
+def _is_in_scope_dict(article: Dict[str, Any]) -> bool:
+    """Report-dict twin of crawler.ai.topics.is_in_scope (AI, quantum, robotics)."""
+    if article.get('is_ai_related'):
+        return True
+    return any(t in NON_AI_TOPICS for t in _topics_list(article))
 
 
 class LocalExporter:
@@ -181,7 +199,8 @@ class LocalExporter:
                 'author',
                 'word_count',
                 'is_ai_related',
-                'ai_confidence_score'
+                'ai_confidence_score',
+                'topics',
             ]
 
             with open(output_path, 'w', newline='', encoding='utf-8') as f:
@@ -191,6 +210,9 @@ class LocalExporter:
                 for article in articles:
                     # Ensure all fields exist with defaults
                     row = {field: article.get(field, '') for field in fieldnames}
+                    # Topic ids as one comma-joined cell (new dict: the caller's
+                    # article dicts are reused by the notifiers).
+                    row['topics'] = ','.join(_topics_list(article))
                     writer.writerow(row)
 
             logger.info(f"Exported CSV: {output_path} ({len(articles)} articles)")
@@ -285,6 +307,11 @@ class LocalExporter:
         """
         total = len(articles)
         ai_related = sum(1 for art in articles if art.get('is_ai_related', False))
+        in_scope = sum(1 for art in articles if _is_in_scope_dict(art))
+        topic_counts = {}
+        for art in articles:
+            for topic in _topics_list(art):
+                topic_counts[topic] = topic_counts.get(topic, 0) + 1
 
         # Count by university
         universities = {}
@@ -298,7 +325,12 @@ class LocalExporter:
             "=" * 60,
             f"Date: {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')}",
             f"Total Articles: {total}",
+            f"In-Scope Articles (AI, quantum, robotics): {in_scope}",
             f"AI-Related Articles: {ai_related}",
+        ]
+        for topic, count in sorted(topic_counts.items(), key=lambda x: (-x[1], x[0])):
+            stats_lines.append(f"  - {topic}: {count}")
+        stats_lines += [
             f"",
             "Articles by University:",
         ]
