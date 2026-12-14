@@ -244,8 +244,9 @@
         <h2>Overview</h2>
         <p>
             AI University News is an automated web crawler that monitors press releases and news articles from
-            universities, national laboratories, and research institutions worldwide, focusing specifically on
-            AI-related research and developments. Every day it discovers new articles, has Claude analyze and
+            universities, national laboratories, and research institutions worldwide, focusing on research and
+            developments in artificial intelligence, quantum technology, and robotics &mdash; with a special eye on
+            frontier AI and superintelligence. Every day it discovers new articles, has Claude analyze and
             curate them, and republishes this site — including the Top News picks, full-text search, and an
             analytics dashboard.
         </p>
@@ -253,7 +254,7 @@
         <div class="highlight-box">
             <strong>What makes this unique:</strong> Unlike general news aggregators, this crawler specifically
             targets university and laboratory press offices and applies Claude-powered analysis and editorial
-            curation to identify truly significant AI research, filtering out noise and delivering high-quality,
+            curation to identify truly significant AI, quantum, and robotics research, filtering out noise and delivering high-quality,
             relevant content.
         </div>
 
@@ -305,11 +306,25 @@
 
         <h3>Phase 4: AI Analysis</h3>
         <p>
-            New articles are analyzed by Claude in batches of ~15 per prompt through the Claude Code CLI,
-            returning structured JSON for every article: whether it is genuinely AI-related (with a confidence
-            score), a concise summary, key points, a 1&ndash;10 relevance score, up to five themes from a fixed
-            22-theme taxonomy (from biomedical AI to policy to HPC systems), and 1&ndash;10 impact scores along
-            scientific, financial, and partnership dimensions.
+            New articles are analyzed by Claude in batches of ~15 per prompt through the Claude Code CLI.
+            Coverage spans three topics, and each article is labelled with every one that applies (or none):
+        </p>
+        <ul>
+            <li><strong>AI:</strong> artificial intelligence and machine learning research, applications, policy and infrastructure</li>
+            <li><strong>Quantum:</strong> quantum information science and technology &mdash; computing, networking, cryptography (including post-quantum), sensing, and devices built for quantum technology</li>
+            <li><strong>Robotics:</strong> robots and robotic systems, from manipulation and humanoids to medical, field and space robots and autonomous vehicles</li>
+        </ul>
+        <p>
+            Claude returns structured JSON for every article: its topics (with a confidence score), a concise
+            summary, key points, a 1&ndash;10 relevance score within its topic(s), up to five themes from a fixed
+            36-theme taxonomy (from biomedical AI to quantum sensing to medical robotics), and
+            1&ndash;10 impact scores along scientific, financial, and partnership dimensions. Articles outside
+            all three topics are stored but not shown.
+        </p>
+        <p>
+            A special focus is <strong>frontier AI and superintelligence</strong>: research on AGI/ASI, the
+            capabilities and scaling of frontier models, alignment and control, catastrophic or existential
+            risk, and frontier governance. These stories carry a <strong>FRONTIER</strong> badge.
         </p>
 
         <h3>Phase 5: Editorial Curation</h3>
@@ -326,7 +341,7 @@
             Articles are automatically organized into five categories:
         </p>
         <ul>
-            <li><strong>Peer Institutions:</strong> Elite research universities with the highest AI research output</li>
+            <li><strong>Peer Institutions:</strong> Elite research universities with the highest research output in these fields</li>
             <li><strong>R1 Institutions:</strong> All US Carnegie R1 research universities</li>
             <li><strong>HPC &amp; Research Centers:</strong> NSF supercomputing centers and DOE computing facilities</li>
             <li><strong>National Laboratories:</strong> DOE national labs, federal government research labs, and FFRDCs</li>
@@ -338,8 +353,8 @@
             The crawler automatically regenerates this website with:
         </p>
         <ul>
-            <li><strong>Today's Page:</strong> Articles from the past 5 days in a tabbed list — Top News, All, and the five categories — with inline filtering and expandable summaries</li>
-            <li><strong>Archive:</strong> Historical daily reports by date, plus full-text search across every article (Pagefind, with category/university/topic/date filters)</li>
+            <li><strong>Today's Page:</strong> Articles from the past 5 days in a tabbed list — Top News, All, and the five categories — with an AI / Quantum / Robotics topic filter, topic badges, inline filtering and expandable summaries</li>
+            <li><strong>Archive:</strong> Historical daily reports by date, plus full-text search across every article (Pagefind, with topic/theme/category/university/date filters)</li>
             <li><strong>Analytics:</strong> A DuckDB-WASM dashboard that queries the Parquet snapshot directly in your browser — themes over time, impact categories, a university leaderboard, per-day volume, and a free-form SQL playground</li>
             <li><strong>Source Health:</strong> A rolling per-domain health report; sources that fail seven consecutive runs are auto-disabled and periodically re-probed</li>
         </ul>
@@ -459,7 +474,7 @@
         <a href="analytics.html">Analytics</a> &middot;
         <a href="how_it_works.html">How It Works</a> &middot;
         <a href="https://github.com/tyson-swetnam/webcrawler" target="_blank">GitHub</a>
-        &nbsp;|&nbsp; 379 sources &middot; Updated 01:04 PM
+        &nbsp;|&nbsp; 379 sources &middot; Updated 03:19 AM
     </div>
 </body>
 </html>

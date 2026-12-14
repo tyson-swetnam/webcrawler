@@ -1,105 +1,145 @@
 {
-  "generated_at": "2026-12-13T13:04:05",
+  "generated_at": "2026-12-14T03:18:54",
   "picks": [
     {
       "rank": 1,
       "article_id": 89447,
-      "editorial_note": "A $74.8 million award from the OpenAI Foundation to the Global PRISMA Consortium, channeled through University of Lagos's CCTRIS center, is one of the largest AI-related philanthropic commitments of the week and directly targets maternal and child health outcomes in Nigeria \u2014 a striking example of AI industry capital funding global health research infrastructure.",
+      "editorial_note": "A $74.8 million award from the OpenAI Foundation to the Global PRISMA Consortium, channeled through University of Lagos's CCTRIS center, is one of the largest AI-adjacent philanthropic commitments to global health research this year, aiming to tackle maternal and child mortality in Nigeria.",
       "impact_category": "Major Funding",
       "title": "CCTRIS, Nigeria to Advance Maternal, Newborn and Child Health Research in Nigeria through $74.8 Million OpenAI Foundation Award to Global Prisma Consortium - University Of Lagos",
       "url": "https://unilag.edu.ng/cctris-nigeria-to-advance-maternal-newborn-and-child-health-research-in-nigeria-through-74-8-million-openai-foundation-award-to-global-prisma-consortium/",
       "university": "University of Lagos",
-      "published_date": "2026-12-09"
+      "published_date": "2026-12-09",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
     },
     {
       "rank": 2,
       "article_id": 89877,
-      "editorial_note": "RWTH Aachen's \u20ac22M share of a \u20ac100M, six-university/two-Fraunhofer-Institute consortium (KIRO.NRW) represents a major coordinated regional investment in real-world robotics research infrastructure, the kind of funding scale that can shift a field's research capacity for years.",
-      "impact_category": "Major Funding",
+      "editorial_note": "RWTH Aachen's role in the \u20ac100 million KIRO.NRW consortium \u2014 spanning six universities and two Fraunhofer Institutes \u2014 represents a rare scale of coordinated public investment in real-world robotics research infrastructure.",
+      "impact_category": "Strategic Partnership",
       "title": "RWTH Receives Millions in Funding to Advance the Field of Robotics | RWTH Aachen University | EN",
       "url": "https://www.rwth-aachen.de/go/id/bstuqt?lidx=1",
       "university": "RWTH Aachen University",
-      "published_date": "2026-12-09"
+      "published_date": "2026-12-09",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
     },
     {
       "rank": 3,
-      "article_id": 89766,
-      "editorial_note": "ORNL's STORM framework, trained on the Frontier supercomputer, unifies simulation and observational data assimilation into generative AI weather forecasting \u2014 a genuine methodological advance with direct implications for forecast accuracy and speed at national-lab scale.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "ORNL\u2019s Frontier supercharges weather forecasts for science",
-      "url": "https://www.ornl.gov/news/ornls-frontier-supercharges-weather-forecasts-for-science/",
-      "university": "Oak Ridge National Laboratory",
-      "published_date": "2026-12-10"
-    },
-    {
-      "rank": 4,
       "article_id": 89251,
-      "editorial_note": "Fermilab and Lawrence Berkeley National Laboratory's inference-as-a-service pipeline on DOE's American Science Cloud dramatically accelerates processing of massive physics datasets, demonstrating a reusable model for deploying AI inference at national-lab scale across the DOE complex.",
+      "editorial_note": "Fermilab and Lawrence Berkeley National Laboratory's AI inference-as-a-service pipeline on DOE's American Science Cloud dramatically accelerates processing of massive physics datasets, a concrete demonstration of AI infrastructure transforming fundamental science.",
       "impact_category": "Scientific Breakthrough",
       "title": "SI-powered platform turbocharges physics data processing with inference as a service",
       "url": "https://news.fnal.gov/2026/12/si-powered-platform-turbocharges-physics-data-processing-with-inference-as-a-service/",
       "university": "Fermi National Accelerator Laboratory",
-      "published_date": "2026-12-09"
+      "published_date": "2026-12-09",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
     },
     {
-      "rank": 5,
-      "article_id": 88527,
-      "editorial_note": "ORNL's Frontier supercomputer nearly doubled the previous Graph500 world record, processing over 750 trillion connections per second \u2014 a benchmark result with direct relevance to the graph-search and data-intensive algorithms that underpin large-scale AI training and inference.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "DOE\u2019s Frontier supercomputer sets record with new algorithm for data-intensive problems",
-      "url": "https://www.ornl.gov/news/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
-      "university": "Oak Ridge National Laboratory",
-      "published_date": "2026-12-07"
-    },
-    {
-      "rank": 6,
+      "rank": 4,
       "article_id": 89329,
-      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework, responding to the 2025 White House AI Action Plan and open for public comment, is a concrete federal policy instrument that will shape how AI risk is assessed and managed across government and industry.",
+      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework is a significant federal policy milestone, translating the 2025 White House AI Action Plan into concrete guidance that will shape how frontier AI risk is governed nationally.",
       "impact_category": "Policy Impact",
       "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
       "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
       "university": "NIST",
-      "published_date": "2026-12-09"
+      "published_date": "2026-12-09",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
     },
     {
-      "rank": 7,
+      "rank": 5,
       "article_id": 90096,
-      "editorial_note": "Virginia Governor Abigail Spanberger's announcement of a sweeping AI regulation and safety agenda at Virginia Tech signals a state-level policy push that could set precedent for how states balance AI innovation and oversight.",
+      "editorial_note": "Virginia Governor Spanberger's sweeping AI regulation and safety agenda, announced at Virginia Tech's Institute for Advanced Computing, signals growing state-level momentum to regulate AI ahead of or alongside federal action.",
       "impact_category": "Policy Impact",
       "title": "Gov. Spanberger announces AI agenda at Virginia Tech\u2019s Institute for Advanced Computing in Alexandria",
       "url": "https://news.vt.edu/articles/2026/12/governor-spanberger-ai-agenda-iac-building-tour-demos.html",
       "university": "Virginia Polytechnic Institute and State University",
-      "published_date": "2026-12-11"
+      "published_date": "2026-12-11",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
     },
     {
-      "rank": 8,
-      "article_id": 89568,
-      "editorial_note": "EPFL's FlashProve, developed with Anthropic and MIT scientists, uses zero-knowledge proofs to cryptographically verify which AI model generated a response \u2014 a notable academia-industry collaboration tackling AI trust and provenance, a problem of growing regulatory and commercial importance.",
-      "impact_category": "Strategic Partnership",
-      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
-      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
-      "university": "EPFL",
-      "published_date": "2026-12-10"
-    },
-    {
-      "rank": 9,
+      "rank": 6,
       "article_id": 89553,
-      "editorial_note": "HPE's $10 million investment in the University of Houston \u2014 the largest corporate cash gift in the university's history \u2014 funds a new AI professorship and expanded computing infrastructure, exemplifying how major tech firms are directly shaping university AI research capacity.",
-      "impact_category": "Strategic Partnership",
+      "editorial_note": "HPE's $10 million investment in the University of Houston \u2014 the largest corporate cash gift in the university's history \u2014 funds a new AI professorship and expanded computing infrastructure, underscoring deepening industry-academia ties in AI workforce development.",
+      "impact_category": "Major Funding",
       "title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
       "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
       "university": "University of Houston",
-      "published_date": "2026-12-09"
+      "published_date": "2026-12-09",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 7,
+      "article_id": 89568,
+      "editorial_note": "EPFL's FlashProve system, developed with Anthropic and MIT scientists, uses zero-knowledge cryptographic proofs to verify which AI model generated a given response \u2014 a novel technical approach to the growing problem of trusting AI outputs.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
+      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
+      "university": "EPFL",
+      "published_date": "2026-12-10",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 8,
+      "article_id": 89071,
+      "editorial_note": "ORNL's Frontier supercomputer set a new Graph500 world record at over 750 trillion connections per second, nearly doubling the prior benchmark and advancing the computational backbone critical to large-scale AI and scientific simulation.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "DOE\u2019s Frontier Supercomputer Sets Record with New Algorithm for Data-Intensive Problems",
+      "url": "https://www.olcf.ornl.gov/2026/12/08/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
+      "university": "National Center for Computational Sciences",
+      "published_date": "2026-12-08",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 9,
+      "article_id": 89307,
+      "editorial_note": "HKUST and Sun Yat-sen University's CRISP model for intraoperative frozen-section diagnosis shows real clinical promise, helping surgeons distinguish benign from malignant tissue in real time during operations.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "HKUST and Sun Yat-sen University Jointly Develop AI Model to Enhance Intraoperative Frozen Section Diagnosis",
+      "url": "https://hkust.edu.hk/news/hkust-and-sun-yat-sen-university-jointly-develop-ai-model-enhance-intraoperative-frozen",
+      "university": "Hong Kong Univ. of Science and Technology",
+      "published_date": "2026-12-09",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
     },
     {
       "rank": 10,
-      "article_id": 89495,
-      "editorial_note": "A reasoning system from MIT, Harvard, and the MIT-IBM Watson AI Lab that helps large language models choose the best problem-solving strategy addresses a core limitation in current LLM reasoning, with potential to improve reliability across many downstream AI applications.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
-      "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-10"
+      "article_id": 88856,
+      "editorial_note": "Stanford HAI/RegLab's documentation of 'benchmark gag clauses' in AI company terms of service exposes a legal mechanism that could suppress independent safety auditing and benchmarking \u2014 a quiet but consequential threat to AI accountability.",
+      "impact_category": "Policy Impact",
+      "title": "Benchmarking Is Central to AI. But You Might Be Sued for It.",
+      "url": "https://hai.stanford.edu/news/benchmarking-is-central-to-ai-but-you-might-be-sued-for-it",
+      "university": "Stanford University",
+      "published_date": "2026-12-08",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
     }
   ]
 }
