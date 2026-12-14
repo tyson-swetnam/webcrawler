@@ -1,24 +1,10 @@
 {
-  "generated_at": "2026-12-14T08:15:18",
+  "generated_at": "2026-12-14T13:04:05",
   "picks": [
     {
       "rank": 1,
-      "article_id": 89447,
-      "editorial_note": "A $74.8 million award from the OpenAI Foundation to the Global PRISMA Consortium, channeled through University of Lagos's CCTRIS center, is one of the largest AI-industry-to-academia grants of the week and directly targets maternal and child health outcomes in Nigeria.",
-      "impact_category": "Major Funding",
-      "title": "CCTRIS, Nigeria to Advance Maternal, Newborn and Child Health Research in Nigeria through $74.8 Million OpenAI Foundation Award to Global Prisma Consortium - University Of Lagos",
-      "url": "https://unilag.edu.ng/cctris-nigeria-to-advance-maternal-newborn-and-child-health-research-in-nigeria-through-74-8-million-openai-foundation-award-to-global-prisma-consortium/",
-      "university": "University of Lagos",
-      "published_date": "2026-12-09",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 2,
       "article_id": 89877,
-      "editorial_note": "RWTH Aachen's \u20ac22M share of the \u20ac100M KIRO.NRW consortium \u2014 spanning six universities and two Fraunhofer Institutes \u2014 signals a major state-backed bet on building real-world robotics research infrastructure in Germany.",
+      "editorial_note": "A \u20ac22M slice of a \u20ac100M, six-university consortium (KIRO.NRW) to build a real-world robotics research lab is one of the largest dedicated robotics funding commitments of the week, spanning academia and two Fraunhofer Institutes.",
       "impact_category": "Major Funding",
       "title": "RWTH Receives Millions in Funding to Advance the Field of Robotics | RWTH Aachen University | EN",
       "url": "https://www.rwth-aachen.de/go/id/bstuqt?lidx=1",
@@ -30,9 +16,9 @@
       "frontier": false
     },
     {
-      "rank": 3,
+      "rank": 2,
       "article_id": 89251,
-      "editorial_note": "Fermilab and Lawrence Berkeley National Laboratory's AI-driven inference-as-a-service pipeline on DOE's American Science Cloud shows a scalable path for speeding up physics data processing at national-lab scale, with direct implications for future HPC-AI integration.",
+      "editorial_note": "Fermilab and Berkeley Lab's AI inference-as-a-service pipeline on DOE's American Science Cloud dramatically accelerates processing of massive physics datasets, a concrete infrastructure win for AI-accelerated science.",
       "impact_category": "Scientific Breakthrough",
       "title": "SI-powered platform turbocharges physics data processing with inference as a service",
       "url": "https://news.fnal.gov/2026/12/si-powered-platform-turbocharges-physics-data-processing-with-inference-as-a-service/",
@@ -44,41 +30,13 @@
       "frontier": false
     },
     {
-      "rank": 4,
-      "article_id": 89568,
-      "editorial_note": "EPFL's FlashProve, developed with Anthropic and MIT, uses zero-knowledge proofs to let users verify which AI model actually generated a response \u2014 a notable cryptographic advance toward trustworthy and auditable AI systems.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
-      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
-      "university": "EPFL",
-      "published_date": "2026-12-10",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 5,
-      "article_id": 89071,
-      "editorial_note": "ORNL's Frontier supercomputer set a new Graph500 world record, nearly doubling the prior benchmark for data-intensive graph processing \u2014 a core capability underpinning next-generation AI infrastructure.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "DOE\u2019s Frontier Supercomputer Sets Record with New Algorithm for Data-Intensive Problems",
-      "url": "https://www.olcf.ornl.gov/2026/12/08/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
-      "university": "National Center for Computational Sciences",
-      "published_date": "2026-12-08",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 6,
-      "article_id": 89307,
-      "editorial_note": "HKUST and Sun Yat-sen University's CRISP model helps surgeons distinguish benign from malignant tissue during operations in real time, a concrete step toward AI-assisted intraoperative diagnosis with direct clinical impact.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "HKUST and Sun Yat-sen University Jointly Develop AI Model to Enhance Intraoperative Frozen Section Diagnosis",
-      "url": "https://hkust.edu.hk/news/hkust-and-sun-yat-sen-university-jointly-develop-ai-model-enhance-intraoperative-frozen",
-      "university": "Hong Kong Univ. of Science and Technology",
+      "rank": 3,
+      "article_id": 89447,
+      "editorial_note": "A $74.8 million award from the OpenAI Foundation to the Global PRISMA Consortium, anchored by University of Lagos's CCTRIS center, is a major industry-to-academia funding commitment aimed at maternal and child health research in Nigeria.",
+      "impact_category": "Major Funding",
+      "title": "CCTRIS, Nigeria to Advance Maternal, Newborn and Child Health Research in Nigeria through $74.8 Million OpenAI Foundation Award to Global Prisma Consortium - University Of Lagos",
+      "url": "https://unilag.edu.ng/cctris-nigeria-to-advance-maternal-newborn-and-child-health-research-in-nigeria-through-74-8-million-openai-foundation-award-to-global-prisma-consortium/",
+      "university": "University of Lagos",
       "published_date": "2026-12-09",
       "fields": [
         "ai"
@@ -86,9 +44,9 @@
       "frontier": false
     },
     {
-      "rank": 7,
+      "rank": 4,
       "article_id": 89329,
-      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework (SI RMF 2.0), responding to the White House AI Action Plan, is a significant move in shaping how the U.S. government will formally assess and govern frontier AI risk.",
+      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework, responding to the White House AI Action Plan and opening for public comment, is a significant move in shaping how frontier AI risk gets regulated.",
       "impact_category": "Policy Impact",
       "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
       "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
@@ -100,9 +58,9 @@
       "frontier": false
     },
     {
-      "rank": 8,
+      "rank": 5,
       "article_id": 90096,
-      "editorial_note": "Virginia Governor Spanberger's AI regulation and safety agenda, unveiled at Virginia Tech's Institute for Advanced Computing, marks a state-level policy push that could set precedent for how states regulate AI alongside federal efforts.",
+      "editorial_note": "A sitting governor unveiling a sweeping state AI regulation and safety agenda at a university research institute signals growing state-level policy engagement with AI governance.",
       "impact_category": "Policy Impact",
       "title": "Gov. Spanberger announces AI agenda at Virginia Tech\u2019s Institute for Advanced Computing in Alexandria",
       "url": "https://news.vt.edu/articles/2026/12/governor-spanberger-ai-agenda-iac-building-tour-demos.html",
@@ -114,10 +72,52 @@
       "frontier": false
     },
     {
+      "rank": 6,
+      "article_id": 89568,
+      "editorial_note": "EPFL, Anthropic, and MIT's FlashProve system uses zero-knowledge cryptographic proofs to verify which AI model generated a response without revealing model internals \u2014 a notable trust and verification breakthrough for AI accountability.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
+      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
+      "university": "EPFL",
+      "published_date": "2026-12-10",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 7,
+      "article_id": 89307,
+      "editorial_note": "HKUST and Sun Yat-sen University's CRISP model helps surgeons distinguish benign from malignant tissue during operations in real time, a direct clinical application of AI with immediate patient-outcome stakes.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "HKUST and Sun Yat-sen University Jointly Develop AI Model to Enhance Intraoperative Frozen Section Diagnosis",
+      "url": "https://hkust.edu.hk/news/hkust-and-sun-yat-sen-university-jointly-develop-ai-model-enhance-intraoperative-frozen",
+      "university": "Hong Kong Univ. of Science and Technology",
+      "published_date": "2026-12-09",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 8,
+      "article_id": 89071,
+      "editorial_note": "ORNL's Frontier supercomputer nearly doubled the prior Graph500 world record at 750 trillion connections per second, a benchmark result with direct implications for scaling future AI systems.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "DOE\u2019s Frontier Supercomputer Sets Record with New Algorithm for Data-Intensive Problems",
+      "url": "https://www.olcf.ornl.gov/2026/12/08/does-frontier-supercomputer-sets-record-with-new-algorithm-for-data-intensive-problems/",
+      "university": "National Center for Computational Sciences",
+      "published_date": "2026-12-08",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 9,
       "article_id": 89553,
-      "editorial_note": "HPE's $10 million investment at the University of Houston \u2014 the largest corporate cash gift in the school's history \u2014 funds a new AI professorship and expanded computing resources, deepening industry-academia ties in AI education.",
-      "impact_category": "Major Funding",
+      "editorial_note": "HPE's $10 million investment \u2014 the largest corporate cash gift in University of Houston's history \u2014 funds a new AI professorship and expanded computing infrastructure, a substantial industry-academia partnership.",
+      "impact_category": "Strategic Partnership",
       "title": "HPE Invests $10M to Advance AI Education and Research at the University of Houston",
       "url": "https://www.uh.edu/news-events/stories/2026/december/12092026-hpe-ai-investment.php",
       "university": "University of Houston",
@@ -129,12 +129,12 @@
     },
     {
       "rank": 10,
-      "article_id": 89151,
-      "editorial_note": "Purdue's collaboration with Saab and DARPA produced adaptive control algorithms enabling marine vehicles to dock autonomously in rough, unpredictable waters \u2014 a defense-relevant advance with real-world robotics applications.",
+      "article_id": 88935,
+      "editorial_note": "University of Manchester's MoU with agribusiness giant Syngenta to apply AI, digital twins, and quantum computing to global supply chain and agriculture challenges is a cross-sector partnership with real industrial deployment potential.",
       "impact_category": "Strategic Partnership",
-      "title": "Boats dock autonomously in unpredictable waters using adaptive algorithms",
-      "url": "https://www.purdue.edu/newsroom/2026/Q4/boats-dock-autonomously-in-unpredictable-waters-using-adaptive-algorithms/",
-      "university": "Purdue University-Main Campus",
+      "title": "New collaboration to accelerate innovation in AI and supply chainsl",
+      "url": "https://www.manchester.ac.uk/about/news/new-collaboration-to-accelerate-innovation-in-ai-digital-twins-and-global-supply-chains/",
+      "university": "University of Manchester",
       "published_date": "2026-12-08",
       "fields": [
         "ai"
