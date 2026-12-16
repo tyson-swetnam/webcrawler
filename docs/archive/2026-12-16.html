@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI University News - Wednesday, December 16, 2026</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F393;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    
+        :root {
+            --color-bg: #ffffff;
+            --color-surface: #f8f9fa;
+            --color-surface-alt: #f1f3f5;
+            --color-surface-hover: #e9ecef;
+            --color-border: #dee2e6;
+            --color-text: #212529;
+            --color-text-secondary: #495057;
+            --color-text-muted: #868e96;
+            --color-text-faint: #adb5bd;
+            --color-link: #1a1a2e;
+            --color-link-visited: #3d3d5c;
+            --color-focus: #4dabf7;
+            --color-highlight-bg: #f8f9fa;
+
+            --color-peer: #7c3aed;
+            --color-r1: #2563eb;
+            --color-hpc: #d97706;
+            --color-lab: #059669;
+            --color-global: #dc2626;
+
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --transition-fast: 150ms ease;
+
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+        a:focus:not(:focus-visible) { outline: none; }
+
+        /* ── Compact Header ── */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--space-md);
+            min-height: 48px;
+        }
+        .header h1 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+        .header-meta {
+            white-space: nowrap;
+        }
+        .header-nav a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+        .header-nav a:hover { color: var(--color-text); }
+        .header-nav a.active {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            margin-top: var(--space-xl);
+            padding: var(--space-md) 0;
+            border-top: 1px solid var(--color-border);
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+        .footer a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        .footer a:hover { color: var(--color-text); }
+
+        .no-results {
+            text-align: center;
+            font-size: 15px;
+            color: var(--color-text-muted);
+            margin: 60px 0;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 0 var(--space-md); }
+            .header { flex-direction: column; gap: var(--space-sm); align-items: flex-start; }
+            .header-right { flex-wrap: wrap; }
+        }
+        
+    
+        /* ── Search Bar ── */
+        .search-bar {
+            position: relative;
+            max-width: 400px;
+            margin-bottom: var(--space-md);
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 8px 32px 8px 12px;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 13px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background: var(--color-bg);
+            color: var(--color-text);
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color var(--transition-fast);
+        }
+        .search-bar input:focus {
+            border-color: var(--color-text-muted);
+        }
+        .search-bar input::placeholder {
+            color: var(--color-text-faint);
+        }
+        .clear-search-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            font-size: 18px;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            padding: 2px 6px;
+            line-height: 1;
+        }
+        .clear-search-btn:hover {
+            color: var(--color-text);
+        }
+        .search-no-results {
+            padding: var(--space-md);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 13px;
+            display: none;
+        }
+
+        /* ── Stats Line ── */
+        .stats-line {
+            font-size: 13px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        .stats-line .cat-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 2px;
+            vertical-align: middle;
+        }
+        .dot-peer { background: var(--color-peer); }
+        .dot-r1 { background: var(--color-r1); }
+        .dot-hpc { background: var(--color-hpc); }
+        .dot-lab { background: var(--color-lab); }
+        .dot-global { background: var(--color-global); }
+
+        /* ── Field Bar (AI / Quantum / Robotics) ── */
+        .field-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: var(--space-sm);
+        }
+        .field-btn {
+            padding: 4px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 999px;
+            background: var(--color-bg);
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color var(--transition-fast), color var(--transition-fast);
+        }
+        .field-btn:hover { background: var(--color-surface); }
+        .field-btn.active {
+            background: var(--color-text);
+            border-color: var(--color-text);
+            color: var(--color-bg);
+        }
+        .field-btn.active .field-count { color: inherit; opacity: 0.75; }
+        .field-btn:disabled { opacity: 0.4; cursor: default; }
+        .field-count {
+            font-weight: 400;
+            color: var(--color-text-faint);
+            margin-left: 3px;
+        }
+
+        /* ── Topic badges ── */
+        .field-badges {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+            white-space: nowrap;
+        }
+        .field-badge, .frontier-badge {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+        .field-badge-ai { color: #334155; background: #f1f5f9; }
+        .field-badge-quantum { color: #155e75; background: #cffafe; }
+        .field-badge-robotics { color: #9f1239; background: #ffe4e6; }
+        .frontier-badge {
+            color: #ffffff;
+            background: #111827;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── Tab Bar ── */
+        .tab-bar {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab-btn {
+            padding: 10px var(--space-md);
+            border: none;
+            background: none;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: color var(--transition-fast), border-color var(--transition-fast);
+        }
+        .tab-btn:hover { color: var(--color-text-secondary); }
+        .tab-btn.active {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+        }
+        .tab-btn.tab-empty {
+            opacity: 0.4;
+            cursor: default;
+        }
+        .tab-count {
+            font-weight: 400;
+            font-size: 12px;
+            color: var(--color-text-faint);
+            margin-left: 3px;
+        }
+
+        /* ── Article List ── */
+        .article-list {
+            margin: 0;
+        }
+
+        /* ── University Group Subheader ── */
+        .univ-group-header {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            padding: var(--space-sm) 0 var(--space-xs) 0;
+            margin-top: var(--space-sm);
+            border-bottom: 1px solid var(--color-surface-alt);
+        }
+        .univ-group-header:first-child { margin-top: 0; }
+
+        /* ── Article Row ── */
+        .article-row {
+            display: grid;
+            grid-template-columns: 8px 1fr auto auto auto 20px;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 10px var(--space-sm);
+            border-bottom: 1px solid var(--color-surface-alt);
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+            min-height: 40px;
+        }
+        .article-row:hover { background-color: var(--color-surface); }
+        .article-row .cat-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .article-row .headline-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-link);
+            text-decoration: none;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .article-row .headline-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+        .article-row .headline-link:visited { color: var(--color-link-visited); }
+        .article-row .univ-label {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            white-space: nowrap;
+        }
+        .article-row .date-label {
+            font-size: 12px;
+            color: var(--color-text-faint);
+            white-space: nowrap;
+        }
+        .article-row .chevron {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            font-size: 10px;
+            color: var(--color-text-faint);
+            transition: transform 0.2s ease;
+        }
+        .article-row.expanded .chevron { transform: rotate(90deg); }
+
+        /* ── Article Detail (expand panel) ── */
+        .article-detail {
+            display: none;
+            padding: var(--space-sm) var(--space-md) var(--space-md) 22px;
+            border-bottom: 1px solid var(--color-surface-alt);
+            background: var(--color-surface);
+        }
+        .article-detail.open { display: block; }
+        .article-detail .summary {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-sm);
+        }
+        .article-detail .detail-meta {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-sm);
+        }
+        .article-detail .topics { margin-bottom: var(--space-sm); }
+        .topic-pill {
+            display: inline-block;
+            background: var(--color-surface-alt);
+            border-radius: var(--radius-sm);
+            padding: 2px 8px;
+            margin: 2px 3px 2px 0;
+            font-size: 11px;
+            color: var(--color-text-secondary);
+        }
+        .article-detail .detail-link a {
+            font-size: 12px;
+            color: var(--color-link);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .article-detail .detail-link a:hover { text-decoration: underline; }
+
+        /* ── Show More ── */
+        .show-more-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: var(--space-xs);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            text-align: center;
+            transition: background-color var(--transition-fast);
+        }
+        .show-more-btn:hover { background: var(--color-surface-hover); }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .article-row {
+                grid-template-columns: 6px 1fr auto 20px;
+                gap: var(--space-xs);
+                padding: var(--space-sm) var(--space-xs);
+            }
+            .article-row .univ-label,
+            .article-row .date-label { display: none; }
+            .article-row .headline-link {
+                white-space: normal;
+                font-size: 13px;
+            }
+            .tab-bar { gap: 0; }
+            .tab-btn { padding: 8px 10px; font-size: 12px; }
+            .field-btn { padding: 4px 10px; }
+        }
+        @media (max-width: 640px) {
+            /* AI is the majority topic: drop its badge on small screens */
+            .field-badge-ai { display: none; }
+        }
+        @media (max-width: 480px) {
+            .stats-line { font-size: 12px; }
+        }
+
+        /* ── Top News Section ── */
+        .top-news-section { display: none; }
+        .top-news-section.active { display: block; }
+        .top-article {
+            padding: var(--space-md) var(--space-sm);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .top-article-header {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+        .top-rank {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .top-article-info { flex: 1; min-width: 0; }
+        .top-headline {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-link);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .top-headline:hover { text-decoration: underline; text-underline-offset: 2px; }
+        .top-headline:visited { color: var(--color-link-visited); }
+        .top-article-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        .top-univ {
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+        .editorial-note {
+            font-style: italic;
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            line-height: 1.5;
+            padding-left: 38px;
+            margin-top: 4px;
+        }
+        .impact-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .impact-badge.scientific { background: #dbeafe; color: #1e40af; }
+        .impact-badge.financial { background: #fef3c7; color: #92400e; }
+        .impact-badge.partnership { background: #d1fae5; color: #065f46; }
+        .impact-badge.policy { background: #ede9fe; color: #5b21b6; }
+
+        @media (max-width: 768px) {
+            .top-headline { font-size: 14px; }
+            .editorial-note { padding-left: 0; margin-top: var(--space-sm); }
+            .top-rank { min-width: 22px; height: 22px; font-size: 12px; }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>AI University News</h1>
+        <div class="header-right">
+            <span class="header-meta">28 articles &middot; Dec 16</span>
+            <span class="header-nav">
+                <a href="../index.html">Today</a>
+                &middot;
+                <a href="index.html">Archive</a>
+                &middot;
+                <a href="../analytics.html">Analytics</a>
+                &middot;
+                <a href="../how_it_works.html">How It Works</a>
+            </span>
+        </div>
+    </div>
+
+    <div class="stats-line" data-total-articles="28">28 articles &middot; <span class="cat-dot dot-peer"></span>&nbsp;Peer&nbsp;2 &middot; <span class="cat-dot dot-r1"></span>&nbsp;R1&nbsp;13 &middot; <span class="cat-dot dot-hpc"></span>&nbsp;HPC&nbsp;0 &middot; <span class="cat-dot dot-lab"></span>&nbsp;Labs&nbsp;2 &middot; <span class="cat-dot dot-global"></span>&nbsp;Global&nbsp;11</div><div class="search-bar"><input type="text" id="article-search" placeholder="Filter articles..." autocomplete="off" aria-label="Filter articles on this page"><button id="clear-search" class="clear-search-btn" style="display:none" onclick="clearSearch()">&times;</button></div><div class="field-bar" role="tablist" aria-label="Filter by topic"><button class="field-btn active" data-field-filter="all" role="tab" aria-selected="true" onclick="switchField('all')">All<span class="field-count">(28)</span></button><button class="field-btn" data-field-filter="ai" role="tab" aria-selected="false" onclick="switchField('ai')">AI<span class="field-count">(21)</span></button><button class="field-btn" data-field-filter="quantum" role="tab" aria-selected="false" onclick="switchField('quantum')">Quantum<span class="field-count">(7)</span></button><button class="field-btn" data-field-filter="robotics" role="tab" aria-selected="false" onclick="switchField('robotics')">Robotics<span class="field-count">(2)</span></button></div><div class="tab-bar"><button class="tab-btn active" data-tab="all" onclick="switchTab('all')">All<span class="tab-count">(28)</span></button><button class="tab-btn" data-tab="peer" onclick="switchTab('peer')">Peer<span class="tab-count">(2)</span></button><button class="tab-btn" data-tab="r1" onclick="switchTab('r1')">R1<span class="tab-count">(13)</span></button><button class="tab-btn tab-empty" data-tab="hpc" onclick="switchTab('hpc')">HPC<span class="tab-count">(0)</span></button><button class="tab-btn" data-tab="lab" onclick="switchTab('lab')">Labs<span class="tab-count">(2)</span></button><button class="tab-btn" data-tab="global" onclick="switchTab('global')">Global<span class="tab-count">(11)</span></button></div><div class="article-list"><div class="article-row" data-category="r1" data-title="IHS: AI and The Workforce" data-university="University at Albany" data-summary="A funding opportunity (IHS) offers up to $20,000 for research on how AI affects employment, productivity, occupational change, economic opportunity, and innovation. The announcement is an internal uni" data-topics="" data-themes="Funding &amp; Awards|Workforce &amp; Training" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.albany.edu/ocfr/news/2026-ihs-ai-and-workforce" target="_blank" onclick="event.stopPropagation()">IHS: AI and The Workforce</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University at Albany</span><span class="date-label">Dec 15</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A funding opportunity (IHS) offers up to $20,000 for research on how AI affects employment, productivity, occupational change, economic opportunity, and innovation. The announcement is an internal university grant call with a tight application deadline.</div><div class="detail-meta">Published: December 15, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.albany.edu/ocfr/news/2026-ihs-ai-and-workforce" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="Putting the rhythm into algorithm" data-university="ETH Zurich" data-summary="A profile of ETH Zurich alumna Hanna Ragnarsdóttir, who works as an AI/machine-learning research engineer at Apple in Zurich and explores human-machine interaction through her parallel passion for dan" data-topics="" data-themes="General / Other" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://ethz.ch/en/news-and-events/eth-news/news/2026/december/putting-the-rhythm-into-algorithm.html" target="_blank" onclick="event.stopPropagation()">Putting the rhythm into algorithm</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">ETH Zurich</span><span class="date-label">Dec 15</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">A profile of ETH Zurich alumna Hanna Ragnarsdóttir, who works as an AI/machine-learning research engineer at Apple in Zurich and explores human-machine interaction through her parallel passion for dance. The piece is a human-interest career profile rather than a report on a specific research...</div><div class="detail-meta">Published: December 15, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://ethz.ch/en/news-and-events/eth-news/news/2026/december/putting-the-rhythm-into-algorithm.html" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="UC educator spearheads new quantum computing class for Spring 2027" data-university="University of Cincinnati-Main Campus" data-summary="A University of Cincinnati math professor is launching a new quantum computing course for Spring 2027, developed in collaboration with the College of Engineering and Applied Science. The course will c" data-topics="" data-themes="Workforce &amp; Training|Quantum (general)" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.uc.edu/news/articles/2026/12/uc-quantum-computing-class.html" target="_blank" onclick="event.stopPropagation()">UC educator spearheads new quantum computing class for Spring 2027</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">University of Cincinnati-Main Campus</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A University of Cincinnati math professor is launching a new quantum computing course for Spring 2027, developed in collaboration with the College of Engineering and Applied Science. The course will cover the theoretical basis of qubits versus classical bits and touch on applications in encryption...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.uc.edu/news/articles/2026/12/uc-quantum-computing-class.html" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="ESA Quantum Study Tour comes to EPFL" data-university="EPFL" data-summary="A European Space Agency (ESA) delegation spent a week touring Swiss quantum research institutions and companies, including a day at EPFL, to assess the readiness of quantum technologies for space appl" data-topics="" data-themes="Quantum (general)|Partnerships &amp; Industry" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://actu.epfl.ch/news/esa-quantum-study-tour-comes-to-epfl/" target="_blank" onclick="event.stopPropagation()">ESA Quantum Study Tour comes to EPFL</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">EPFL</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">A European Space Agency (ESA) delegation spent a week touring Swiss quantum research institutions and companies, including a day at EPFL, to assess the readiness of quantum technologies for space applications. The tour, organized via the European Space Deep-Tech Innovation Centre, covered quantum...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://actu.epfl.ch/news/esa-quantum-study-tour-comes-to-epfl/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="CEDE Devs Day: the future of digital education" data-university="EPFL" data-summary="EPFL&#x27;s Center for Digital Education held its &#x27;CEDE Devs Day&#x27; to share developments across digital education platforms, with a session on the growing role of AI in education covering content generation" data-topics="" data-themes="AI in Education|Generative AI|NLP &amp; LLMs" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://actu.epfl.ch/news/cede-devs-day-the-future-of-digital-education/" target="_blank" onclick="event.stopPropagation()">CEDE Devs Day: the future of digital education</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">EPFL</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">EPFL's Center for Digital Education held its 'CEDE Devs Day' to share developments across digital education platforms, with a session on the growing role of AI in education covering content generation, AI tutors, assessment, and language model evaluation. The event emphasized practical and...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://actu.epfl.ch/news/cede-devs-day-the-future-of-digital-education/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="Vers une médecine capable d&#x27;anticiper la maladie" data-university="EPFL" data-summary="EPFL professor Johan Auwerx&#x27;s eight-year study of mouse aging has spawned Cornaro.ai, a startup aiming to use AI and longitudinal health data to detect early signs of disease before symptoms appear. T" data-topics="" data-themes="Biomedical AI|Partnerships &amp; Industry" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://actu.epfl.ch/news/vers-une-medecine-capable-d-anticiper-la-maladie/" target="_blank" onclick="event.stopPropagation()">Vers une médecine capable d'anticiper la maladie</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">EPFL</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">EPFL professor Johan Auwerx's eight-year study of mouse aging has spawned Cornaro.ai, a startup aiming to use AI and longitudinal health data to detect early signs of disease before symptoms appear. The goal is personalized preventive treatment rather than reactive medicine.</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://actu.epfl.ch/news/vers-une-medecine-capable-d-anticiper-la-maladie/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="What if medicine could see disease before it happened?" data-university="EPFL" data-summary="EPFL professor Johan Auwerx&#x27;s eight-year study of mouse aging has led to spin-out Cornaro.ai, which partners with Natural Constant to apply AI and engineering to predict disease onset (&#x27;movie of life&#x27;" data-topics="" data-themes="Biomedical AI|Partnerships &amp; Industry" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://actu.epfl.ch/news/what-if-medicine-could-see-disease-before-it-happe/" target="_blank" onclick="event.stopPropagation()">What if medicine could see disease before it happened?</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">EPFL</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">EPFL professor Johan Auwerx's eight-year study of mouse aging has led to spin-out Cornaro.ai, which partners with Natural Constant to apply AI and engineering to predict disease onset ('movie of life') before symptoms occur, aiming to guide drug development and preventive care.</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://actu.epfl.ch/news/what-if-medicine-could-see-disease-before-it-happe/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="peer" data-title="Assisted Intentionality" data-university="University of South Carolina-Columbia" data-summary="A University of South Carolina feature profiles instructor Jason Porter, who integrates AI tools into his visual communications classes using an ad-agency teaching model. The piece frames the college&#x27;" data-topics="" data-themes="Generative AI|AI in Education" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-peer"></span><a class="headline-link" href="https://www.sc.edu/uofsc/posts/2026/11/usc-communications-students-responsible-ai.php" target="_blank" onclick="event.stopPropagation()">Assisted Intentionality</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of South Carolina-Columbia</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="peer"><div class="summary">A University of South Carolina feature profiles instructor Jason Porter, who integrates AI tools into his visual communications classes using an ad-agency teaching model. The piece frames the college's approach to AI as 'assisted intentionality' — leveraging AI's creative potential while teaching...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.sc.edu/uofsc/posts/2026/11/usc-communications-students-responsible-ai.php" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Machine learning finds thousands of previously undetected earthquakes off Puerto Rico" data-university="Southern Methodist University" data-summary="An SMU-led team used an ensemble of machine learning detection tools, combined via a new program called Pick Aggregator, to more than double the catalog of detected earthquakes off Puerto Rico (8,025 " data-topics="" data-themes="Physics &amp; Astronomy" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.smu.edu/news/research/machine-learning-and-small-undetected-earthquakes" target="_blank" onclick="event.stopPropagation()">Machine learning finds thousands of previously undetected earthquakes off Puerto Rico</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Southern Methodist University</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">An SMU-led team used an ensemble of machine learning detection tools, combined via a new program called Pick Aggregator, to more than double the catalog of detected earthquakes off Puerto Rico (8,025 vs. 3,719). The results reveal a deep earthquake swarm suggesting a possible tear in the subducting...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.smu.edu/news/research/machine-learning-and-small-undetected-earthquakes" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="How AI Could Create Jobs and Raise Incomes" data-university="Tufts University" data-summary="Tufts economist David Autor argues that AI&#x27;s current impact on jobs has been modest and that, if deployed wisely, AI could raise incomes and help restore middle-skill, middle-class jobs rather than ca" data-topics="" data-themes="General / Other" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://now.tufts.edu/2026/12/14/how-ai-could-create-jobs-and-raise-incomes" target="_blank" onclick="event.stopPropagation()">How AI Could Create Jobs and Raise Incomes</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Tufts University</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Tufts economist David Autor argues that AI's current impact on jobs has been modest and that, if deployed wisely, AI could raise incomes and help restore middle-skill, middle-class jobs rather than causing mass unemployment.</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://now.tufts.edu/2026/12/14/how-ai-could-create-jobs-and-raise-incomes" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Val Zwiller Kicks Off SBU&#x27;s Quantum Distinguished Lecture Series" data-university="Stony Brook University" data-summary="Stony Brook University launched its Quantum Distinguished Lecture Series with quantum physicist and entrepreneur Val Zwiller, who co-founded companies building quantum detection systems and instrument" data-topics="" data-themes="Quantum (general)|Funding &amp; Awards" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.stonybrook.edu/university/quantum-pioneer-val-zwiller-kicks-off-stony-brooks-quantum-distinguished-lecture-series/" target="_blank" onclick="event.stopPropagation()">Val Zwiller Kicks Off SBU's Quantum Distinguished Lecture Series</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">Stony Brook University</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Stony Brook University launched its Quantum Distinguished Lecture Series with quantum physicist and entrepreneur Val Zwiller, who co-founded companies building quantum detection systems and instrumentation. University leadership outlined ambitions to become a top U.S. quantum research hub, backed...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://news.stonybrook.edu/university/quantum-pioneer-val-zwiller-kicks-off-stony-brooks-quantum-distinguished-lecture-series/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="Science Tokyo teams shine at JAMSTEC underwater robot competition | Science Tokyo" data-university="Institute of Science Tokyo" data-summary="Three student teams from Science Tokyo&#x27;s Aqua Lab robotics club performed strongly at the JAMSTEC 2026 Underwater Robot Convention, winning the Freestyle and Video divisions and placing well in the AI" data-topics="Team AquaAlexandrite won the Freestyle Division" data-themes="Field, Aerial &amp; Space Robotics" data-field="robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.isct.ac.jp/en/news/3np6db5a0a5y" target="_blank" onclick="event.stopPropagation()">Science Tokyo teams shine at JAMSTEC underwater robot competition | Science Tokyo</a><span class="field-badges"><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Institute of Science Tokyo</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">Three student teams from Science Tokyo's Aqua Lab robotics club performed strongly at the JAMSTEC 2026 Underwater Robot Convention, winning the Freestyle and Video divisions and placing well in the AI Challenge Division using AI-equipped underwater robots to pop balloons.</div><div class="topics"><span class="topic-pill">Team AquaAlexandrite won the Freestyle Division</span></div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 14, 2026</div><div class="detail-link"><a href="https://www.isct.ac.jp/en/news/3np6db5a0a5y" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="No, AI has not solved mathematics" data-university="University of Auckland" data-summary="An opinion piece by University of Auckland mathematicians responds to recent claims that frontier AI models (Anthropic&#x27;s Claude and OpenAI&#x27;s systems) solved major unsolved problems like the Riemann Hy" data-topics="" data-themes="Frontier AI &amp; Superintelligence|AI in Education" data-field="ai" data-frontier="1" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.auckland.ac.nz/en/news/2026/12/14/AI-maths-opinion-piece.html" target="_blank" onclick="event.stopPropagation()">No, AI has not solved mathematics</a><span class="field-badges"><span class="frontier-badge" title="Frontier AI &amp; superintelligence">Frontier</span><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Auckland</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">An opinion piece by University of Auckland mathematicians responds to recent claims that frontier AI models (Anthropic's Claude and OpenAI's systems) solved major unsolved problems like the Riemann Hypothesis and Navier-Stokes equations, arguing that mathematicians remain essential despite these...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 14, 2026</div><div class="detail-link"><a href="https://www.auckland.ac.nz/en/news/2026/12/14/AI-maths-opinion-piece.html" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="UNSW tops nation with nine ARC infrastructure grants" data-university="University of New South Wales" data-summary="UNSW Sydney received more than $8.6 million across nine Australian Research Council Linkage Infrastructure, Equipment and Facilities (LIEF) grants, topping the nation for successful projects. The fund" data-topics="" data-themes="Funding &amp; Awards|Quantum (general)" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.unsw.edu.au/newsroom/news/2026/12/unsw-tops-nation-with-nine-arc-infrastructure-grants" target="_blank" onclick="event.stopPropagation()">UNSW tops nation with nine ARC infrastructure grants</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">University of New South Wales</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">UNSW Sydney received more than $8.6 million across nine Australian Research Council Linkage Infrastructure, Equipment and Facilities (LIEF) grants, topping the nation for successful projects. The funding, part of a $60.8 million national investment, supports shared research infrastructure spanning...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 14, 2026</div><div class="detail-link"><a href="https://www.unsw.edu.au/newsroom/news/2026/12/unsw-tops-nation-with-nine-arc-infrastructure-grants" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="2026 TDS Symposium" data-university="University of New South Wales" data-summary="UNSW&#x27;s Trustworthy Digital Society Symposium brought together researchers, industry, and government in Sydney to discuss Australia&#x27;s trusted and inclusive digital future, including a keynote on scalin" data-topics="" data-themes="Policy &amp; Governance" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.unsw.edu.au/news/2026/12/2026-tds-symposium" target="_blank" onclick="event.stopPropagation()">2026 TDS Symposium</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of New South Wales</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">UNSW's Trustworthy Digital Society Symposium brought together researchers, industry, and government in Sydney to discuss Australia's trusted and inclusive digital future, including a keynote on scaling trusted AI across government with a focus on governance and accountability. Sessions covered AI,...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 14, 2026</div><div class="detail-link"><a href="https://www.unsw.edu.au/news/2026/12/2026-tds-symposium" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Walton College Names Murray Senior Fellow for AI and Innovation" data-university="University of Arkansas" data-summary="The University of Arkansas&#x27;s Walton College of Business named business executive Andy Murray as Senior Fellow for AI &amp; Innovation. Murray, with a career spanning Procter &amp; Gamble, Walmart, and Asda, w" data-topics="" data-themes="AI in Education|Workforce &amp; Training" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.uark.edu/articles/83386/walton-college-names-murray-senior-fellow-for-ai-and-innovation" target="_blank" onclick="event.stopPropagation()">Walton College Names Murray Senior Fellow for AI and Innovation</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Arkansas</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">The University of Arkansas's Walton College of Business named business executive Andy Murray as Senior Fellow for AI & Innovation. Murray, with a career spanning Procter & Gamble, Walmart, and Asda, will coach faculty on integrating AI into teaching and research, mentor students on AI-enabled...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 14, 2026</div><div class="detail-link"><a href="https://news.uark.edu/articles/83386/walton-college-names-murray-senior-fellow-for-ai-and-innovation" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="peer" data-title="State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico" data-university="University of New Mexico" data-summary="The University of New Mexico, Microsoft, and the State of New Mexico announced a collaboration to build a quantum computing facility in Albuquerque, establishing the New Mexico Quantum Applications Ce" data-topics="" data-themes="Quantum (general)|Partnerships &amp; Industry" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-peer"></span><a class="headline-link" href="https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico" target="_blank" onclick="event.stopPropagation()">State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">University of New Mexico</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="peer"><div class="summary">The University of New Mexico, Microsoft, and the State of New Mexico announced a collaboration to build a quantum computing facility in Albuquerque, establishing the New Mexico Quantum Applications Center. The initiative will bring together university researchers, national labs (Sandia and Los...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="From the Workplace to the World Stage: Six Stanford HAI Seminars Explore the Latest AI Research" data-university="Stanford University" data-summary="Stanford HAI recaps six 2026 seminars covering AI topics including &#x27;world models&#x27; for robotics and disaster response, AI&#x27;s impact on jobs and personal finance, AI-simulated patients for clinician trai" data-topics="" data-themes="General / Other|Policy &amp; Governance|Biomedical AI" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://hai.stanford.edu/news/from-the-workplace-to-the-world-stage-six-stanford-hai-seminars-explore-the-latest-ai-research" target="_blank" onclick="event.stopPropagation()">From the Workplace to the World Stage: Six Stanford HAI Seminars Explore the Latest AI Research</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Stanford University</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Stanford HAI recaps six 2026 seminars covering AI topics including 'world models' for robotics and disaster response, AI's impact on jobs and personal finance, AI-simulated patients for clinician training, and AI safety and governance. The seminars brought together Stanford researchers and policy...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://hai.stanford.edu/news/from-the-workplace-to-the-world-stage-six-stanford-hai-seminars-explore-the-latest-ai-research" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Claude, meet Socrates — Harvard Gazette" data-university="Harvard University" data-summary="Harvard Gazette profiles a philosophy course, &#x27;Ethics in the Age of AI&#x27; taught by Michael Sandel, where students use philosophical traditions to grapple with the societal and ethical implications of f" data-topics="" data-themes="AI Ethics &amp; Fairness|AI in Education" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.harvard.edu/gazette/story/2026/12/claude-meet-socrates/" target="_blank" onclick="event.stopPropagation()">Claude, meet Socrates — Harvard Gazette</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Harvard University</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Harvard Gazette profiles a philosophy course, 'Ethics in the Age of AI' taught by Michael Sandel, where students use philosophical traditions to grapple with the societal and ethical implications of frontier AI models like ChatGPT, Gemini, and Claude.</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://news.harvard.edu/gazette/story/2026/12/claude-meet-socrates/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Imagine any character, and this AI tool can make it move" data-university="Princeton University" data-summary="Princeton Engineering researchers developed an AI tool that converts a 2D illustration of any character into a 3D animation from a simple text prompt, addressing a long-standing gap where generative t" data-topics="" data-themes="Generative AI" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.cs.princeton.edu/news/imagine-any-character-and-ai-tool-can-make-it-move" target="_blank" onclick="event.stopPropagation()">Imagine any character, and this AI tool can make it move</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Princeton University</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Princeton Engineering researchers developed an AI tool that converts a 2D illustration of any character into a 3D animation from a simple text prompt, addressing a long-standing gap where generative tools could animate in 2D but struggled with 3D character motion. The system removes the need for...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.cs.princeton.edu/news/imagine-any-character-and-ai-tool-can-make-it-move" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="AI is rapidly advancing while we dangerously sleepwalk, and time is running out" data-university="University of the Witwatersrand" data-summary="An AI researcher argues that governments and institutions are dangerously underestimating how quickly AI could automate cognitive work, warning that within 5-10 years AI may conduct independent scient" data-topics="" data-themes="Frontier AI &amp; Superintelligence|Policy &amp; Governance" data-field="ai" data-frontier="1" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.wits.ac.za/news/latest-news/opinion/2026/2026-12/ai-is-rapidly-advancing-while-we-dangerously-sleepwalk-and-time-is-running-out.html" target="_blank" onclick="event.stopPropagation()">AI is rapidly advancing while we dangerously sleepwalk, and time is running out</a><span class="field-badges"><span class="frontier-badge" title="Frontier AI &amp; superintelligence">Frontier</span><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of the Witwatersrand</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">An AI researcher argues that governments and institutions are dangerously underestimating how quickly AI could automate cognitive work, warning that within 5-10 years AI may conduct independent scientific research and self-improvement. The piece calls for urgent institution-building to manage the...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.wits.ac.za/news/latest-news/opinion/2026/2026-12/ai-is-rapidly-advancing-while-we-dangerously-sleepwalk-and-time-is-running-out.html" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="lab" data-title="Johns Hopkins APL Develops an AI Mentor to Accelerate Defense Technology Training" data-university="Johns Hopkins APL" data-summary="Johns Hopkins APL developed EDDIE, an AI mentor system that uses a curated, provenance-backed knowledge base to guide defense and manufacturing operators through complex tasks, flagging knowledge gaps" data-topics="" data-themes="AI in Education|Workforce &amp; Training" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-lab"></span><a class="headline-link" href="https://www.jhuapl.edu/news/news-releases/261214-eddie-ai-education-tool" target="_blank" onclick="event.stopPropagation()">Johns Hopkins APL Develops an AI Mentor to Accelerate Defense Technology Training</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Johns Hopkins APL</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="lab"><div class="summary">Johns Hopkins APL developed EDDIE, an AI mentor system that uses a curated, provenance-backed knowledge base to guide defense and manufacturing operators through complex tasks, flagging knowledge gaps rather than generating unsupported answers. The tool aims to accelerate training and close growing...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.jhuapl.edu/news/news-releases/261214-eddie-ai-education-tool" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="How are AI, cryptography and the future of computing colliding? VCU expert deciphers the landscape" data-university="Virginia Commonwealth University" data-summary="A VCU cryptography expert discusses how an internal version of Anthropic&#x27;s Claude uncovered theoretical threats to cryptography standards tied to upcoming quantum computing capabilities, prompting NSA" data-topics="" data-themes="Post-Quantum Cryptography|AI &amp; Cybersecurity" data-field="ai quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.vcu.edu/article/how-are-ai-cryptography-and-the-future-of-computing-colliding-vcu-expert-deciphers-the-landscape" target="_blank" onclick="event.stopPropagation()">How are AI, cryptography and the future of computing colliding? VCU expert deciphers the landscape</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">Virginia Commonwealth University</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A VCU cryptography expert discusses how an internal version of Anthropic's Claude uncovered theoretical threats to cryptography standards tied to upcoming quantum computing capabilities, prompting NSA warnings to modernize infrastructure. VCU researchers are working on federally funded post-quantum...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://news.vcu.edu/article/how-are-ai-cryptography-and-the-future-of-computing-colliding-vcu-expert-deciphers-the-landscape" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Could Humanoid Robots Help Care for People With Dementia?" data-university="University of California-Davis" data-summary="UC Davis nursing researchers are conducting a yearlong study of Abi, a humanoid companion robot deployed in a dementia memory-care facility, examining how the AI-driven robot&#x27;s conversational and acti" data-topics="" data-themes="Human-Robot Interaction|Medical &amp; Assistive Robotics" data-field="ai robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.ucdavis.edu/health/news/could-humanoid-robots-help-care-people-dementia" target="_blank" onclick="event.stopPropagation()">Could Humanoid Robots Help Care for People With Dementia?</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">University of California-Davis</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">UC Davis nursing researchers are conducting a yearlong study of Abi, a humanoid companion robot deployed in a dementia memory-care facility, examining how the AI-driven robot's conversational and activity engagement affects residents' social connection and quality of life. Abi can converse in up to...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.ucdavis.edu/health/news/could-humanoid-robots-help-care-people-dementia" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="Serendipity: Safeguarding the Connected World" data-university="INRIA" data-summary="Inria&#x27;s Serendipity project team works to identify cybersecurity vulnerabilities in connected IoT devices across the edge-cloud continuum, noting that AI has given attackers powerful new tools and tha" data-topics="" data-themes="AI &amp; Cybersecurity" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.inria.fr/en/serendipity-cybersecurity-internet-of-things" target="_blank" onclick="event.stopPropagation()">Serendipity: Safeguarding the Connected World</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">INRIA</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">Inria's Serendipity project team works to identify cybersecurity vulnerabilities in connected IoT devices across the edge-cloud continuum, noting that AI has given attackers powerful new tools and that 6G's deep AI integration will expand the attack surface.</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.inria.fr/en/serendipity-cybersecurity-internet-of-things" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="UTA students build AI that challenges users to think" data-university="The University of Texas at Arlington" data-summary="UT Arlington students built SocriaAI, a &#x27;human-first&#x27; AI chatbot tool designed to guide users toward answers through Socratic questioning rather than simply providing solutions, aiming to counter over" data-topics="" data-themes="AI in Education" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.uta.edu/news/news-releases/2026/12/14/uta-students-build-ai-that-challenges-users-to-think" target="_blank" onclick="event.stopPropagation()">UTA students build AI that challenges users to think</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">The University of Texas at Arlington</span><span class="date-label">Dec 14</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">UT Arlington students built SocriaAI, a 'human-first' AI chatbot tool designed to guide users toward answers through Socratic questioning rather than simply providing solutions, aiming to counter over-reliance on LLMs like ChatGPT and Claude. The student-founded project began as an experiment with...</div><div class="detail-meta">Published: December 14, 2026 &middot; Crawled: December 15, 2026</div><div class="detail-link"><a href="https://www.uta.edu/news/news-releases/2026/12/14/uta-students-build-ai-that-challenges-users-to-think" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="lab" data-title="Fermilab’s 2026: Building toward big discoveries and leading innovation" data-university="Fermi National Accelerator Laboratory" data-summary="Fermilab&#x27;s year-end review highlights 2026 construction milestones for the DUNE/Long-Baseline Neutrino Facility and PIP-II accelerator, contributions to the High-Luminosity LHC upgrade, and a comprehe" data-topics="" data-themes="Quantum Materials &amp; Devices" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-lab"></span><a class="headline-link" href="https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/" target="_blank" onclick="event.stopPropagation()">Fermilab’s 2026: Building toward big discoveries and leading innovation</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">Fermi National Accelerator Laboratory</span><span class="date-label">Dec 13</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="lab"><div class="summary">Fermilab's year-end review highlights 2026 construction milestones for the DUNE/Long-Baseline Neutrino Facility and PIP-II accelerator, contributions to the High-Luminosity LHC upgrade, and a comprehensive study by its Superconducting Quantum Materials and Systems Center on how materials affect...</div><div class="detail-meta">Published: December 13, 2026 &middot; Crawled: December 14, 2026</div><div class="detail-link"><a href="https://news.fnal.gov/2026/12/fermilabs-2026-building-toward-big-discoveries-and-leading-innovation/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Terence Tao on why mathematical thinking matters in the age of AI — and more UCLA media" data-university="University of California-Los Angeles" data-summary="UCLA mathematician and Fields Medalist Terence Tao appeared on &#x27;The Daily Show&#x27; to discuss his new book and argue that while AI can produce answers to complex problems, it cannot replace human mathema" data-topics="" data-themes="General / Other|AI in Education" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://newsroom.ucla.edu/in-the-news/terence-tao-on-why-mathematical-thinking-matters-in-the-age-of-ai-and-more-ucla-media" target="_blank" onclick="event.stopPropagation()">Terence Tao on why mathematical thinking matters in the age of AI — and more UCLA media</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of California-Los Angeles</span><span class="date-label">Dec 12</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">UCLA mathematician and Fields Medalist Terence Tao appeared on 'The Daily Show' to discuss his new book and argue that while AI can produce answers to complex problems, it cannot replace human mathematical creativity, experimentation, and literacy. The piece is part of a broader UCLA media roundup...</div><div class="detail-meta">Published: December 12, 2026 &middot; Crawled: December 12, 2026</div><div class="detail-link"><a href="https://newsroom.ucla.edu/in-the-news/terence-tao-on-why-mathematical-thinking-matters-in-the-age-of-ai-and-more-ucla-media" target="_blank">Read full article &rarr;</a></div></div><button class="show-more-btn" onclick="toggleMore(this)" data-expanded="false" data-show-text="Show 3 more" data-hide-text="Show fewer">Show 3 more</button></div>
+
+
+    <div class="footer">
+        <a href="../index.html">Today</a> &middot;
+        <a href="index.html">Archive</a> &middot;
+        <a href="../analytics.html">Analytics</a> &middot;
+        <a href="../how_it_works.html">How It Works</a> &middot;
+        <a href="https://github.com/tyson-swetnam/webcrawler" target="_blank">GitHub</a>
+        &nbsp;|&nbsp; 379 sources &middot; Updated 03:13 AM
+    </div>
+<script>
+// One view state drives the topic (field) bar, the institution tabs, the
+// inline filter box and the 25-row cap: {field, tab, q}.
+var MAX_VISIBLE = 25;
+var S = { field: 'all', tab: 'all', q: '' };
+
+function _all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+function hasField(el, f) {
+    if (f === 'all') return true;
+    var v = ' ' + (el.getAttribute('data-field') || 'ai') + ' ';
+    return v.indexOf(' ' + f + ' ') !== -1;
+}
+function fieldOk(el) { return hasField(el, S.field); }
+
+// Top News picks for the selected topic; when none match, show every pick
+// rather than an empty tab.
+function topPicksShown() {
+    var picks = _all('.top-article');
+    var matched = picks.filter(fieldOk);
+    return matched.length ? matched : picks;
+}
+
+function recount() {
+    var c = { all: 0 };
+    _all('.article-row').forEach(function(r) {
+        if (!fieldOk(r)) return;
+        c.all++;
+        var k = r.getAttribute('data-category');
+        c[k] = (c[k] || 0) + 1;
+    });
+    c.top = topPicksShown().length;
+    _all('.tab-btn').forEach(function(b) {
+        var t = b.getAttribute('data-tab');
+        var n = c[t] || 0;
+        var span = b.querySelector('.tab-count');
+        if (span) span.textContent = '(' + n + ')';
+        b.classList.toggle('tab-empty', n === 0 && t !== 'all' && t !== 'top');
+    });
+}
+
+function syncDetail(row, state) {
+    // state: 'shown' | 'capped' | 'hidden'
+    var d = row.nextElementSibling;
+    if (!d || !d.classList.contains('article-detail')) return;
+    if (state === 'shown') {
+        d.style.removeProperty('display');
+    } else {
+        d.classList.remove('open');
+        row.classList.remove('expanded');
+        if (state === 'hidden') d.style.display = 'none';
+        else d.style.removeProperty('display');
+    }
+}
+
+function haystack(r) {
+    return ((r.getAttribute('data-title') || '') + ' ' +
+            (r.getAttribute('data-university') || '') + ' ' +
+            (r.getAttribute('data-summary') || '') + ' ' +
+            (r.getAttribute('data-topics') || '')).toLowerCase();
+}
+
+function applyView() {
+    _all('.tab-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === S.tab);
+    });
+    _all('.field-btn').forEach(function(b) {
+        var on = b.getAttribute('data-field-filter') === S.field;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var clearBtn = document.getElementById('clear-search');
+    if (clearBtn) clearBtn.style.display = S.q ? '' : 'none';
+
+    var topSection = document.getElementById('top-news-section');
+    var articleList = document.querySelector('.article-list');
+    var btn = document.querySelector('.show-more-btn');
+
+    // Top News tab (the inline filter always searches the article list)
+    if (S.tab === 'top' && !S.q) {
+        if (topSection) {
+            topSection.classList.add('active');
+            var shown = topPicksShown();
+            _all('.top-article').forEach(function(p) {
+                p.style.display = shown.indexOf(p) !== -1 ? '' : 'none';
+            });
+        }
+        if (articleList) articleList.style.display = 'none';
+        return;
+    }
+    if (topSection) topSection.classList.remove('active');
+    if (articleList) articleList.style.removeProperty('display');
+
+    var rows = _all('.article-row');
+    var matches = rows.filter(function(r) {
+        if (!fieldOk(r)) return false;
+        if (S.q) return haystack(r).indexOf(S.q) !== -1;
+        return S.tab === 'all' || r.getAttribute('data-category') === S.tab;
+    });
+    var capped = !S.q && matches.length > MAX_VISIBLE;
+    var rank = 0;
+    rows.forEach(function(r) {
+        if (matches.indexOf(r) === -1) {
+            r.style.display = 'none';
+            r.classList.remove('tab-hidden');
+            syncDetail(r, 'hidden');
+            return;
+        }
+        if (capped && rank >= MAX_VISIBLE) {
+            r.style.display = 'none';
+            r.classList.add('tab-hidden');
+            syncDetail(r, 'capped');
+        } else {
+            r.style.removeProperty('display');
+            r.classList.remove('tab-hidden');
+            syncDetail(r, 'shown');
+        }
+        rank++;
+    });
+
+    if (btn) {
+        var overflow = matches.length - MAX_VISIBLE;
+        if (capped && overflow > 0) {
+            btn.style.display = '';
+            btn.setAttribute('data-expanded', 'false');
+            btn.setAttribute('data-show-text', 'Show ' + overflow + ' more');
+            btn.setAttribute('data-hide-text', 'Show fewer');
+            btn.textContent = 'Show ' + overflow + ' more';
+        } else {
+            btn.style.display = 'none';
+        }
+    }
+}
+
+function updateHash() {
+    if (!window.history || !history.replaceState) return;
+    try {
+        var base = location.pathname + location.search;
+        history.replaceState(null, '', S.field === 'all' ? base : base + '#field=' + S.field);
+    } catch (e) {}
+}
+
+function switchField(f) {
+    if (!document.querySelector('.field-btn[data-field-filter="' + f + '"]:not([disabled])')) f = 'all';
+    S.field = f;
+    recount();
+    applyView();
+    updateHash();
+}
+function switchTab(cat) {
+    S.tab = cat;
+    applyView();
+}
+function toggleDetail(row) {
+    var detail = row.nextElementSibling;
+    if (detail && detail.classList.contains('article-detail')) {
+        detail.classList.toggle('open');
+        row.classList.toggle('expanded');
+    }
+}
+function toggleMore(btn) {
+    var showing = btn.getAttribute('data-expanded') === 'true';
+    _all('.article-row.tab-hidden').forEach(function(el) {
+        if (showing) {
+            el.style.display = 'none';
+            syncDetail(el, 'capped');
+        } else {
+            el.style.removeProperty('display');
+        }
+    });
+    btn.setAttribute('data-expanded', showing ? 'false' : 'true');
+    btn.textContent = showing ? btn.getAttribute('data-show-text') : btn.getAttribute('data-hide-text');
+}
+
+// ── Client-side article search filter (within the selected topic) ──
+function filterArticles(query) {
+    S.q = (query || '').toLowerCase().trim();
+    applyView();
+}
+function clearSearch() {
+    var input = document.getElementById('article-search');
+    if (input) { input.value = ''; input.focus(); }
+    filterArticles('');
+}
+
+// Initial view: default tab from the server-rendered active button, topic
+// from a shareable "#field=quantum" hash (ignored when that button is absent).
+(function() {
+    var activeBtn = document.querySelector('.tab-btn.active');
+    if (activeBtn) S.tab = activeBtn.getAttribute('data-tab');
+    var m = /(?:^#|&)field=([a-z_]+)/.exec(location.hash || '');
+    var f = m ? m[1] : 'all';
+    S.field = document.querySelector('.field-btn[data-field-filter="' + f + '"]:not([disabled])') ? f : 'all';
+    recount();
+    applyView();
+
+    var input = document.getElementById('article-search');
+    if (!input) return;
+    var timer;
+    input.addEventListener('input', function() {
+        clearTimeout(timer);
+        timer = setTimeout(function() { filterArticles(input.value); }, 150);
+    });
+})();
+</script>
+</body>
+</html>

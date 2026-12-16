@@ -1,24 +1,10 @@
 {
-  "generated_at": "2026-12-15T13:04:08",
+  "generated_at": "2026-12-16T03:13:21",
   "picks": [
     {
       "rank": 1,
-      "article_id": 89877,
-      "editorial_note": "A \u20ac100 million, six-university, two-Fraunhofer-Institute consortium (KIRO.NRW) to build a real-world robotics research lab represents one of the largest coordinated public investments in robotics research this week, with RWTH Aachen alone receiving ~\u20ac22 million.",
-      "impact_category": "Major Funding",
-      "title": "RWTH Receives Millions in Funding to Advance the Field of Robotics | RWTH Aachen University | EN",
-      "url": "https://www.rwth-aachen.de/go/id/bstuqt?lidx=1",
-      "university": "RWTH Aachen University",
-      "published_date": "2026-12-09",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 2,
       "article_id": 90567,
-      "editorial_note": "A university-industry-state government partnership to build a dedicated quantum computing facility in Albuquerque signals a significant regional bet on quantum infrastructure, with Microsoft's involvement lending major strategic weight.",
+      "editorial_note": "A state government, a major research university, and Microsoft are jointly funding a dedicated quantum computing facility \u2014 a rare three-way alignment of public, academic, and industry resources that signals quantum computing's move from lab curiosity to regional economic strategy.",
       "impact_category": "Strategic Partnership",
       "title": "State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico",
       "url": "https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico",
@@ -30,37 +16,24 @@
       "frontier": false
     },
     {
-      "rank": 3,
-      "article_id": 89329,
-      "editorial_note": "NIST's draft update to its Super Intelligence Risk Management Framework, responding directly to the 2025 White House AI Action Plan, is a concrete national policy development that will shape how frontier AI risk is governed and could set the tone for industry compliance.",
+      "rank": 2,
+      "article_id": 90702,
+      "editorial_note": "An internal Anthropic Claude model reportedly surfaced previously unknown theoretical weaknesses in cryptographic standards tied to future quantum computing, serious enough to prompt an NSA response \u2014 a concrete example of frontier AI directly influencing national security policy.",
       "impact_category": "Policy Impact",
-      "title": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
-      "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
-      "university": "NIST",
-      "published_date": "2026-12-09",
+      "title": "How are AI, cryptography and the future of computing colliding? VCU expert deciphers the landscape",
+      "url": "https://news.vcu.edu/article/how-are-ai-cryptography-and-the-future-of-computing-colliding-vcu-expert-deciphers-the-landscape",
+      "university": "Virginia Commonwealth University",
+      "published_date": "2026-12-14",
       "fields": [
-        "ai"
+        "ai",
+        "quantum"
       ],
       "frontier": false
     },
     {
-      "rank": 4,
-      "article_id": 89447,
-      "editorial_note": "A $74.8 million OpenAI Foundation award to a global health consortium led by University of Lagos researchers is a major funding commitment that directly ties frontier AI investment to real-world maternal and child health outcomes in Nigeria.",
-      "impact_category": "Major Funding",
-      "title": "CCTRIS, Nigeria to Advance Maternal, Newborn and Child Health Research in Nigeria through $74.8 Million OpenAI Foundation Award to Global Prisma Consortium - University Of Lagos",
-      "url": "https://unilag.edu.ng/cctris-nigeria-to-advance-maternal-newborn-and-child-health-research-in-nigeria-through-74-8-million-openai-foundation-award-to-global-prisma-consortium/",
-      "university": "University of Lagos",
-      "published_date": "2026-12-09",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 5,
+      "rank": 3,
       "article_id": 89766,
-      "editorial_note": "ORNL's STORM framework, trained on the Frontier supercomputer, unifies simulation and observational data assimilation into generative AI weather forecasting \u2014 a genuine scientific advance with broad implications for climate and disaster-response modeling.",
+      "editorial_note": "ORNL trained a generative AI framework (STORM) on the Frontier supercomputer that unifies simulation and observational data assimilation, meaningfully improving weather forecast accuracy and speed \u2014 a high-value application of exascale computing to a problem with broad societal stakes.",
       "impact_category": "Scientific Breakthrough",
       "title": "ORNL\u2019s Frontier supercharges weather forecasts for science",
       "url": "https://www.ornl.gov/news/ornls-frontier-supercharges-weather-forecasts-for-science/",
@@ -72,54 +45,12 @@
       "frontier": false
     },
     {
-      "rank": 6,
-      "article_id": 89251,
-      "editorial_note": "Fermilab and Berkeley Lab's AI inference-as-a-service pipeline on DOE's American Science Cloud dramatically accelerates processing of massive physics datasets, a scalable infrastructure breakthrough with implications across high-energy physics research.",
+      "rank": 4,
+      "article_id": 89275,
+      "editorial_note": "EPFL, Anthropic, and MIT jointly built FlashProve, a zero-knowledge-proof system that cryptographically verifies which AI model generated a given output without revealing the model's internals \u2014 a foundational tool for AI accountability as models proliferate.",
       "impact_category": "Scientific Breakthrough",
-      "title": "SI-powered platform turbocharges physics data processing with inference as a service",
-      "url": "https://news.fnal.gov/2026/12/si-powered-platform-turbocharges-physics-data-processing-with-inference-as-a-service/",
-      "university": "Fermi National Accelerator Laboratory",
-      "published_date": "2026-12-09",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 7,
-      "article_id": 89307,
-      "editorial_note": "HKUST and Sun Yat-sen University's CRISP model helps surgeons distinguish benign from malignant tissue during operations in real time, a scientific advance with immediate, high-stakes clinical application.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "HKUST and Sun Yat-sen University Jointly Develop AI Model to Enhance Intraoperative Frozen Section Diagnosis",
-      "url": "https://hkust.edu.hk/news/hkust-and-sun-yat-sen-university-jointly-develop-ai-model-enhance-intraoperative-frozen",
-      "university": "Hong Kong Univ. of Science and Technology",
-      "published_date": "2026-12-09",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 8,
-      "article_id": 89522,
-      "editorial_note": "A Japan-Italy team led by Science Tokyo used machine-learning interatomic potentials to resolve the atomic-scale mechanism behind sodium-ion battery carbon anodes, a materials-science breakthrough relevant to next-generation energy storage.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI\u6280\u8853\u3067\u30ca\u30c8\u30ea\u30a6\u30e0\u30a4\u30aa\u30f3\u96fb\u6c60\u70ad\u7d20\u8ca0\u6975\u306e\u6a5f\u69cb\u89e3\u660e\u304c\u9032\u5c55 | Science Tokyo - \u6771\u4eac\u79d1\u5b66\u5927\u5b66",
-      "url": "https://www.isct.ac.jp/ja/news/cfbz9692dzji",
-      "university": "Institute of Science Tokyo",
-      "published_date": "2026-12-09",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 9,
-      "article_id": 89568,
-      "editorial_note": "EPFL's FlashProve, developed with Anthropic and MIT, uses zero-knowledge cryptographic proofs to verify which AI model generated a response \u2014 a novel scientific contribution to AI trust and accountability with a notable academia-industry collaboration.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
-      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
+      "title": "Can cryptography help us trust artificial intelligence?",
+      "url": "https://news.epfl.ch/news/can-cryptography-help-us-trust-artificial-intellig/",
       "university": "EPFL",
       "published_date": "2026-12-10",
       "fields": [
@@ -128,14 +59,84 @@
       "frontier": false
     },
     {
-      "rank": 10,
+      "rank": 5,
+      "article_id": 89495,
+      "editorial_note": "MIT, Harvard, and the MIT-IBM Watson AI Lab developed a reasoning system that helps LLMs automatically pick the best problem-solving strategy for a given task, addressing a core limitation in how reliably language models handle structured reasoning.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
+      "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-10",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 6,
       "article_id": 90096,
-      "editorial_note": "Virginia Governor Spanberger's sweeping AI regulation and safety agenda, announced at Virginia Tech's Institute for Advanced Computing, marks a significant state-level policy move that could influence AI governance approaches elsewhere.",
+      "editorial_note": "Virginia's governor used a visit to Virginia Tech's Institute for Advanced Computing to unveil a sweeping state AI regulation and safety agenda, directly tying academic AI research infrastructure to emerging state-level policy.",
       "impact_category": "Policy Impact",
       "title": "Gov. Spanberger announces AI agenda at Virginia Tech\u2019s Institute for Advanced Computing in Alexandria",
       "url": "https://news.vt.edu/articles/2026/12/governor-spanberger-ai-agenda-iac-building-tour-demos.html",
       "university": "Virginia Polytechnic Institute and State University",
       "published_date": "2026-12-11",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 7,
+      "article_id": 90200,
+      "editorial_note": "A $12 million gift from the Lilly Endowment funds a cross-campus Notre Dame initiative to prepare students broadly for an AI-driven economy, one of the largest single education-focused AI grants of the week.",
+      "impact_category": "Major Funding",
+      "title": "Notre Dame receives $12M grant from Lilly Endowment Inc. to prepare students to flourish in AI-driven world",
+      "url": "https://news.nd.edu/news/notre-dame-receives-12m-grant-from-lilly-endowment-inc-to-prepare-students-to-flourish-in-ai-driven-world/",
+      "university": "University of Notre Dame",
+      "published_date": "2026-12-10",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 8,
+      "article_id": 89819,
+      "editorial_note": "ASU was one of only 13 institutions (out of 243 applicants) to win a Gates Foundation AI Transformation Learning Grant, a competitive and high-profile bet on responsible AI in education.",
+      "impact_category": "Major Funding",
+      "title": "Gates Foundation grant to support ASU initiative exploring responsible AI for student success",
+      "url": "https://news.asu.edu/20261210-university-news-gates-foundation-grant-support-asu-initiative-exploring-responsible-ai",
+      "university": "Arizona State University Campus Immersion",
+      "published_date": "2026-12-10",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 9,
+      "article_id": 90211,
+      "editorial_note": "MIT CSAIL researchers showed that contactless, wireless sleep monitoring can detect antidepressant use from breathing patterns alone, published in Nature Biomedical Engineering \u2014 a striking demonstration of AI extracting clinically meaningful signals from passive sensing.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "An AI sensor can tell from thin air when someone is taking an antidepressant",
+      "url": "https://www.eecs.mit.edu/an-ai-sensor-can-tell-from-thin-air-when-someone-is-taking-an-antidepressant/",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-11",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 10,
+      "article_id": 89895,
+      "editorial_note": "A UCL-led Nature Communications study found that diagnostic accuracy improves most when AI and radiologists actively guide each other rather than AI simply assisting, offering an evidence-based model for how clinical AI should actually be deployed.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI and radiologists do best when each helps the other",
+      "url": "https://www.ucl.ac.uk/news/2026/dec/ai-and-radiologists-do-best-when-each-helps-other",
+      "university": "University College London",
+      "published_date": "2026-12-10",
       "fields": [
         "ai"
       ],
