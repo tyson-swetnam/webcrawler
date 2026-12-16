@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-16T03:13:21",
+  "generated_at": "2026-12-16T08:22:19",
   "picks": [
     {
       "rank": 1,
       "article_id": 90567,
-      "editorial_note": "A state government, a major research university, and Microsoft are jointly funding a dedicated quantum computing facility \u2014 a rare three-way alignment of public, academic, and industry resources that signals quantum computing's move from lab curiosity to regional economic strategy.",
+      "editorial_note": "A state government, a major cloud/AI vendor, and a public university are jointly building a dedicated quantum computing facility \u2014 a rare three-way alignment that signals quantum R&D is becoming regional industrial policy, not just academic research.",
       "impact_category": "Strategic Partnership",
       "title": "State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico",
       "url": "https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico",
@@ -17,23 +17,36 @@
     },
     {
       "rank": 2,
-      "article_id": 90702,
-      "editorial_note": "An internal Anthropic Claude model reportedly surfaced previously unknown theoretical weaknesses in cryptographic standards tied to future quantum computing, serious enough to prompt an NSA response \u2014 a concrete example of frontier AI directly influencing national security policy.",
-      "impact_category": "Policy Impact",
-      "title": "How are AI, cryptography and the future of computing colliding? VCU expert deciphers the landscape",
-      "url": "https://news.vcu.edu/article/how-are-ai-cryptography-and-the-future-of-computing-colliding-vcu-expert-deciphers-the-landscape",
-      "university": "Virginia Commonwealth University",
-      "published_date": "2026-12-14",
+      "article_id": 89568,
+      "editorial_note": "EPFL, Anthropic, and MIT built a zero-knowledge-proof system (FlashProve) that cryptographically verifies which AI model produced a given output \u2014 a concrete technical step toward AI provenance and trust that could underpin future accountability and regulatory frameworks.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "La cryptographie peut-elle nous aider \u00e0 faire confiance \u00e0 l'IA?",
+      "url": "https://actu.epfl.ch/news/la-cryptographie-peut-elle-nous-aider-a-faire-conf/",
+      "university": "EPFL",
+      "published_date": "2026-12-10",
       "fields": [
-        "ai",
-        "quantum"
+        "ai"
       ],
       "frontier": false
     },
     {
       "rank": 3,
+      "article_id": 90096,
+      "editorial_note": "A sitting governor used a university research institute as the stage to unveil a sweeping state AI regulation and safety agenda, directly linking academic AI research to imminent policy-making.",
+      "impact_category": "Policy Impact",
+      "title": "Gov. Spanberger announces AI agenda at Virginia Tech\u2019s Institute for Advanced Computing in Alexandria",
+      "url": "https://news.vt.edu/articles/2026/12/governor-spanberger-ai-agenda-iac-building-tour-demos.html",
+      "university": "Virginia Polytechnic Institute and State University",
+      "published_date": "2026-12-11",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 4,
       "article_id": 89766,
-      "editorial_note": "ORNL trained a generative AI framework (STORM) on the Frontier supercomputer that unifies simulation and observational data assimilation, meaningfully improving weather forecast accuracy and speed \u2014 a high-value application of exascale computing to a problem with broad societal stakes.",
+      "editorial_note": "Oak Ridge researchers trained a generative AI model (STORM) on the Frontier exascale supercomputer that unifies simulation and observational data assimilation, meaningfully improving weather forecast accuracy and speed \u2014 a tangible fusion of AI and high-performance computing with real-world forecasting impact.",
       "impact_category": "Scientific Breakthrough",
       "title": "ORNL\u2019s Frontier supercharges weather forecasts for science",
       "url": "https://www.ornl.gov/news/ornls-frontier-supercharges-weather-forecasts-for-science/",
@@ -45,23 +58,9 @@
       "frontier": false
     },
     {
-      "rank": 4,
-      "article_id": 89275,
-      "editorial_note": "EPFL, Anthropic, and MIT jointly built FlashProve, a zero-knowledge-proof system that cryptographically verifies which AI model generated a given output without revealing the model's internals \u2014 a foundational tool for AI accountability as models proliferate.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Can cryptography help us trust artificial intelligence?",
-      "url": "https://news.epfl.ch/news/can-cryptography-help-us-trust-artificial-intellig/",
-      "university": "EPFL",
-      "published_date": "2026-12-10",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 5,
       "article_id": 89495,
-      "editorial_note": "MIT, Harvard, and the MIT-IBM Watson AI Lab developed a reasoning system that helps LLMs automatically pick the best problem-solving strategy for a given task, addressing a core limitation in how reliably language models handle structured reasoning.",
+      "editorial_note": "MIT, Harvard, and the MIT-IBM Watson AI Lab developed a reasoning system that helps LLMs automatically pick the right problem-solving strategy, addressing a core limitation in how reliably AI systems reason \u2014 foundational work with broad downstream applications.",
       "impact_category": "Scientific Breakthrough",
       "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
       "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
@@ -74,27 +73,28 @@
     },
     {
       "rank": 6,
-      "article_id": 90096,
-      "editorial_note": "Virginia's governor used a visit to Virginia Tech's Institute for Advanced Computing to unveil a sweeping state AI regulation and safety agenda, directly tying academic AI research infrastructure to emerging state-level policy.",
+      "article_id": 90702,
+      "editorial_note": "An internal Anthropic Claude model reportedly surfaced theoretical cryptographic vulnerabilities tied to upcoming quantum capabilities, prompting NSA attention \u2014 a notable example of frontier AI directly shaping national cybersecurity policy.",
       "impact_category": "Policy Impact",
-      "title": "Gov. Spanberger announces AI agenda at Virginia Tech\u2019s Institute for Advanced Computing in Alexandria",
-      "url": "https://news.vt.edu/articles/2026/12/governor-spanberger-ai-agenda-iac-building-tour-demos.html",
-      "university": "Virginia Polytechnic Institute and State University",
-      "published_date": "2026-12-11",
+      "title": "How are AI, cryptography and the future of computing colliding? VCU expert deciphers the landscape",
+      "url": "https://news.vcu.edu/article/how-are-ai-cryptography-and-the-future-of-computing-colliding-vcu-expert-deciphers-the-landscape",
+      "university": "Virginia Commonwealth University",
+      "published_date": "2026-12-14",
       "fields": [
-        "ai"
+        "ai",
+        "quantum"
       ],
       "frontier": false
     },
     {
       "rank": 7,
-      "article_id": 90200,
-      "editorial_note": "A $12 million gift from the Lilly Endowment funds a cross-campus Notre Dame initiative to prepare students broadly for an AI-driven economy, one of the largest single education-focused AI grants of the week.",
+      "article_id": 90925,
+      "editorial_note": "A $16.77 million Lilly Endowment grant is funding a statewide coalition of universities and healthcare systems to build AI literacy into healthcare training \u2014 a large, multi-institutional investment aimed at real workforce impact.",
       "impact_category": "Major Funding",
-      "title": "Notre Dame receives $12M grant from Lilly Endowment Inc. to prepare students to flourish in AI-driven world",
-      "url": "https://news.nd.edu/news/notre-dame-receives-12m-grant-from-lilly-endowment-inc-to-prepare-students-to-flourish-in-ai-driven-world/",
-      "university": "University of Notre Dame",
-      "published_date": "2026-12-10",
+      "title": "Indiana universities, healthcare partners to launch AI education initiative with $16.77M grant",
+      "url": "https://news.iu.edu/live/news/55223-indiana-universities-healthcare-partners-to-launch-ai-",
+      "university": "Indiana University",
+      "published_date": "2026-12-15",
       "fields": [
         "ai"
       ],
@@ -102,27 +102,27 @@
     },
     {
       "rank": 8,
-      "article_id": 89819,
-      "editorial_note": "ASU was one of only 13 institutions (out of 243 applicants) to win a Gates Foundation AI Transformation Learning Grant, a competitive and high-profile bet on responsible AI in education.",
+      "article_id": 90969,
+      "editorial_note": "Dutch science funder NWO backed eight consortium projects spanning semiconductors and quantum technology, including University of Amsterdam-led efforts \u2014 strategic national investment in the hardware layer underpinning future AI and quantum computing.",
       "impact_category": "Major Funding",
-      "title": "Gates Foundation grant to support ASU initiative exploring responsible AI for student success",
-      "url": "https://news.asu.edu/20261210-university-news-gates-foundation-grant-support-asu-initiative-exploring-responsible-ai",
-      "university": "Arizona State University Campus Immersion",
-      "published_date": "2026-12-10",
+      "title": "Projects for semiconductor and quantum technology receive NWO funding",
+      "url": "https://iop.uva.nl/news/2026/projects-for-semiconductor-and-quantum-technology",
+      "university": "University of Amsterdam",
+      "published_date": "2026-12-14",
       "fields": [
-        "ai"
+        "quantum"
       ],
       "frontier": false
     },
     {
       "rank": 9,
-      "article_id": 90211,
-      "editorial_note": "MIT CSAIL researchers showed that contactless, wireless sleep monitoring can detect antidepressant use from breathing patterns alone, published in Nature Biomedical Engineering \u2014 a striking demonstration of AI extracting clinically meaningful signals from passive sensing.",
+      "article_id": 91251,
+      "editorial_note": "A Cambridge/ENS Paris multi-agent AI system (Denario) topped a NeurIPS cosmology competition leaderboard, outperforming human experts \u2014 a notable real-world demonstration of AI agents accelerating scientific discovery, albeit still requiring human steering.",
       "impact_category": "Scientific Breakthrough",
-      "title": "An AI sensor can tell from thin air when someone is taking an antidepressant",
-      "url": "https://www.eecs.mit.edu/an-ai-sensor-can-tell-from-thin-air-when-someone-is-taking-an-antidepressant/",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-11",
+      "title": "AI agents help Cambridge researchers top cosmology competition \u2013 but only with human \u2018steering\u2019",
+      "url": "https://www.cam.ac.uk/research/news/ai-agents-help-cambridge-researchers-top-cosmology-competition-but-only-with-human-steering",
+      "university": "University of Cambridge",
+      "published_date": "2026-12-15",
       "fields": [
         "ai"
       ],
@@ -130,12 +130,12 @@
     },
     {
       "rank": 10,
-      "article_id": 89895,
-      "editorial_note": "A UCL-led Nature Communications study found that diagnostic accuracy improves most when AI and radiologists actively guide each other rather than AI simply assisting, offering an evidence-based model for how clinical AI should actually be deployed.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI and radiologists do best when each helps the other",
-      "url": "https://www.ucl.ac.uk/news/2026/dec/ai-and-radiologists-do-best-when-each-helps-other",
-      "university": "University College London",
+      "article_id": 89819,
+      "editorial_note": "ASU was one of just 13 institutions selected from 243 applicants for a Gates Foundation AI Transformation Learning Grant, a highly competitive award aimed at responsible AI in education \u2014 notable both for the funding and the selectivity signal.",
+      "impact_category": "Major Funding",
+      "title": "Gates Foundation grant to support ASU initiative exploring responsible AI for student success",
+      "url": "https://news.asu.edu/20261210-university-news-gates-foundation-grant-support-asu-initiative-exploring-responsible-ai",
+      "university": "Arizona State University Campus Immersion",
       "published_date": "2026-12-10",
       "fields": [
         "ai"
