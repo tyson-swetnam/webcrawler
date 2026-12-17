@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-17T03:12:41",
+  "generated_at": "2026-12-17T08:16:56",
   "picks": [
     {
       "rank": 1,
       "article_id": 90567,
-      "editorial_note": "A state government, a major university, and Microsoft jointly committing to build a dedicated quantum computing facility signals serious public-private investment in regional quantum infrastructure, not just lab research.",
+      "editorial_note": "A state government, Microsoft, and a public university joining forces to build a dedicated quantum computing facility is a rare three-way alliance with real regional economic and strategic-technology stakes.",
       "impact_category": "Strategic Partnership",
       "title": "State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico",
       "url": "https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico",
@@ -17,12 +17,12 @@
     },
     {
       "rank": 2,
-      "article_id": 90925,
-      "editorial_note": "A $16.77M Lilly Endowment grant anchoring a statewide university-healthcare coalition shows large-scale philanthropic funding being directed at building an AI-ready healthcare workforce, a model other states may replicate.",
+      "article_id": 91621,
+      "editorial_note": "A $23.4M grant from the OpenAI Foundation (a non-traditional funder) to accelerate stalled tuberculosis drug development shows AI philanthropy moving into global health with potential real-world humanitarian impact.",
       "impact_category": "Major Funding",
-      "title": "Indiana universities, healthcare partners to launch AI education initiative with $16.77M grant",
-      "url": "https://news.iu.edu/live/news/55223-indiana-universities-healthcare-partners-to-launch-ai-",
-      "university": "Indiana University",
+      "title": "TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?||TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?",
+      "url": "https://www.ucsf.edu/news/2026/12/433106/tb-treatment-has-been-stuck-time-can-ai-finally-make-progress",
+      "university": "University of California-San Francisco",
       "published_date": "2026-12-15",
       "fields": [
         "ai"
@@ -31,36 +31,8 @@
     },
     {
       "rank": 3,
-      "article_id": 91332,
-      "editorial_note": "A Wolf Prize in Physics is one of the field's highest honors; recognizing Jun Ye's precision-timing work (shared with Immanuel Bloch) validates foundational quantum metrology research with downstream relevance to computing and sensing.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Army-supported scientist wins 2026 Wolf Prize for research advancing precision timing",
-      "url": "https://www.army.mil/article/297463",
-      "university": "DEVCOM Army Research Laboratory",
-      "published_date": "2026-12-15",
-      "fields": [
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 4,
-      "article_id": 91251,
-      "editorial_note": "A multi-agent AI system outperforming human experts at a NeurIPS cosmology competition is a concrete data point on how far autonomous AI agents have progressed in genuine scientific research tasks, with the caveat that human steering was still required.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI agents help Cambridge researchers top cosmology competition \u2013 but only with human \u2018steering\u2019",
-      "url": "https://www.cam.ac.uk/research/news/ai-agents-help-cambridge-researchers-top-cosmology-competition-but-only-with-human-steering",
-      "university": "University of Cambridge",
-      "published_date": "2026-12-15",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 5,
       "article_id": 90096,
-      "editorial_note": "A sitting governor unveiling a sweeping state AI regulation and safety agenda at a university research center shows AI policy moving from federal debate into concrete state-level action, with direct implications for academic AI research environments.",
+      "editorial_note": "A sitting governor unveiling a sweeping AI regulation and safety agenda at a university research institute signals AI policy is becoming a top-tier state political priority with direct implications for how research and industry operate.",
       "impact_category": "Policy Impact",
       "title": "Gov. Spanberger announces AI agenda at Virginia Tech\u2019s Institute for Advanced Computing in Alexandria",
       "url": "https://news.vt.edu/articles/2026/12/governor-spanberger-ai-agenda-iac-building-tour-demos.html",
@@ -72,13 +44,42 @@
       "frontier": false
     },
     {
+      "rank": 4,
+      "article_id": 91519,
+      "editorial_note": "Up to $37M in federal funding tying a university research institute to a defense contractor for autonomous systems manufacturing reflects deepening academia-defense-industry integration around AI-enabled hardware.",
+      "impact_category": "Major Funding",
+      "title": "Mississippi State, AEVEX partner to accelerate UAS manufacturing with up to $37M in federal funding",
+      "url": "https://www.msstate.edu/newsroom/article/2026/12/mississippi-state-aevex-partner-accelerate-uas-manufacturing-37m-federal",
+      "university": "Mississippi State University",
+      "published_date": "2026-12-16",
+      "fields": [
+        "robotics"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 5,
+      "article_id": 90702,
+      "editorial_note": "An internal frontier AI model reportedly surfacing novel theoretical cryptographic vulnerabilities ahead of the quantum-computing threat timeline is a striking capability milestone that is already shaping national security guidance on post-quantum cryptography.",
+      "impact_category": "Policy Impact",
+      "title": "How are AI, cryptography and the future of computing colliding? VCU expert deciphers the landscape",
+      "url": "https://news.vcu.edu/article/how-are-ai-cryptography-and-the-future-of-computing-colliding-vcu-expert-deciphers-the-landscape",
+      "university": "Virginia Commonwealth University",
+      "published_date": "2026-12-14",
+      "fields": [
+        "ai",
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 6,
-      "article_id": 91232,
-      "editorial_note": "A five-year university-telecom partnership to build autonomous AI-driven national infrastructure represents a significant, long-horizon commitment tying academic research directly to a country's digital sovereignty strategy.",
-      "impact_category": "Strategic Partnership",
-      "title": "Elisa and University of Helsinki's key partnership strengthens Finland's tech self-sufficiency and sustainable competitiveness | University of Helsinki",
-      "url": "https://www.helsinki.fi/en/news/artificial-intelligence/elisa-and-university-helsinkis-key-partnership-strengthens-finlands-tech-self-sufficiency-and-sustainable-competitiveness",
-      "university": "University of Helsinki",
+      "article_id": 89731,
+      "editorial_note": "A claimed AI-assisted proof of the Riemann hypothesis, one of math's most famous unsolved problems, is a landmark test case for whether frontier AI can genuinely contribute to deep mathematical research.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Mathematician Cristian Calude on the AI maths revolution",
+      "url": "https://www.auckland.ac.nz/en/news/2026/12/11/maths-revolution-cristian-calude.html",
+      "university": "University of Auckland",
       "published_date": "2026-12-11",
       "fields": [
         "ai"
@@ -87,12 +88,12 @@
     },
     {
       "rank": 7,
-      "article_id": 91045,
-      "editorial_note": "Building error protection directly into qubit hardware rather than relying purely on software-level error correction could meaningfully reduce the qubit overhead that currently limits practical quantum computing.",
+      "article_id": 91332,
+      "editorial_note": "A Wolf Prize in Physics, one of the field's most prestigious honors, recognizes foundational work on precision atomic timing and control that underlies quantum computing and sensing technologies.",
       "impact_category": "Scientific Breakthrough",
-      "title": "TUM Spin-off Peak Quantum: Quantum Chips with Fault Tolerance",
-      "url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/error-protection-built-into-quantum-chips",
-      "university": "Technical University of Munich",
+      "title": "Army-supported scientist wins 2026 Wolf Prize for research advancing precision timing",
+      "url": "https://www.army.mil/article/297463",
+      "university": "DEVCOM Army Research Laboratory",
       "published_date": "2026-12-15",
       "fields": [
         "quantum"
@@ -101,13 +102,13 @@
     },
     {
       "rank": 8,
-      "article_id": 90908,
-      "editorial_note": "NSA-driven urgency around post-quantum cryptography, compounded by newly disclosed AI-related cryptographic vulnerabilities, underscores a tightening policy timeline for institutions to migrate critical infrastructure before quantum computing undermines current encryption.",
-      "impact_category": "Policy Impact",
-      "title": "Is Your Network Ready for Quantum Computing?",
-      "url": "https://www.ncsa.illinois.edu/2026/12/15/is-your-network-ready-for-quantum-computing/",
-      "university": "National Center for Supercomputing Applications",
-      "published_date": "2026-12-15",
+      "article_id": 91617,
+      "editorial_note": "Demonstrating quantum contextuality at an unprecedented scale on real quantum hardware, published in Science, is a fundamental advance in understanding and validating quantum computing systems.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "New research shows quantum contextuality on large scale",
+      "url": "https://news.rice.edu/news/2026/new-research-shows-quantum-contextuality-large-scale",
+      "university": "Rice University",
+      "published_date": "2026-12-16",
       "fields": [
         "quantum"
       ],
@@ -115,22 +116,22 @@
     },
     {
       "rank": 9,
-      "article_id": 91113,
-      "editorial_note": "A nondestructive X-ray technique for finding hidden defects in superconducting qubits gives researchers a new diagnostic tool to address one of the key barriers to scaling reliable quantum hardware.",
+      "article_id": 91251,
+      "editorial_note": "A multi-agent AI system topping a leaderboard against human experts at a NeurIPS cosmology competition is a concrete, if human-steered, data point on AI's growing role in accelerating scientific discovery.",
       "impact_category": "Scientific Breakthrough",
-      "title": "X-ray method reveals hidden defects in qubits",
-      "url": "https://www6.slac.stanford.edu/news/2026-12-15-x-ray-method-reveals-hidden-defects-qubits",
-      "university": "SLAC National Accelerator Laboratory",
+      "title": "AI agents help Cambridge researchers top cosmology competition \u2013 but only with human \u2018steering\u2019",
+      "url": "https://www.cam.ac.uk/research/news/ai-agents-help-cambridge-researchers-top-cosmology-competition-but-only-with-human-steering",
+      "university": "University of Cambridge",
       "published_date": "2026-12-15",
       "fields": [
-        "quantum"
+        "ai"
       ],
       "frontier": false
     },
     {
       "rank": 10,
       "article_id": 90211,
-      "editorial_note": "A contactless AI sensor that detects medication use from breathing patterns during sleep, published in Nature Biomedical Engineering, demonstrates a novel, privacy-sensitive real-world health monitoring application with clear translational potential.",
+      "editorial_note": "A contactless AI sensor that detects antidepressant use from sleep-breathing patterns, published in Nature Biomedical Engineering, is a tangible example of AI enabling passive, real-world clinical monitoring.",
       "impact_category": "Scientific Breakthrough",
       "title": "An AI sensor can tell from thin air when someone is taking an antidepressant",
       "url": "https://www.eecs.mit.edu/an-ai-sensor-can-tell-from-thin-air-when-someone-is-taking-an-antidepressant/",
