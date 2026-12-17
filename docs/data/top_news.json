@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-17T08:16:56",
+  "generated_at": "2026-12-17T13:03:20",
   "picks": [
     {
       "rank": 1,
       "article_id": 90567,
-      "editorial_note": "A state government, Microsoft, and a public university joining forces to build a dedicated quantum computing facility is a rare three-way alliance with real regional economic and strategic-technology stakes.",
+      "editorial_note": "A state government, a major university, and Microsoft jointly committing to build a dedicated quantum computing facility signals serious public-private investment in quantum infrastructure, not just research collaboration.",
       "impact_category": "Strategic Partnership",
       "title": "State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico",
       "url": "https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico",
@@ -18,7 +18,7 @@
     {
       "rank": 2,
       "article_id": 91621,
-      "editorial_note": "A $23.4M grant from the OpenAI Foundation (a non-traditional funder) to accelerate stalled tuberculosis drug development shows AI philanthropy moving into global health with potential real-world humanitarian impact.",
+      "editorial_note": "A $23.4M grant from the OpenAI Foundation to fund a three-year AI-enabled drug development platform for tuberculosis \u2014 a disease with persistently stagnant treatment options \u2014 pairs major funding with a concrete, high-stakes scientific application.",
       "impact_category": "Major Funding",
       "title": "TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?||TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?",
       "url": "https://www.ucsf.edu/news/2026/12/433106/tb-treatment-has-been-stuck-time-can-ai-finally-make-progress",
@@ -31,22 +31,8 @@
     },
     {
       "rank": 3,
-      "article_id": 90096,
-      "editorial_note": "A sitting governor unveiling a sweeping AI regulation and safety agenda at a university research institute signals AI policy is becoming a top-tier state political priority with direct implications for how research and industry operate.",
-      "impact_category": "Policy Impact",
-      "title": "Gov. Spanberger announces AI agenda at Virginia Tech\u2019s Institute for Advanced Computing in Alexandria",
-      "url": "https://news.vt.edu/articles/2026/12/governor-spanberger-ai-agenda-iac-building-tour-demos.html",
-      "university": "Virginia Polytechnic Institute and State University",
-      "published_date": "2026-12-11",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 4,
       "article_id": 91519,
-      "editorial_note": "Up to $37M in federal funding tying a university research institute to a defense contractor for autonomous systems manufacturing reflects deepening academia-defense-industry integration around AI-enabled hardware.",
+      "editorial_note": "Up to $37M in federal Department of War funding for a university-industry partnership on autonomous UAS manufacturing shows significant defense-sector investment flowing into academic-led advanced manufacturing.",
       "impact_category": "Major Funding",
       "title": "Mississippi State, AEVEX partner to accelerate UAS manufacturing with up to $37M in federal funding",
       "url": "https://www.msstate.edu/newsroom/article/2026/12/mississippi-state-aevex-partner-accelerate-uas-manufacturing-37m-federal",
@@ -58,9 +44,23 @@
       "frontier": false
     },
     {
+      "rank": 4,
+      "article_id": 90096,
+      "editorial_note": "A sitting governor unveiling a sweeping state AI regulation and safety agenda at a university research institute marks a concrete policy intervention shaping how AI is governed at the state level.",
+      "impact_category": "Policy Impact",
+      "title": "Gov. Spanberger announces AI agenda at Virginia Tech\u2019s Institute for Advanced Computing in Alexandria",
+      "url": "https://news.vt.edu/articles/2026/12/governor-spanberger-ai-agenda-iac-building-tour-demos.html",
+      "university": "Virginia Polytechnic Institute and State University",
+      "published_date": "2026-12-11",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 5,
       "article_id": 90702,
-      "editorial_note": "An internal frontier AI model reportedly surfacing novel theoretical cryptographic vulnerabilities ahead of the quantum-computing threat timeline is a striking capability milestone that is already shaping national security guidance on post-quantum cryptography.",
+      "editorial_note": "An AI model reportedly surfacing theoretical cryptographic vulnerabilities tied to future quantum capabilities, prompting NSA guidance, is a striking example of AI directly influencing national cryptographic policy.",
       "impact_category": "Policy Impact",
       "title": "How are AI, cryptography and the future of computing colliding? VCU expert deciphers the landscape",
       "url": "https://news.vcu.edu/article/how-are-ai-cryptography-and-the-future-of-computing-colliding-vcu-expert-deciphers-the-landscape",
@@ -74,36 +74,8 @@
     },
     {
       "rank": 6,
-      "article_id": 89731,
-      "editorial_note": "A claimed AI-assisted proof of the Riemann hypothesis, one of math's most famous unsolved problems, is a landmark test case for whether frontier AI can genuinely contribute to deep mathematical research.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Mathematician Cristian Calude on the AI maths revolution",
-      "url": "https://www.auckland.ac.nz/en/news/2026/12/11/maths-revolution-cristian-calude.html",
-      "university": "University of Auckland",
-      "published_date": "2026-12-11",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 7,
-      "article_id": 91332,
-      "editorial_note": "A Wolf Prize in Physics, one of the field's most prestigious honors, recognizes foundational work on precision atomic timing and control that underlies quantum computing and sensing technologies.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Army-supported scientist wins 2026 Wolf Prize for research advancing precision timing",
-      "url": "https://www.army.mil/article/297463",
-      "university": "DEVCOM Army Research Laboratory",
-      "published_date": "2026-12-15",
-      "fields": [
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 8,
       "article_id": 91617,
-      "editorial_note": "Demonstrating quantum contextuality at an unprecedented scale on real quantum hardware, published in Science, is a fundamental advance in understanding and validating quantum computing systems.",
+      "editorial_note": "Demonstrating quantum contextuality at unprecedented scale on current hardware, published in Science, is a genuine fundamental-physics milestone with implications for quantum computing's theoretical foundations.",
       "impact_category": "Scientific Breakthrough",
       "title": "New research shows quantum contextuality on large scale",
       "url": "https://news.rice.edu/news/2026/new-research-shows-quantum-contextuality-large-scale",
@@ -115,9 +87,9 @@
       "frontier": false
     },
     {
-      "rank": 9,
+      "rank": 7,
       "article_id": 91251,
-      "editorial_note": "A multi-agent AI system topping a leaderboard against human experts at a NeurIPS cosmology competition is a concrete, if human-steered, data point on AI's growing role in accelerating scientific discovery.",
+      "editorial_note": "A multi-agent AI system outperforming human experts at a NeurIPS cosmology competition \u2014 even with human steering required \u2014 is a notable data point in AI's growing role in frontier scientific research.",
       "impact_category": "Scientific Breakthrough",
       "title": "AI agents help Cambridge researchers top cosmology competition \u2013 but only with human \u2018steering\u2019",
       "url": "https://www.cam.ac.uk/research/news/ai-agents-help-cambridge-researchers-top-cosmology-competition-but-only-with-human-steering",
@@ -129,14 +101,42 @@
       "frontier": false
     },
     {
-      "rank": 10,
-      "article_id": 90211,
-      "editorial_note": "A contactless AI sensor that detects antidepressant use from sleep-breathing patterns, published in Nature Biomedical Engineering, is a tangible example of AI enabling passive, real-world clinical monitoring.",
+      "rank": 8,
+      "article_id": 91332,
+      "editorial_note": "A Wolf Prize in Physics, one of the field's most prestigious honors, recognizes foundational work in precision quantum timing and control with far-reaching applications in quantum technology.",
       "impact_category": "Scientific Breakthrough",
-      "title": "An AI sensor can tell from thin air when someone is taking an antidepressant",
-      "url": "https://www.eecs.mit.edu/an-ai-sensor-can-tell-from-thin-air-when-someone-is-taking-an-antidepressant/",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-11",
+      "title": "Army-supported scientist wins 2026 Wolf Prize for research advancing precision timing",
+      "url": "https://www.army.mil/article/297463",
+      "university": "DEVCOM Army Research Laboratory",
+      "published_date": "2026-12-15",
+      "fields": [
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 9,
+      "article_id": 91455,
+      "editorial_note": "Caltech's institute-wide AI Discovery Initiative, backed by $7.5M and led by its president, represents a major strategic commitment to embedding AI across the scientific discovery process at a top research institution.",
+      "impact_category": "Major Funding",
+      "title": "Caltech Charts New Frontiers in AI-Enabled Discovery",
+      "url": "https://www.caltech.edu/about/news/caltech-charts-new-frontiers-in-ai-enabled-discovery",
+      "university": "California Institute of Technology",
+      "published_date": "2026-12-16",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 10,
+      "article_id": 90925,
+      "editorial_note": "A $16.77M Lilly Endowment grant uniting Indiana universities and healthcare systems around AI education for healthcare professionals is a substantial, practically-oriented workforce investment.",
+      "impact_category": "Major Funding",
+      "title": "Indiana universities, healthcare partners to launch AI education initiative with $16.77M grant",
+      "url": "https://news.iu.edu/live/news/55223-indiana-universities-healthcare-partners-to-launch-ai-",
+      "university": "Indiana University",
+      "published_date": "2026-12-15",
       "fields": [
         "ai"
       ],
