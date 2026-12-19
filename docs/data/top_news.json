@@ -1,24 +1,10 @@
 {
-  "generated_at": "2026-12-18T13:03:44",
+  "generated_at": "2026-12-19T03:12:22",
   "picks": [
     {
       "rank": 1,
-      "article_id": 91621,
-      "editorial_note": "A $23.4 million grant from the OpenAI Foundation to UCSF for AI-driven tuberculosis drug development marks one of the largest single AI-for-health funding commitments of the week, targeting a disease that has seen little treatment innovation in decades.",
-      "impact_category": "Major Funding",
-      "title": "TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?||TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?",
-      "url": "https://www.ucsf.edu/news/2026/12/433106/tb-treatment-has-been-stuck-time-can-ai-finally-make-progress",
-      "university": "University of California-San Francisco",
-      "published_date": "2026-12-15",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 2,
       "article_id": 90567,
-      "editorial_note": "A state government, a major university, and Microsoft jointly committing to build a dedicated quantum computing facility signals growing public-private investment in regional quantum infrastructure, with implications for workforce and economic development beyond the lab.",
+      "editorial_note": "A state government, a major university, and Microsoft jointly committing to build a dedicated quantum computing facility signals serious, durable investment in regional AI/quantum infrastructure rather than a one-off grant.",
       "impact_category": "Strategic Partnership",
       "title": "State announces UNM, Microsoft collaboration to advance quantum computing in New Mexico",
       "url": "https://news.unm.edu/news/state-announces-unm-microsoft-collaboration-to-advance-quantum-computing-in-new-mexico",
@@ -30,23 +16,9 @@
       "frontier": false
     },
     {
-      "rank": 3,
-      "article_id": 91519,
-      "editorial_note": "Up to $37 million in Department of War funding for Mississippi State-led UAS manufacturing shows deepening defense-sector reliance on university research infrastructure for autonomous systems production at scale.",
-      "impact_category": "Major Funding",
-      "title": "Mississippi State, AEVEX partner to accelerate UAS manufacturing with up to $37M in federal funding",
-      "url": "https://www.msstate.edu/newsroom/article/2026/12/mississippi-state-aevex-partner-accelerate-uas-manufacturing-37m-federal",
-      "university": "Mississippi State University",
-      "published_date": "2026-12-16",
-      "fields": [
-        "robotics"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 4,
+      "rank": 2,
       "article_id": 91617,
-      "editorial_note": "Demonstrating quantum contextuality at an unprecedented scale on real hardware, published in Science, is a fundamental physics result that strengthens the theoretical case for quantum advantage.",
+      "editorial_note": "Demonstrating quantum contextuality at an unprecedented scale on real hardware, published in Science, is a fundamental physics result that validates key assumptions underlying near-term quantum computing.",
       "impact_category": "Scientific Breakthrough",
       "title": "New research shows quantum contextuality on large scale",
       "url": "https://news.rice.edu/news/2026/new-research-shows-quantum-contextuality-large-scale",
@@ -58,23 +30,37 @@
       "frontier": false
     },
     {
-      "rank": 5,
-      "article_id": 91906,
-      "editorial_note": "NIST's new deepfake-detection forensics initiative, mandated under the White House AI Action Plan, is a direct policy response to AI's erosion of evidentiary trust and will shape forensic standards nationally.",
-      "impact_category": "Policy Impact",
-      "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
-      "url": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
-      "university": "NIST",
-      "published_date": "2026-12-17",
+      "rank": 3,
+      "article_id": 91621,
+      "editorial_note": "A $23.4 million OpenAI Foundation grant to build an AI modeling platform for tuberculosis drug development is a substantial philanthropic bet on AI directly accelerating treatment for a disease that has seen little therapeutic progress in decades.",
+      "impact_category": "Major Funding",
+      "title": "TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?||TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?",
+      "url": "https://www.ucsf.edu/news/2026/12/433106/tb-treatment-has-been-stuck-time-can-ai-finally-make-progress",
+      "university": "University of California-San Francisco",
+      "published_date": "2026-12-15",
       "fields": [
         "ai"
       ],
       "frontier": false
     },
     {
-      "rank": 6,
+      "rank": 4,
+      "article_id": 91519,
+      "editorial_note": "Up to $37 million in federal funding tied to a university-industry partnership for autonomous drone manufacturing shows significant government investment flowing into academia-anchored defense-adjacent AI/robotics work.",
+      "impact_category": "Major Funding",
+      "title": "Mississippi State, AEVEX partner to accelerate UAS manufacturing with up to $37M in federal funding",
+      "url": "https://www.msstate.edu/newsroom/article/2026/12/mississippi-state-aevex-partner-accelerate-uas-manufacturing-37m-federal",
+      "university": "Mississippi State University",
+      "published_date": "2026-12-16",
+      "fields": [
+        "robotics"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 5,
       "article_id": 91332,
-      "editorial_note": "A Wolf Prize\u2014one of physics' top honors\u2014for pioneering ultra-precise timing control recognizes foundational work with direct applications to quantum computing and metrology.",
+      "editorial_note": "A Wolf Prize \u2014 one of physics' most prestigious honors \u2014 for pioneering precision timing control is a career-capping recognition of fundamental work underpinning quantum sensing and metrology.",
       "impact_category": "Scientific Breakthrough",
       "title": "Army-supported scientist wins 2026 Wolf Prize for research advancing precision timing",
       "url": "https://www.army.mil/article/297463",
@@ -86,9 +72,51 @@
       "frontier": false
     },
     {
+      "rank": 6,
+      "article_id": 91045,
+      "editorial_note": "A university spin-off building fault tolerance directly into quantum chip hardware tackles one of the field's biggest scaling bottlenecks \u2014 the overhead of error correction \u2014 with a commercially-oriented approach.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "TUM Spin-off Peak Quantum: Quantum Chips with Fault Tolerance",
+      "url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/error-protection-built-into-quantum-chips",
+      "university": "Technical University of Munich",
+      "published_date": "2026-12-15",
+      "fields": [
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 7,
+      "article_id": 91906,
+      "editorial_note": "A NIST initiative to help forensic examiners distinguish deepfakes from real evidence, mandated by the White House AI Action Plan, is a concrete federal policy response to AI-generated misinformation with direct legal and judicial implications.",
+      "impact_category": "Policy Impact",
+      "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
+      "url": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
+      "university": "NIST",
+      "published_date": "2026-12-17",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 8,
+      "article_id": 91455,
+      "editorial_note": "An institute-wide AI Discovery Initiative backed by $7.5 million, launched directly by Caltech's president, marks a top-tier research university restructuring itself around AI-accelerated science.",
+      "impact_category": "Major Funding",
+      "title": "Caltech Charts New Frontiers in AI-Enabled Discovery",
+      "url": "https://www.caltech.edu/about/news/caltech-charts-new-frontiers-in-ai-enabled-discovery",
+      "university": "California Institute of Technology",
+      "published_date": "2026-12-16",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 9,
       "article_id": 91251,
-      "editorial_note": "An AI multi-agent system outperforming human experts in a competitive cosmology benchmark, even if only with human steering, is a concrete data point in the fast-moving debate over AI's capacity for autonomous scientific discovery.",
+      "editorial_note": "A multi-agent AI system topping a competitive cosmology leaderboard at NeurIPS \u2014 even with human steering \u2014 is a notable real-world demonstration of AI agents performing at or above expert human level in scientific research.",
       "impact_category": "Scientific Breakthrough",
       "title": "AI agents help Cambridge researchers top cosmology competition \u2013 but only with human \u2018steering\u2019",
       "url": "https://www.cam.ac.uk/research/news/ai-agents-help-cambridge-researchers-top-cosmology-competition-but-only-with-human-steering",
@@ -100,37 +128,9 @@
       "frontier": false
     },
     {
-      "rank": 8,
-      "article_id": 92143,
-      "editorial_note": "Switzerland's national AI Initiative opening a flagship call with expanded compute and funding for open, reusable models represents a significant sovereign bet on open AI research infrastructure.",
-      "impact_category": "Major Funding",
-      "title": "Swiss AI Initiative \u2013 Flagship Project Call",
-      "url": "https://actu.epfl.ch/news/swiss-ai-initiative-flagship-project-call-2/",
-      "university": "EPFL",
-      "published_date": "2026-12-17",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 9,
-      "article_id": 91455,
-      "editorial_note": "Caltech's institute-wide AI Discovery Initiative, backed by $7.5 million and led by its president, reflects elite research universities restructuring around AI as core scientific infrastructure rather than a peripheral tool.",
-      "impact_category": "Strategic Partnership",
-      "title": "Caltech Charts New Frontiers in AI-Enabled Discovery",
-      "url": "https://www.caltech.edu/about/news/caltech-charts-new-frontiers-in-ai-enabled-discovery",
-      "university": "California Institute of Technology",
-      "published_date": "2026-12-16",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 10,
       "article_id": 90925,
-      "editorial_note": "A $16.77 million Lilly Endowment grant funding a statewide Indiana coalition to train healthcare workers in AI represents a major investment in preparing the clinical workforce for AI adoption at scale.",
+      "editorial_note": "A $16.77 million grant uniting universities and healthcare partners statewide to build AI literacy into healthcare training reflects large-scale, institutionally coordinated investment in preparing the workforce for AI adoption.",
       "impact_category": "Major Funding",
       "title": "Indiana universities, healthcare partners to launch AI education initiative with $16.77M grant",
       "url": "https://news.iu.edu/live/news/55223-indiana-universities-healthcare-partners-to-launch-ai-",
