@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T08:15:20",
+  "generated_at": "2026-12-21T13:03:25",
   "picks": [
     {
       "rank": 1,
       "article_id": 92276,
-      "editorial_note": "Caltech physicists used entanglement and quantum teleportation to simulate inelastic high-energy particle collisions on a quantum computer for the first time, opening a path toward quantum simulation of fundamental physics beyond classical computing's reach.",
+      "editorial_note": "Caltech physicists achieved a genuine quantum-computing milestone, simulating inelastic high-energy particle collisions via entanglement and teleportation \u2014 a capability with real implications for the future of particle physics research.",
       "impact_category": "Scientific Breakthrough",
       "title": "Breakthrough Simulation of High-Energy Particle Collisions on a Quantum Computer",
       "url": "https://www.caltech.edu/about/news/breakthrough-simulation-of-high-energy-particle-collisions-on-a-quantum-computer",
@@ -18,7 +18,7 @@
     {
       "rank": 2,
       "article_id": 91617,
-      "editorial_note": "A Rice University-led team demonstrated quantum contextuality at an unprecedented scale on current hardware, published in Science \u2014 a landmark test of quantum mechanics' departure from classical intuition with implications for quantum computing's theoretical foundations.",
+      "editorial_note": "A Science-published demonstration of quantum contextuality at unprecedented scale on current hardware marks a significant fundamental-physics result with direct relevance to quantum computing's theoretical foundations.",
       "impact_category": "Scientific Breakthrough",
       "title": "New research shows quantum contextuality on large scale",
       "url": "https://news.rice.edu/news/2026/new-research-shows-quantum-contextuality-large-scale",
@@ -31,22 +31,8 @@
     },
     {
       "rank": 3,
-      "article_id": 92409,
-      "editorial_note": "Stony Brook's talks with Germany's Munich Quantum Valley, tied to its $300 million Quantum Initiative, signal a major international quantum research alliance that could reshape transatlantic quantum computing collaboration.",
-      "impact_category": "Strategic Partnership",
-      "title": "SBU Hosts Munich Quantum Valley, Explores Research Partnerships",
-      "url": "https://news.stonybrook.edu/university/stony-brook-hosts-munich-quantum-valley-to-explore-international-research-partnerships/",
-      "university": "Stony Brook University",
-      "published_date": "2026-12-18",
-      "fields": [
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 4,
       "article_id": 91621,
-      "editorial_note": "A $23.4 million OpenAI Foundation grant to UCSF targets a disease \u2014 tuberculosis \u2014 that has seen little pharmaceutical innovation in decades, using AI modeling to accelerate drug development where market incentives have failed.",
+      "editorial_note": "A $23.4M OpenAI Foundation grant to UCSF to build an AI modeling platform for tuberculosis drug development represents a major funding commitment aimed squarely at a disease that has seen little treatment progress in decades.",
       "impact_category": "Major Funding",
       "title": "TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?||TB Treatment Has Been Stuck in Time. Can AI Finally Make Progress?",
       "url": "https://www.ucsf.edu/news/2026/12/433106/tb-treatment-has-been-stuck-time-can-ai-finally-make-progress",
@@ -58,9 +44,23 @@
       "frontier": false
     },
     {
+      "rank": 4,
+      "article_id": 92216,
+      "editorial_note": "Army Research Lab's multi-institution design (with University of Maryland and Sandia) for energy-efficient ECRAM-based AI chips tackles a core bottleneck for deploying AI compute in power-constrained environments.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Army researchers pioneer design for future energy-efficient AI chips on the battlefield",
+      "url": "https://www.army.mil/article/297594/army_researchers_pioneer_design_for_future_energy_efficient_ai_chips_on_the_battlefield",
+      "university": "DEVCOM Army Research Laboratory",
+      "published_date": "2026-12-18",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 5,
       "article_id": 91519,
-      "editorial_note": "Up to $37 million in Department of War funding for Mississippi State and AEVEX to scale drone manufacturing reflects the Pentagon's urgency around domestic autonomous-systems production capacity.",
+      "editorial_note": "A partnership backed by up to $37M in federal funding puts Mississippi State at the technical helm of scaling autonomous aircraft manufacturing, a significant defense-industrial investment in university-led R&D.",
       "impact_category": "Major Funding",
       "title": "Mississippi State, AEVEX partner to accelerate UAS manufacturing with up to $37M in federal funding",
       "url": "https://www.msstate.edu/newsroom/article/2026/12/mississippi-state-aevex-partner-accelerate-uas-manufacturing-37m-federal",
@@ -73,23 +73,22 @@
     },
     {
       "rank": 6,
-      "article_id": 92245,
-      "editorial_note": "Carnegie Mellon's selection for DARPA's Surgical Competition to build autonomous robotic surgery systems represents a significant government-academia push toward surgery in settings without trained specialists, such as combat zones.",
+      "article_id": 92409,
+      "editorial_note": "Stony Brook's talks with Germany's Munich Quantum Valley, tied to its $300M Quantum initiative, signal growing international coordination in quantum research infrastructure between academia and government.",
       "impact_category": "Strategic Partnership",
-      "title": "Carnegie Mellon-Led Team To Compete in DARPA Surgical Competition",
-      "url": "https://www.cs.cmu.edu/news/2026/darpa-surgical-competition",
-      "university": "Carnegie Mellon University",
+      "title": "SBU Hosts Munich Quantum Valley, Explores Research Partnerships",
+      "url": "https://news.stonybrook.edu/university/stony-brook-hosts-munich-quantum-valley-to-explore-international-research-partnerships/",
+      "university": "Stony Brook University",
       "published_date": "2026-12-18",
       "fields": [
-        "ai",
-        "robotics"
+        "quantum"
       ],
       "frontier": false
     },
     {
       "rank": 7,
       "article_id": 92370,
-      "editorial_note": "MIT Lincoln Laboratory's quantum diamond sensor enables GPS-independent navigation, a first-of-its-kind capability with major implications for resilient defense and civilian positioning systems.",
+      "editorial_note": "MIT Lincoln Laboratory's first-of-its-kind quantum diamond sensor for GPS-denied navigation, developed with the Defense Innovation Unit, demonstrates a novel quantum sensing application with immediate defense relevance.",
       "impact_category": "Scientific Breakthrough",
       "title": "Quantum magnetic sensor enables navigation in GPS-denied environments",
       "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
@@ -102,27 +101,28 @@
     },
     {
       "rank": 8,
-      "article_id": 90909,
-      "editorial_note": "A new collaboration between the University of New Mexico, Microsoft, and the State of New Mexico to build a quantum computing facility marks a notable state-level bet on quantum infrastructure as an economic driver.",
+      "article_id": 92245,
+      "editorial_note": "Carnegie Mellon's selection for DARPA's Surgical Competition pushes robotic autonomous surgery toward settings lacking trained surgeons, a high-stakes test of real-world embodied AI.",
       "impact_category": "Strategic Partnership",
-      "title": "UNM Newsroom",
-      "url": "https://news.unm.edu/",
-      "university": "University of New Mexico",
-      "published_date": "2026-12-15",
+      "title": "Carnegie Mellon-Led Team To Compete in DARPA Surgical Competition",
+      "url": "https://www.cs.cmu.edu/news/2026/darpa-surgical-competition",
+      "university": "Carnegie Mellon University",
+      "published_date": "2026-12-18",
       "fields": [
-        "quantum"
+        "ai",
+        "robotics"
       ],
       "frontier": false
     },
     {
       "rank": 9,
-      "article_id": 90908,
-      "editorial_note": "NSA guidance urging accelerated adoption of post-quantum cryptography, driven partly by newly disclosed AI-related cryptographic vulnerabilities, is prompting universities like Illinois/NCSA to reassess network security \u2014 a policy shift with broad infrastructure implications.",
-      "impact_category": "Policy Impact",
-      "title": "Is Your Network Ready for Quantum Computing?",
-      "url": "https://www.ncsa.illinois.edu/2026/12/15/is-your-network-ready-for-quantum-computing/",
-      "university": "National Center for Supercomputing Applications",
-      "published_date": "2026-12-15",
+      "article_id": 92363,
+      "editorial_note": "NASA Glenn's successful aircraft-to-ground single-photon transmission is a first for U.S. researchers and a concrete step toward a nationwide quantum communications network.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "NASA Takes Quantum Communications to Skies - NASA",
+      "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+      "university": "NASA Glenn Research Center",
+      "published_date": "2026-12-18",
       "fields": [
         "quantum"
       ],
@@ -130,15 +130,15 @@
     },
     {
       "rank": 10,
-      "article_id": 92216,
-      "editorial_note": "Army Research Lab's ECRAM-based energy-efficient AI chip design, developed with University of Maryland and Sandia, targets a key bottleneck for deploying AI computation in power-constrained battlefield environments.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Army researchers pioneer design for future energy-efficient AI chips on the battlefield",
-      "url": "https://www.army.mil/article/297594/army_researchers_pioneer_design_for_future_energy_efficient_ai_chips_on_the_battlefield",
-      "university": "DEVCOM Army Research Laboratory",
-      "published_date": "2026-12-18",
+      "article_id": 90909,
+      "editorial_note": "UNM's collaboration with Microsoft and the State of New Mexico to establish a state quantum computing facility reflects the kind of government-industry-academic alignment driving regional quantum infrastructure investment.",
+      "impact_category": "Strategic Partnership",
+      "title": "UNM Newsroom",
+      "url": "https://news.unm.edu/",
+      "university": "University of New Mexico",
+      "published_date": "2026-12-15",
       "fields": [
-        "ai"
+        "quantum"
       ],
       "frontier": false
     }
