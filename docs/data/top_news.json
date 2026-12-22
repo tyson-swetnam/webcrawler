@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-22T08:21:43",
+  "generated_at": "2026-12-22T13:03:21",
   "picks": [
     {
       "rank": 1,
       "article_id": 92276,
-      "editorial_note": "Caltech physicists used quantum entanglement and teleportation to simulate inelastic high-energy particle collisions on a quantum computer for the first time, opening a path toward quantum simulation of nuclear and particle physics that classical computers can't handle \u2014 the week's highest scientific-significance score (9.0).",
+      "editorial_note": "Caltech physicists achieved a genuine first \u2014 simulating inelastic high-energy particle collisions on a quantum computer using entanglement and teleportation, opening a new path for quantum simulation of fundamental physics.",
       "impact_category": "Scientific Breakthrough",
       "title": "Breakthrough Simulation of High-Energy Particle Collisions on a Quantum Computer",
       "url": "https://www.caltech.edu/about/news/breakthrough-simulation-of-high-energy-particle-collisions-on-a-quantum-computer",
@@ -18,7 +18,7 @@
     {
       "rank": 2,
       "article_id": 91617,
-      "editorial_note": "A Rice University physicist co-authored a Science paper demonstrating quantum contextuality at unprecedented scale on current quantum hardware, a foundational result for understanding the computational power quantum mechanics offers over classical approaches.",
+      "editorial_note": "Demonstrating quantum contextuality at unprecedented scale on current hardware, published in Science, is a landmark result validating quantum mechanics' departure from classical logic at scale relevant to practical quantum computing.",
       "impact_category": "Scientific Breakthrough",
       "title": "New research shows quantum contextuality on large scale",
       "url": "https://news.rice.edu/news/2026/new-research-shows-quantum-contextuality-large-scale",
@@ -32,7 +32,7 @@
     {
       "rank": 3,
       "article_id": 92409,
-      "editorial_note": "Stony Brook's talks with Germany's Munich Quantum Valley, tied to its planned $300 million Quantum Valley initiative, signal a major international quantum research investment and cross-border partnership with high financial and strategic stakes.",
+      "editorial_note": "Stony Brook's engagement with Germany's Munich Quantum Valley, tied to its planned $300 million Quantum initiative, signals a major international bet on quantum research infrastructure and transatlantic collaboration.",
       "impact_category": "Major Funding",
       "title": "SBU Hosts Munich Quantum Valley, Explores Research Partnerships",
       "url": "https://news.stonybrook.edu/university/stony-brook-hosts-munich-quantum-valley-to-explore-international-research-partnerships/",
@@ -46,7 +46,7 @@
     {
       "rank": 4,
       "article_id": 92432,
-      "editorial_note": "Stony Brook's new partnership with OpenAI to study human-AI creative collaboration is a notable industry-academia tie-up that could shape how AI companies and universities jointly study real-world AI impact.",
+      "editorial_note": "A direct research partnership between a university and OpenAI to study human-AI creative collaboration is a notable instance of a frontier AI lab investing in academic research on its own products' societal effects.",
       "impact_category": "Strategic Partnership",
       "title": "Stony Brook University Partners with OpenAI to Understand How People and AI Work Together - SBU News",
       "url": "https://news.stonybrook.edu/newsroom/press-release/general/stony-brook-university-partners-with-openai-to-understand-how-people-and-ai-work-together/",
@@ -60,7 +60,7 @@
     {
       "rank": 5,
       "article_id": 91519,
-      "editorial_note": "Mississippi State's Advanced Composites Institute will lead a partnership with AEVEX backed by up to $37 million in Department of War funding to advance UAS manufacturing, a substantial defense-tech investment with direct national-security applications.",
+      "editorial_note": "Up to $37 million in Department of War funding for Mississippi State and AEVEX to advance UAS manufacturing marks a significant federal investment linking academic engineering to defense production.",
       "impact_category": "Major Funding",
       "title": "Mississippi State, AEVEX partner to accelerate UAS manufacturing with up to $37M in federal funding",
       "url": "https://www.msstate.edu/newsroom/article/2026/12/mississippi-state-aevex-partner-accelerate-uas-manufacturing-37m-federal",
@@ -73,8 +73,22 @@
     },
     {
       "rank": 6,
+      "article_id": 92370,
+      "editorial_note": "MIT Lincoln Laboratory's first-of-its-kind quantum diamond sensor for GPS-denied navigation, developed with the Defense Innovation Unit, is a concrete leap from quantum sensing research toward deployable defense technology.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Quantum magnetic sensor enables navigation in GPS-denied environments",
+      "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-18",
+      "fields": [
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 7,
       "article_id": 92245,
-      "editorial_note": "A Carnegie Mellon-led team's selection as one of 10 finalists in the DARPA Surgical Competition targets autonomous robotic surgery in settings without trained surgeons \u2014 a high-impact application that could extend surgical care to underserved and battlefield settings.",
+      "editorial_note": "CMU's selection for DARPA's Surgical Competition to build autonomous surgical robots for settings without trained surgeons pushes robotic autonomy toward a high-stakes, real-world medical application.",
       "impact_category": "Strategic Partnership",
       "title": "Carnegie Mellon-Led Team To Compete in DARPA Surgical Competition",
       "url": "https://www.cs.cmu.edu/news/2026/darpa-surgical-competition",
@@ -87,23 +101,9 @@
       "frontier": false
     },
     {
-      "rank": 7,
-      "article_id": 92370,
-      "editorial_note": "MIT Lincoln Laboratory, with the Defense Innovation Unit, built a first-of-its-kind quantum diamond sensor for GPS-denied navigation, a breakthrough with immediate defense and civilian resilience applications.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Quantum magnetic sensor enables navigation in GPS-denied environments",
-      "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-18",
-      "fields": [
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 8,
       "article_id": 92216,
-      "editorial_note": "Army Research Lab, University of Maryland, and Sandia National Labs jointly designed energy-efficient ECRAM chips for battlefield AI, a cross-institutional hardware advance addressing the power constraints that limit deployed AI systems.",
+      "editorial_note": "Army Research Lab's ECRAM-based energy-efficient AI chip design, developed with University of Maryland and Sandia, addresses a critical bottleneck for deploying AI hardware in power-constrained battlefield environments.",
       "impact_category": "Scientific Breakthrough",
       "title": "Army researchers pioneer design for future energy-efficient AI chips on the battlefield",
       "url": "https://www.army.mil/article/297594/army_researchers_pioneer_design_for_future_energy_efficient_ai_chips_on_the_battlefield",
@@ -117,7 +117,7 @@
     {
       "rank": 9,
       "article_id": 92402,
-      "editorial_note": "RWTH Aachen and NEURA Robotics launched a dedicated Physical AI Lab to build robots capable of autonomous long-term real-world tasks, an academia-industry partnership squarely targeting embodied AI commercialization.",
+      "editorial_note": "RWTH Aachen's new Physical AI Lab with NEURA Robotics targets autonomous long-horizon robot behavior, representing a substantial academic-industry push into embodied AI research.",
       "impact_category": "Strategic Partnership",
       "title": "RWTH and NEURA Robotics Launch Strategic Research Partnership in Physical AI | RWTH Aachen University | EN",
       "url": "https://www.rwth-aachen.de/go/id/bsukkf?lidx=1",
@@ -131,15 +131,15 @@
     },
     {
       "rank": 10,
-      "article_id": 92875,
-      "editorial_note": "NASA's roughly $160 million award to Voyager Technologies for a Northrop Grumman-built lunar infrastructure payload marks a major funding commitment advancing autonomous systems and infrastructure for sustained Moon Base operations.",
-      "impact_category": "Major Funding",
-      "title": "NASA Awards Contracts to Expand Moon Base Development - NASA",
-      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+      "article_id": 92363,
+      "editorial_note": "NASA Glenn's successful photon transmission between an aircraft and ground station is a first for U.S. researchers and a concrete step toward a nationwide quantum communications network.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "NASA Takes Quantum Communications to Skies - NASA",
+      "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
       "university": "NASA Glenn Research Center",
-      "published_date": "2026-12-21",
+      "published_date": "2026-12-18",
       "fields": [
-        "robotics"
+        "quantum"
       ],
       "frontier": false
     }
