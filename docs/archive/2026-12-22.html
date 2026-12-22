@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI University News - Tuesday, December 22, 2026</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F393;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    
+        :root {
+            --color-bg: #ffffff;
+            --color-surface: #f8f9fa;
+            --color-surface-alt: #f1f3f5;
+            --color-surface-hover: #e9ecef;
+            --color-border: #dee2e6;
+            --color-text: #212529;
+            --color-text-secondary: #495057;
+            --color-text-muted: #868e96;
+            --color-text-faint: #adb5bd;
+            --color-link: #1a1a2e;
+            --color-link-visited: #3d3d5c;
+            --color-focus: #4dabf7;
+            --color-highlight-bg: #f8f9fa;
+
+            --color-peer: #7c3aed;
+            --color-r1: #2563eb;
+            --color-hpc: #d97706;
+            --color-lab: #059669;
+            --color-global: #dc2626;
+
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --transition-fast: 150ms ease;
+
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+        a:focus:not(:focus-visible) { outline: none; }
+
+        /* ── Compact Header ── */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--space-md);
+            min-height: 48px;
+        }
+        .header h1 {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+        .header-meta {
+            white-space: nowrap;
+        }
+        .header-nav a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+        .header-nav a:hover { color: var(--color-text); }
+        .header-nav a.active {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            margin-top: var(--space-xl);
+            padding: var(--space-md) 0;
+            border-top: 1px solid var(--color-border);
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+        .footer a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        .footer a:hover { color: var(--color-text); }
+
+        .no-results {
+            text-align: center;
+            font-size: 15px;
+            color: var(--color-text-muted);
+            margin: 60px 0;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 0 var(--space-md); }
+            .header { flex-direction: column; gap: var(--space-sm); align-items: flex-start; }
+            .header-right { flex-wrap: wrap; }
+        }
+        
+    
+        /* ── Search Bar ── */
+        .search-bar {
+            position: relative;
+            max-width: 400px;
+            margin-bottom: var(--space-md);
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 8px 32px 8px 12px;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 13px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background: var(--color-bg);
+            color: var(--color-text);
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color var(--transition-fast);
+        }
+        .search-bar input:focus {
+            border-color: var(--color-text-muted);
+        }
+        .search-bar input::placeholder {
+            color: var(--color-text-faint);
+        }
+        .clear-search-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            font-size: 18px;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            padding: 2px 6px;
+            line-height: 1;
+        }
+        .clear-search-btn:hover {
+            color: var(--color-text);
+        }
+        .search-no-results {
+            padding: var(--space-md);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 13px;
+            display: none;
+        }
+
+        /* ── Stats Line ── */
+        .stats-line {
+            font-size: 13px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        .stats-line .cat-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 2px;
+            vertical-align: middle;
+        }
+        .dot-peer { background: var(--color-peer); }
+        .dot-r1 { background: var(--color-r1); }
+        .dot-hpc { background: var(--color-hpc); }
+        .dot-lab { background: var(--color-lab); }
+        .dot-global { background: var(--color-global); }
+
+        /* ── Field Bar (AI / Quantum / Robotics) ── */
+        .field-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: var(--space-sm);
+        }
+        .field-btn {
+            padding: 4px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 999px;
+            background: var(--color-bg);
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color var(--transition-fast), color var(--transition-fast);
+        }
+        .field-btn:hover { background: var(--color-surface); }
+        .field-btn.active {
+            background: var(--color-text);
+            border-color: var(--color-text);
+            color: var(--color-bg);
+        }
+        .field-btn.active .field-count { color: inherit; opacity: 0.75; }
+        .field-btn:disabled { opacity: 0.4; cursor: default; }
+        .field-count {
+            font-weight: 400;
+            color: var(--color-text-faint);
+            margin-left: 3px;
+        }
+
+        /* ── Topic badges ── */
+        .field-badges {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+            white-space: nowrap;
+        }
+        .field-badge, .frontier-badge {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: var(--radius-sm);
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+        .field-badge-ai { color: #334155; background: #f1f5f9; }
+        .field-badge-quantum { color: #155e75; background: #cffafe; }
+        .field-badge-robotics { color: #9f1239; background: #ffe4e6; }
+        .frontier-badge {
+            color: #ffffff;
+            background: #111827;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── Tab Bar ── */
+        .tab-bar {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab-btn {
+            padding: 10px var(--space-md);
+            border: none;
+            background: none;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: color var(--transition-fast), border-color var(--transition-fast);
+        }
+        .tab-btn:hover { color: var(--color-text-secondary); }
+        .tab-btn.active {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+        }
+        .tab-btn.tab-empty {
+            opacity: 0.4;
+            cursor: default;
+        }
+        .tab-count {
+            font-weight: 400;
+            font-size: 12px;
+            color: var(--color-text-faint);
+            margin-left: 3px;
+        }
+
+        /* ── Article List ── */
+        .article-list {
+            margin: 0;
+        }
+
+        /* ── University Group Subheader ── */
+        .univ-group-header {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            padding: var(--space-sm) 0 var(--space-xs) 0;
+            margin-top: var(--space-sm);
+            border-bottom: 1px solid var(--color-surface-alt);
+        }
+        .univ-group-header:first-child { margin-top: 0; }
+
+        /* ── Article Row ── */
+        .article-row {
+            display: grid;
+            grid-template-columns: 8px 1fr auto auto auto 20px;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 10px var(--space-sm);
+            border-bottom: 1px solid var(--color-surface-alt);
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+            min-height: 40px;
+        }
+        .article-row:hover { background-color: var(--color-surface); }
+        .article-row .cat-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .article-row .headline-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-link);
+            text-decoration: none;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .article-row .headline-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+        .article-row .headline-link:visited { color: var(--color-link-visited); }
+        .article-row .univ-label {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            white-space: nowrap;
+        }
+        .article-row .date-label {
+            font-size: 12px;
+            color: var(--color-text-faint);
+            white-space: nowrap;
+        }
+        .article-row .chevron {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            font-size: 10px;
+            color: var(--color-text-faint);
+            transition: transform 0.2s ease;
+        }
+        .article-row.expanded .chevron { transform: rotate(90deg); }
+
+        /* ── Article Detail (expand panel) ── */
+        .article-detail {
+            display: none;
+            padding: var(--space-sm) var(--space-md) var(--space-md) 22px;
+            border-bottom: 1px solid var(--color-surface-alt);
+            background: var(--color-surface);
+        }
+        .article-detail.open { display: block; }
+        .article-detail .summary {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-sm);
+        }
+        .article-detail .detail-meta {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-sm);
+        }
+        .article-detail .topics { margin-bottom: var(--space-sm); }
+        .topic-pill {
+            display: inline-block;
+            background: var(--color-surface-alt);
+            border-radius: var(--radius-sm);
+            padding: 2px 8px;
+            margin: 2px 3px 2px 0;
+            font-size: 11px;
+            color: var(--color-text-secondary);
+        }
+        .article-detail .detail-link a {
+            font-size: 12px;
+            color: var(--color-link);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .article-detail .detail-link a:hover { text-decoration: underline; }
+
+        /* ── Show More ── */
+        .show-more-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: var(--space-xs);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            text-align: center;
+            transition: background-color var(--transition-fast);
+        }
+        .show-more-btn:hover { background: var(--color-surface-hover); }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .article-row {
+                grid-template-columns: 6px 1fr auto 20px;
+                gap: var(--space-xs);
+                padding: var(--space-sm) var(--space-xs);
+            }
+            .article-row .univ-label,
+            .article-row .date-label { display: none; }
+            .article-row .headline-link {
+                white-space: normal;
+                font-size: 13px;
+            }
+            .tab-bar { gap: 0; }
+            .tab-btn { padding: 8px 10px; font-size: 12px; }
+            .field-btn { padding: 4px 10px; }
+        }
+        @media (max-width: 640px) {
+            /* AI is the majority topic: drop its badge on small screens */
+            .field-badge-ai { display: none; }
+        }
+        @media (max-width: 480px) {
+            .stats-line { font-size: 12px; }
+        }
+
+        /* ── Top News Section ── */
+        .top-news-section { display: none; }
+        .top-news-section.active { display: block; }
+        .top-article {
+            padding: var(--space-md) var(--space-sm);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .top-article-header {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+        .top-rank {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--color-text);
+            color: var(--color-bg);
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .top-article-info { flex: 1; min-width: 0; }
+        .top-headline {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-link);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .top-headline:hover { text-decoration: underline; text-underline-offset: 2px; }
+        .top-headline:visited { color: var(--color-link-visited); }
+        .top-article-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        .top-univ {
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+        .editorial-note {
+            font-style: italic;
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            line-height: 1.5;
+            padding-left: 38px;
+            margin-top: 4px;
+        }
+        .impact-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .impact-badge.scientific { background: #dbeafe; color: #1e40af; }
+        .impact-badge.financial { background: #fef3c7; color: #92400e; }
+        .impact-badge.partnership { background: #d1fae5; color: #065f46; }
+        .impact-badge.policy { background: #ede9fe; color: #5b21b6; }
+
+        @media (max-width: 768px) {
+            .top-headline { font-size: 14px; }
+            .editorial-note { padding-left: 0; margin-top: var(--space-sm); }
+            .top-rank { min-width: 22px; height: 22px; font-size: 12px; }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>AI University News</h1>
+        <div class="header-right">
+            <span class="header-meta">47 articles &middot; Dec 22</span>
+            <span class="header-nav">
+                <a href="../index.html">Today</a>
+                &middot;
+                <a href="index.html">Archive</a>
+                &middot;
+                <a href="../analytics.html">Analytics</a>
+                &middot;
+                <a href="../how_it_works.html">How It Works</a>
+            </span>
+        </div>
+    </div>
+
+    <div class="stats-line" data-total-articles="47">47 articles &middot; <span class="cat-dot dot-peer"></span>&nbsp;Peer&nbsp;4 &middot; <span class="cat-dot dot-r1"></span>&nbsp;R1&nbsp;27 &middot; <span class="cat-dot dot-hpc"></span>&nbsp;HPC&nbsp;0 &middot; <span class="cat-dot dot-lab"></span>&nbsp;Labs&nbsp;6 &middot; <span class="cat-dot dot-global"></span>&nbsp;Global&nbsp;10</div><div class="search-bar"><input type="text" id="article-search" placeholder="Filter articles..." autocomplete="off" aria-label="Filter articles on this page"><button id="clear-search" class="clear-search-btn" style="display:none" onclick="clearSearch()">&times;</button></div><div class="field-bar" role="tablist" aria-label="Filter by topic"><button class="field-btn active" data-field-filter="all" role="tab" aria-selected="true" onclick="switchField('all')">All<span class="field-count">(47)</span></button><button class="field-btn" data-field-filter="ai" role="tab" aria-selected="false" onclick="switchField('ai')">AI<span class="field-count">(35)</span></button><button class="field-btn" data-field-filter="quantum" role="tab" aria-selected="false" onclick="switchField('quantum')">Quantum<span class="field-count">(5)</span></button><button class="field-btn" data-field-filter="robotics" role="tab" aria-selected="false" onclick="switchField('robotics')">Robotics<span class="field-count">(12)</span></button></div><div class="tab-bar"><button class="tab-btn active" data-tab="all" onclick="switchTab('all')">All<span class="tab-count">(47)</span></button><button class="tab-btn" data-tab="peer" onclick="switchTab('peer')">Peer<span class="tab-count">(4)</span></button><button class="tab-btn" data-tab="r1" onclick="switchTab('r1')">R1<span class="tab-count">(27)</span></button><button class="tab-btn tab-empty" data-tab="hpc" onclick="switchTab('hpc')">HPC<span class="tab-count">(0)</span></button><button class="tab-btn" data-tab="lab" onclick="switchTab('lab')">Labs<span class="tab-count">(6)</span></button><button class="tab-btn" data-tab="global" onclick="switchTab('global')">Global<span class="tab-count">(10)</span></button></div><div class="article-list"><div class="article-row" data-category="global" data-title="Chula Hosts “Solidarity &quot;AI&quot;—International Conference on AI - Chulalongkorn University" data-university="Chulalongkorn University" data-summary="Chulalongkorn University hosted the international conference &quot;Solidarity AI: AI From the Global Roots of Solidarity&quot; from November 12-15, 2026, organized with multiple international partners including" data-topics="" data-themes="AI Ethics &amp; Fairness|General / Other" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.chula.ac.th/en/news/438170/" target="_blank" onclick="event.stopPropagation()">Chula Hosts “Solidarity "AI"—International Conference on AI - Chulalongkorn University</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Chulalongkorn University</span><span class="date-label">Dec 21</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">Chulalongkorn University hosted the international conference "Solidarity AI: AI From the Global Roots of Solidarity" from November 12-15, 2026, organized with multiple international partners including PCC Global, The New School, and the Asian Universities Alliance. The event brought together global...</div><div class="detail-meta">Published: December 21, 2026 &middot; Crawled: December 21, 2026</div><div class="detail-link"><a href="https://www.chula.ac.th/en/news/438170/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="Chula Students Win First Runner-Up at AI FOR ALL Hackathon - Chulalongkorn University" data-university="Chulalongkorn University" data-summary="Veterinary students from Chulalongkorn University won First Runner-Up at the AI FOR ALL Hackathon 2026 with KasetHub, a prototype AI assistant on LINE that helps farmers coordinate and book rice harve" data-topics="" data-themes="Agriculture &amp; Food" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.chula.ac.th/en/news/438349/" target="_blank" onclick="event.stopPropagation()">Chula Students Win First Runner-Up at AI FOR ALL Hackathon - Chulalongkorn University</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Chulalongkorn University</span><span class="date-label">Dec 21</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">Veterinary students from Chulalongkorn University won First Runner-Up at the AI FOR ALL Hackathon 2026 with KasetHub, a prototype AI assistant on LINE that helps farmers coordinate and book rice harvester services.</div><div class="detail-meta">Published: December 21, 2026 &middot; Crawled: December 21, 2026</div><div class="detail-link"><a href="https://www.chula.ac.th/en/news/438349/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="Two is Better Than One – Even for AIs: KAIST Discovers Next-Generation Quantum Materials Through Collaboration Between Imperfect AI Models" data-university="KAIST" data-summary="KAIST researchers, with collaborators from Renmin University of China and Microsoft Research, combined two AI models—each with different individual limitations—and validated their outputs with physics" data-topics="" data-themes="Materials &amp; Chemistry|Physics &amp; Astronomy|Partnerships &amp; Industry" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=71690" target="_blank" onclick="event.stopPropagation()">Two is Better Than One – Even for AIs: KAIST Discovers Next-Generation Quantum Materials Through Collaboration Between Imperfect AI Models</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">KAIST</span><span class="date-label">Dec 21</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">KAIST researchers, with collaborators from Renmin University of China and Microsoft Research, combined two AI models—each with different individual limitations—and validated their outputs with physics-based calculations to identify eight promising altermagnetic material candidates. Altermagnets...</div><div class="detail-meta">Published: December 21, 2026 &middot; Crawled: December 21, 2026</div><div class="detail-link"><a href="https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=71690" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Study shows AI accurately flags patient PTSD risk by asking one question" data-university="University of Cincinnati-Main Campus" data-summary="A Medscape report features a UC neuroscience expert discussing an AI tool that flags patients at risk for PTSD based on their response to a single emergency department intake question. The commentary " data-topics="" data-themes="Biomedical AI" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.uc.edu/news/articles/2026/12/study-shows-ai-accurately-flags-patient-ptsd-risk-by-asking-one-question.html" target="_blank" onclick="event.stopPropagation()">Study shows AI accurately flags patient PTSD risk by asking one question</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Cincinnati-Main Campus</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A Medscape report features a UC neuroscience expert discussing an AI tool that flags patients at risk for PTSD based on their response to a single emergency department intake question. The commentary focuses on the clinical need and biological mechanisms of trauma response rather than the AI method...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.uc.edu/news/articles/2026/12/study-shows-ai-accurately-flags-patient-ptsd-risk-by-asking-one-question.html" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Could better medical imaging be closer than we think? Yes—if we can trust AI’s pictures" data-university="University of Maryland-Baltimore County" data-summary="A UMBC statistician co-developed a new statistical tool to verify whether AI-generated synthetic medical images are accurate enough to substitute for real patient data in clinical trials, potentially " data-topics="" data-themes="Biomedical AI" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://umbc.edu/stories/better-medical-imaging-synthetic-data/" target="_blank" onclick="event.stopPropagation()">Could better medical imaging be closer than we think? Yes—if we can trust AI’s pictures</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Maryland-Baltimore County</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A UMBC statistician co-developed a new statistical tool to verify whether AI-generated synthetic medical images are accurate enough to substitute for real patient data in clinical trials, potentially speeding FDA approval of new imaging devices. The study, published in PNAS, involved researchers...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://umbc.edu/stories/better-medical-imaging-synthetic-data/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="Le CoALA Lab : concevoir une IA qui renforce les capacités humaines" data-university="EPFL" data-summary="EPFL&#x27;s Center LEARN has welcomed the CoALA Lab, led by Professor Ken Holstein (originally from Carnegie Mellon University), which studies how AI can augment rather than replace human teaching and lear" data-topics="" data-themes="AI in Education" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://actu.epfl.ch/news/le-coala-lab-concevoir-une-ia-qui-renforce-les-cap/" target="_blank" onclick="event.stopPropagation()">Le CoALA Lab : concevoir une IA qui renforce les capacités humaines</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">EPFL</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">EPFL's Center LEARN has welcomed the CoALA Lab, led by Professor Ken Holstein (originally from Carnegie Mellon University), which studies how AI can augment rather than replace human teaching and learning capacities. The lab's interdisciplinary work spans human-AI collaboration design,...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://actu.epfl.ch/news/le-coala-lab-concevoir-une-ia-qui-renforce-les-cap/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="CoALA Lab: Designing AI to complement human abilities" data-university="EPFL" data-summary="EPFL&#x27;s Center LEARN has welcomed the CoALA Lab, led by Professor Ken Holstein (originally from Carnegie Mellon University), which studies how AI can complement rather than replace human teaching and l" data-topics="" data-themes="AI in Education" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://actu.epfl.ch/news/coala-lab-designing-ai-to-complement-human-abiliti/" target="_blank" onclick="event.stopPropagation()">CoALA Lab: Designing AI to complement human abilities</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">EPFL</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">EPFL's Center LEARN has welcomed the CoALA Lab, led by Professor Ken Holstein (originally from Carnegie Mellon University), which studies how AI can complement rather than replace human teaching and learning capacities. The lab's interdisciplinary work spans human-AI collaboration design,...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://actu.epfl.ch/news/coala-lab-designing-ai-to-complement-human-abiliti/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Georgetown Alumna, AI Policy Researcher Sophia Lu Named 2027 Marshall Scholar - Georgetown University" data-university="Georgetown University" data-summary="Georgetown alumna Sophia Lu, currently an AI policy resident at RAND&#x27;s Center on AI, Security and Technology, has been named a 2027 Marshall Scholar. Her work focuses on governance mechanisms to reduc" data-topics="" data-themes="Frontier AI &amp; Superintelligence|Policy &amp; Governance" data-field="ai" data-frontier="1" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.georgetown.edu/news/2027-marshall-scholarship-sophia-lu/" target="_blank" onclick="event.stopPropagation()">Georgetown Alumna, AI Policy Researcher Sophia Lu Named 2027 Marshall Scholar - Georgetown University</a><span class="field-badges"><span class="frontier-badge" title="Frontier AI &amp; superintelligence">Frontier</span><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Georgetown University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Georgetown alumna Sophia Lu, currently an AI policy resident at RAND's Center on AI, Security and Technology, has been named a 2027 Marshall Scholar. Her work focuses on governance mechanisms to reduce catastrophic risks from advanced AI, and she plans further study on AI's relationship to human...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.georgetown.edu/news/2027-marshall-scholarship-sophia-lu/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="UW’s Zander Receives Grant for Project on Westward Expansion History" data-university="University of Wyoming" data-summary="University of Wyoming historian Cecily Zander received NEH funding to build a platform mapping U.S. westward expansion, using AI word-embedding methods to analyze presidential papers from Washington t" data-topics="" data-themes="NLP &amp; LLMs" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.uwyo.edu/news/2026/12/uws-zander-receives-grant-for-project-on-westward-expansion-history.html" target="_blank" onclick="event.stopPropagation()">UW’s Zander Receives Grant for Project on Westward Expansion History</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Wyoming</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">University of Wyoming historian Cecily Zander received NEH funding to build a platform mapping U.S. westward expansion, using AI word-embedding methods to analyze presidential papers from Washington to Theodore Roosevelt. The project will also use the computational analysis to evaluate Frederick...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.uwyo.edu/news/2026/12/uws-zander-receives-grant-for-project-on-westward-expansion-history.html" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Georgetown Releases New Principles Inspired by Jesuit Values To Help Navigate Artificial Intelligence - Georgetown University" data-university="Georgetown University" data-summary="Georgetown University&#x27;s Faculty Senate endorsed a new set of AI guiding principles rooted in Jesuit educational values, shaping the university&#x27;s approach to AI in teaching, research, and other activit" data-topics="" data-themes="Policy &amp; Governance|AI Ethics &amp; Fairness" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.georgetown.edu/news/georgetown-releases-new-principles-inspired-by-jesuit-values-to-help-navigate-artificial-intelligence/" target="_blank" onclick="event.stopPropagation()">Georgetown Releases New Principles Inspired by Jesuit Values To Help Navigate Artificial Intelligence - Georgetown University</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Georgetown University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Georgetown University's Faculty Senate endorsed a new set of AI guiding principles rooted in Jesuit educational values, shaping the university's approach to AI in teaching, research, and other activities. The six principles address human dignity, personal integrity, and the common good in response...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.georgetown.edu/news/georgetown-releases-new-principles-inspired-by-jesuit-values-to-help-navigate-artificial-intelligence/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="ICLR paper: &quot;Layer-wise Adaptive Gradient Compression with Generalized Error Estimation&quot; - Department of Informatics" data-university="University of Oslo" data-summary="Researchers (including from University of Oslo) presented an ICLR paper proposing GenComp, a generalized layer-wise adaptive gradient compression method for large-scale data-parallel neural network tr" data-topics="" data-themes="HPC &amp; AI Systems" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.mn.uio.no/ifi/english/research/groups/dsb/news/adrian.html" target="_blank" onclick="event.stopPropagation()">ICLR paper: "Layer-wise Adaptive Gradient Compression with Generalized Error Estimation" - Department of Informatics</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Oslo</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">Researchers (including from University of Oslo) presented an ICLR paper proposing GenComp, a generalized layer-wise adaptive gradient compression method for large-scale data-parallel neural network training. By varying where and how compression error is measured, the method achieves higher...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.mn.uio.no/ifi/english/research/groups/dsb/news/adrian.html" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="A diamond quantum sensor takes on the brain’s faint magnetic fields | Science Tokyo" data-university="Institute of Science Tokyo" data-summary="Science Tokyo researchers developed a diamond nitrogen-vacancy (NV) center quantum sensor that reduces laser-induced heating by reflecting light repeatedly inside the diamond, allowing the sensor to b" data-topics="" data-themes="Quantum Sensing &amp; Metrology" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.isct.ac.jp/en/news/bkc933reb42s" target="_blank" onclick="event.stopPropagation()">A diamond quantum sensor takes on the brain’s faint magnetic fields | Science Tokyo</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">Institute of Science Tokyo</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">Science Tokyo researchers developed a diamond nitrogen-vacancy (NV) center quantum sensor that reduces laser-induced heating by reflecting light repeatedly inside the diamond, allowing the sensor to be placed much closer (2 mm) to a target. This advance aims to make it feasible to detect the...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.isct.ac.jp/en/news/bkc933reb42s" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Stony Brook University Partners with OpenAI to Understand How People and AI Work Together - SBU News" data-university="Stony Brook University" data-summary="Stony Brook University has partnered with OpenAI to study how human-AI collaboration affects the originality and quality of creative ideas, led by researchers at the AI Innovation Institute. OpenAI co" data-topics="" data-themes="Partnerships &amp; Industry|AI in Education" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.stonybrook.edu/newsroom/press-release/general/stony-brook-university-partners-with-openai-to-understand-how-people-and-ai-work-together/" target="_blank" onclick="event.stopPropagation()">Stony Brook University Partners with OpenAI to Understand How People and AI Work Together - SBU News</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Stony Brook University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Stony Brook University has partnered with OpenAI to study how human-AI collaboration affects the originality and quality of creative ideas, led by researchers at the AI Innovation Institute. OpenAI contributed research expertise and compute credits, with the findings intended to inform AI's role in...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.stonybrook.edu/newsroom/press-release/general/stony-brook-university-partners-with-openai-to-understand-how-people-and-ai-work-together/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Most-Read Stories of 2026" data-university="Stanford University" data-summary="Stanford HAI recaps its most-read 2026 stories, including a study finding racial bias in AI hiring screeners, takeaways from the 2026 AI Index report, and a tour of how AI is accelerating scientific d" data-topics="" data-themes="AI Ethics &amp; Fairness|General / Other|NLP &amp; LLMs" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://hai.stanford.edu/news/most-read-stories-of-2026" target="_blank" onclick="event.stopPropagation()">Most-Read Stories of 2026</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Stanford University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Stanford HAI recaps its most-read 2026 stories, including a study finding racial bias in AI hiring screeners, takeaways from the 2026 AI Index report, and a tour of how AI is accelerating scientific discovery across Stanford labs. The roundup also touches on the limits of chatbot companionship.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 18, 2026</div><div class="detail-link"><a href="https://hai.stanford.edu/news/most-read-stories-of-2026" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Pairing Traditional Tools With Artificial Intelligence to Build AI-Ready Accountants | UToledo News" data-university="University of Toledo" data-summary="A UToledo accounting course has students master traditional analytics tools (Excel, Alteryx, Tableau) before introducing AI, teaching them to write prompts, verify AI output, and apply professional ju" data-topics="" data-themes="AI in Education" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.utoledo.edu/index.php/12_18_2026/pairing-traditional-tools-with-artificial-intelligence-to-build-ai-ready-accountants" target="_blank" onclick="event.stopPropagation()">Pairing Traditional Tools With Artificial Intelligence to Build AI-Ready Accountants | UToledo News</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Toledo</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A UToledo accounting course has students master traditional analytics tools (Excel, Alteryx, Tableau) before introducing AI, teaching them to write prompts, verify AI output, and apply professional judgment. The piece frames this as part of a broader campus effort to customize AI instruction across...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 18, 2026</div><div class="detail-link"><a href="https://news.utoledo.edu/index.php/12_18_2026/pairing-traditional-tools-with-artificial-intelligence-to-build-ai-ready-accountants" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="UNSW projects boosted by Australian Research Council grants" data-university="University of New South Wales" data-summary="UNSW received over $9.75 million in ARC Linkage Project grants across 18 research projects, two of which involve AI: a program to treat stress in first responders and an AI-driven platform for geotech" data-topics="" data-themes="Funding &amp; Awards|Partnerships &amp; Industry|General / Other" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.unsw.edu.au/newsroom/news/2026/12/unsw-projects-boosted-by-australian-research-council-grants" target="_blank" onclick="event.stopPropagation()">UNSW projects boosted by Australian Research Council grants</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of New South Wales</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">UNSW received over $9.75 million in ARC Linkage Project grants across 18 research projects, two of which involve AI: a program to treat stress in first responders and an AI-driven platform for geotechnical assessment in underground mining.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 18, 2026</div><div class="detail-link"><a href="https://www.unsw.edu.au/newsroom/news/2026/12/unsw-projects-boosted-by-australian-research-council-grants" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="RWTH and NEURA Robotics Launch Strategic Research Partnership in Physical AI | RWTH Aachen University | EN" data-university="RWTH Aachen University" data-summary="RWTH Aachen University and NEURA Robotics launched a Physical AI Lab research partnership to develop robots capable of autonomously performing complex, long-term real-world tasks. The collaboration fo" data-topics="" data-themes="Embodied AI &amp; Robot Learning|Partnerships &amp; Industry" data-field="ai robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.rwth-aachen.de/go/id/bsukkf?lidx=1" target="_blank" onclick="event.stopPropagation()">RWTH and NEURA Robotics Launch Strategic Research Partnership in Physical AI | RWTH Aachen University | EN</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">RWTH Aachen University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">RWTH Aachen University and NEURA Robotics launched a Physical AI Lab research partnership to develop robots capable of autonomously performing complex, long-term real-world tasks. The collaboration focuses on foundation models that let robots perceive, remember, and act on their environment.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.rwth-aachen.de/go/id/bsukkf?lidx=1" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="lab" data-title="Army researchers pioneer design for future energy-efficient AI chips on the battlefield" data-university="DEVCOM Army Research Laboratory" data-summary="Army Research Laboratory researchers, collaborating with the University of Maryland and Sandia National Laboratories, designed and fabricated electrochemical random-access memory (ECRAM) devices for e" data-topics="" data-themes="HPC &amp; AI Systems|Materials &amp; Chemistry" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-lab"></span><a class="headline-link" href="https://www.army.mil/article/297594/army_researchers_pioneer_design_for_future_energy_efficient_ai_chips_on_the_battlefield" target="_blank" onclick="event.stopPropagation()">Army researchers pioneer design for future energy-efficient AI chips on the battlefield</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">DEVCOM Army Research Laboratory</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="lab"><div class="summary">Army Research Laboratory researchers, collaborating with the University of Maryland and Sandia National Laboratories, designed and fabricated electrochemical random-access memory (ECRAM) devices for energy-efficient AI computing at the tactical edge. The devices use analog in-memory computing to...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.army.mil/article/297594/army_researchers_pioneer_design_for_future_energy_efficient_ai_chips_on_the_battlefield" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="What Will Happen in AI in 2027? Eight Predictions from Stanford HAI Experts" data-university="Stanford University" data-summary="Stanford HAI scholars offer eight predictions for AI in 2027, covering early-career job market impacts, courts and legal systems, scientific discovery, questions of human agency, and expectations for " data-topics="" data-themes="Frontier AI &amp; Superintelligence|Policy &amp; Governance|AI Safety &amp; Alignment|General / Other" data-field="ai" data-frontier="1" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts" target="_blank" onclick="event.stopPropagation()">What Will Happen in AI in 2027? Eight Predictions from Stanford HAI Experts</a><span class="field-badges"><span class="frontier-badge" title="Frontier AI &amp; superintelligence">Frontier</span><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Stanford University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Stanford HAI scholars offer eight predictions for AI in 2027, covering early-career job market impacts, courts and legal systems, scientific discovery, questions of human agency, and expectations for increased regulation, governance, and more nuanced safety debates around agents and open models.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="UGA awarded $1M+ NSF grant to study traumatic brain injury" data-university="University of Georgia" data-summary="University of Georgia researchers received a $1.125 million NSF grant to study how brain cortical folding patterns relate to traumatic brain injury outcomes, using machine learning and computational &#x27;" data-topics="" data-themes="Biomedical AI|Neuroscience &amp; BCI|Funding &amp; Awards" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.uga.edu/traumatic-brain-injury-research/" target="_blank" onclick="event.stopPropagation()">UGA awarded $1M+ NSF grant to study traumatic brain injury</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Georgia</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">University of Georgia researchers received a $1.125 million NSF grant to study how brain cortical folding patterns relate to traumatic brain injury outcomes, using machine learning and computational 'digital brain twin' models that combine biomechanics, neuroscience, and neuroimaging data.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.uga.edu/traumatic-brain-injury-research/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="AI Shopping, Self-Driving Pickups and More: 2027 Retail Trends to Watch" data-university="Syracuse University" data-summary="A Syracuse University retail expert predicts 2027 trends including &#x27;agentic commerce,&#x27; where consumers shop directly through AI chatbots like ChatGPT, Claude, and Gemini, and the rise of self-driving " data-topics="" data-themes="NLP &amp; LLMs|Autonomous Vehicles|Workforce &amp; Training" data-field="ai robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.syr.edu/2026/12/18/ai-shopping-self-driving-pickups-and-more-2027-retail-trends-to-watch/" target="_blank" onclick="event.stopPropagation()">AI Shopping, Self-Driving Pickups and More: 2027 Retail Trends to Watch</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Syracuse University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A Syracuse University retail expert predicts 2027 trends including 'agentic commerce,' where consumers shop directly through AI chatbots like ChatGPT, Claude, and Gemini, and the rise of self-driving cars used as autonomous retail delivery/pickup vehicles.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.syr.edu/2026/12/18/ai-shopping-self-driving-pickups-and-more-2027-retail-trends-to-watch/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Carnegie Mellon-Led Team To Compete in DARPA Surgical Competition" data-university="Carnegie Mellon University" data-summary="A Carnegie Mellon-led team, Altus Dexterity, is one of 10 selected for the DARPA Surgical Competition to build robotic systems capable of autonomous surgery in settings lacking trained surgeons. The t" data-topics="" data-themes="Medical &amp; Assistive Robotics|Embodied AI &amp; Robot Learning" data-field="ai robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.cs.cmu.edu/news/2026/darpa-surgical-competition" target="_blank" onclick="event.stopPropagation()">Carnegie Mellon-Led Team To Compete in DARPA Surgical Competition</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Carnegie Mellon University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A Carnegie Mellon-led team, Altus Dexterity, is one of 10 selected for the DARPA Surgical Competition to build robotic systems capable of autonomous surgery in settings lacking trained surgeons. The team, led by robotics expert Nancy Pollard, is developing dexterous robotic hands that learn...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.cs.cmu.edu/news/2026/darpa-surgical-competition" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="lab" data-title="NASA’s Dragonfly Gears Up to Probe Titan, Element by Element" data-university="Johns Hopkins APL" data-summary="Science instruments continue arriving at Johns Hopkins APL for NASA&#x27;s Dragonfly rotorcraft, which will autonomously explore Saturn&#x27;s moon Titan after launching in 2028. The newly integrated DraGNS gam" data-topics="" data-themes="Field, Aerial &amp; Space Robotics" data-field="robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-lab"></span><a class="headline-link" href="https://www.jhuapl.edu/news/news-releases/261218-dragonfly-dragns-delivered" target="_blank" onclick="event.stopPropagation()">NASA’s Dragonfly Gears Up to Probe Titan, Element by Element</a><span class="field-badges"><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Johns Hopkins APL</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="lab"><div class="summary">Science instruments continue arriving at Johns Hopkins APL for NASA's Dragonfly rotorcraft, which will autonomously explore Saturn's moon Titan after launching in 2028. The newly integrated DraGNS gamma-ray and neutron spectrometer will characterize surface composition at each landing site.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.jhuapl.edu/news/news-releases/261218-dragonfly-dragns-delivered" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="lab" data-title="Lidar maps cities in Colorado and Utah in unprecedented detail" data-university="MIT Lincoln Laboratory" data-summary="MIT Lincoln Laboratory publicly released 140 billion points of high-resolution 3D lidar mapping data covering Denver and Salt Lake City, including two machine learning training datasets, as part of th" data-topics="" data-themes="General / Other" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-lab"></span><a class="headline-link" href="https://www.ll.mit.edu/news/lidar-maps-cities-colorado-and-utah-unprecedented-detail" target="_blank" onclick="event.stopPropagation()">Lidar maps cities in Colorado and Utah in unprecedented detail</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">MIT Lincoln Laboratory</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="lab"><div class="summary">MIT Lincoln Laboratory publicly released 140 billion points of high-resolution 3D lidar mapping data covering Denver and Salt Lake City, including two machine learning training datasets, as part of the DOT-funded INSIGHTS project to build infrastructure digital twins.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.ll.mit.edu/news/lidar-maps-cities-colorado-and-utah-unprecedented-detail" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="AI makes it cheaper to go global. Politics makes it harder." data-university="Georgia State University" data-summary="A Georgia State-coauthored research article examines how U.S.-China export controls on AI chips (like Nvidia&#x27;s H200) are splitting the cost of global business in two, arguing companies need new strate" data-topics="" data-themes="Policy &amp; Governance" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.gsu.edu/2026/12/18/ai-makes-it-cheaper-to-go-global-politics-makes-it-harder/" target="_blank" onclick="event.stopPropagation()">AI makes it cheaper to go global. Politics makes it harder.</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Georgia State University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A Georgia State-coauthored research article examines how U.S.-China export controls on AI chips (like Nvidia's H200) are splitting the cost of global business in two, arguing companies need new strategies as AI and geopolitics pull international business in opposite directions.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.gsu.edu/2026/12/18/ai-makes-it-cheaper-to-go-global-politics-makes-it-harder/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Breakthrough Simulation of High-Energy Particle Collisions on a Quantum Computer" data-university="California Institute of Technology" data-summary="Caltech physicists developed a novel quantum computational method that successfully simulates inelastic high-energy particle collisions, using entanglement and quantum teleportation to prepare collisi" data-topics="" data-themes="Quantum Algorithms, Software &amp; Simulation|Quantum Computing Hardware &amp; Error Correction" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.caltech.edu/about/news/breakthrough-simulation-of-high-energy-particle-collisions-on-a-quantum-computer" target="_blank" onclick="event.stopPropagation()">Breakthrough Simulation of High-Energy Particle Collisions on a Quantum Computer</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">California Institute of Technology</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Caltech physicists developed a novel quantum computational method that successfully simulates inelastic high-energy particle collisions, using entanglement and quantum teleportation to prepare collision initial states—a task intractable for classical supercomputers. The results, published in Nature...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.caltech.edu/about/news/breakthrough-simulation-of-high-energy-particle-collisions-on-a-quantum-computer" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Honors College student Mark Thornton reflects on his summer internship" data-university="University of Nevada-Reno" data-summary="University of Nevada, Reno Honors College student Mark Thornton interned with Comstock Inc. through the Emerging Leaders Odyssey Program, helping build an AI strategy roadmap for the company that its " data-topics="" data-themes="Workforce &amp; Training" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.unr.edu/nevada-today/news/2026/honors-college-student-mark-thornton-ai" target="_blank" onclick="event.stopPropagation()">Honors College student Mark Thornton reflects on his summer internship</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Nevada-Reno</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">University of Nevada, Reno Honors College student Mark Thornton interned with Comstock Inc. through the Emerging Leaders Odyssey Program, helping build an AI strategy roadmap for the company that its CEO and executives accepted.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.unr.edu/nevada-today/news/2026/honors-college-student-mark-thornton-ai" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="2027 Grawemeyer Award in Psychology honors work on hidden bias and AI ethics" data-university="University of Louisville" data-summary="Harvard psychologist Mahzarin Banaji won the 2027 University of Louisville Grawemeyer Award in Psychology for her decades of research on implicit bias, including observations that AI systems and large" data-topics="" data-themes="AI Ethics &amp; Fairness" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.louisville.edu/news/2027-grawemeyer-psychology-award-honors-work-on-hidden-bias-and-ai-ethics" target="_blank" onclick="event.stopPropagation()">2027 Grawemeyer Award in Psychology honors work on hidden bias and AI ethics</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Louisville</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Harvard psychologist Mahzarin Banaji won the 2027 University of Louisville Grawemeyer Award in Psychology for her decades of research on implicit bias, including observations that AI systems and large language models reproduce the same hidden cultural biases found in humans.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.louisville.edu/news/2027-grawemeyer-psychology-award-honors-work-on-hidden-bias-and-ai-ethics" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="global" data-title="Aalto researchers receive significant funding from Jane and Aatos Erkko Foundation | Aalto University" data-university="Aalto University" data-summary="Aalto and Tampere University researchers received €1 million from the Jane and Aatos Erkko Foundation for the FLiM project, developing microfluidic devices that use light- or heat-actuated soft artifi" data-topics="" data-themes="Soft &amp; Bio-inspired Robotics" data-field="robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-global"></span><a class="headline-link" href="https://www.aalto.fi/en/news/aalto-researchers-receive-significant-funding-from-jane-and-aatos-erkko-foundation" target="_blank" onclick="event.stopPropagation()">Aalto researchers receive significant funding from Jane and Aatos Erkko Foundation | Aalto University</a><span class="field-badges"><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Aalto University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="global"><div class="summary">Aalto and Tampere University researchers received €1 million from the Jane and Aatos Erkko Foundation for the FLiM project, developing microfluidic devices that use light- or heat-actuated soft artificial muscles, inspired by earthworm motion, to control drug delivery systems.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.aalto.fi/en/news/aalto-researchers-receive-significant-funding-from-jane-and-aatos-erkko-foundation" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="How LA is turning El Niño into a water resource — and more UCLA media" data-university="University of California-Los Angeles" data-summary="A UCLA media roundup covers several stories, including water policy around El Niño stormwater capture, SpaceX wealth effects on LA real estate, and a brief mention of &#x27;Dataland,&#x27; billed as the world&#x27;s" data-topics="" data-themes="Generative AI" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://newsroom.ucla.edu/in-the-news/la-turning-el-nino-into-water-resource-more-ucla-media" target="_blank" onclick="event.stopPropagation()">How LA is turning El Niño into a water resource — and more UCLA media</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of California-Los Angeles</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A UCLA media roundup covers several stories, including water policy around El Niño stormwater capture, SpaceX wealth effects on LA real estate, and a brief mention of 'Dataland,' billed as the world's first AI art museum co-founded by UCLA researcher Refik Anadol.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://newsroom.ucla.edu/in-the-news/la-turning-el-nino-into-water-resource-more-ucla-media" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="peer" data-title="Think, do, learn" data-university="Arizona State University Campus Immersion" data-summary="ASU Polytechnic robotics engineering alumnus Tyler Jiemback now works as an automation engineer at Johnson Controls, crediting the program&#x27;s hands-on, industry-partnered training for his career in imp" data-topics="" data-themes="Industrial &amp; Manufacturing Robotics|Workforce &amp; Training" data-field="robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-peer"></span><a class="headline-link" href="https://news.asu.edu/20261218-science-and-technology-think-do-learn" target="_blank" onclick="event.stopPropagation()">Think, do, learn</a><span class="field-badges"><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Arizona State University Campus Immersion</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="peer"><div class="summary">ASU Polytechnic robotics engineering alumnus Tyler Jiemback now works as an automation engineer at Johnson Controls, crediting the program's hands-on, industry-partnered training for his career in implementing automated systems. The campus maintains partnerships with companies like Boeing,...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.asu.edu/20261218-science-and-technology-think-do-learn" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Tomorrow&#x27;s World Today: UCF Showcases the Future of AI, Healthy Aging at CES 2027" data-university="University of Central Florida" data-summary="UCF will showcase AI and immersive-technology research at CES 2027, including an exhibit where an AI-powered human digital twin joins human panelists on stage to explore trust and authenticity in huma" data-topics="UCF presents two exhibition spaces at CES 2027" data-themes="General / Other" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.ucf.edu/news/tomorrows-world-today-ucf-showcases-the-future-of-ai-healthy-aging-at-ces-2027/" target="_blank" onclick="event.stopPropagation()">Tomorrow's World Today: UCF Showcases the Future of AI, Healthy Aging at CES 2027</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of Central Florida</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">UCF will showcase AI and immersive-technology research at CES 2027, including an exhibit where an AI-powered human digital twin joins human panelists on stage to explore trust and authenticity in human-AI interaction. The presence highlights Central Florida's growth as a tech and AI innovation hub.</div><div class="topics"><span class="topic-pill">UCF presents two exhibition spaces at CES 2027</span></div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.ucf.edu/news/tomorrows-world-today-ucf-showcases-the-future-of-ai-healthy-aging-at-ces-2027/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="What did CWRU researchers uncover in 2026? Get a glimpse of five discoveries | CWRU Newsroom | Case Western Reserve University" data-university="Case Western Reserve University" data-summary="A Case Western Reserve University year-in-review roundup highlights five 2026 research discoveries, including work by engineering professor Gourav Datta&#x27;s team exploring how artificial intelligence ca" data-topics="" data-themes="Biomedical AI" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://case.edu/news/what-did-cwru-researchers-uncover-2026-get-glimpse-five-discoveries" target="_blank" onclick="event.stopPropagation()">What did CWRU researchers uncover in 2026? Get a glimpse of five discoveries | CWRU Newsroom | Case Western Reserve University</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Case Western Reserve University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A Case Western Reserve University year-in-review roundup highlights five 2026 research discoveries, including work by engineering professor Gourav Datta's team exploring how artificial intelligence can make wearable health-monitoring devices smarter at tracking heart rate and physical activity.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://case.edu/news/what-did-cwru-researchers-uncover-2026-get-glimpse-five-discoveries" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Niner Central earns recognition for human-centered AI strategy - Inside UNC Charlotte" data-university="University of North Carolina at Charlotte" data-summary="UNC Charlotte&#x27;s Niner Central student services center received an honorable mention in the 2026 Talkdesk CX Innovators Awards for its human-centered approach to integrating AI and automation into serv" data-topics="" data-themes="General / Other" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://inside.charlotte.edu/2026/12/18/niner-central-earns-recognition-for-human-centered-ai-strategy/" target="_blank" onclick="event.stopPropagation()">Niner Central earns recognition for human-centered AI strategy - Inside UNC Charlotte</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">University of North Carolina at Charlotte</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">UNC Charlotte's Niner Central student services center received an honorable mention in the 2026 Talkdesk CX Innovators Awards for its human-centered approach to integrating AI and automation into service delivery across 211,000 annual requests. Director Kimberly Laney discussed the strategy at the...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://inside.charlotte.edu/2026/12/18/niner-central-earns-recognition-for-human-centered-ai-strategy/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="peer" data-title="Student gives &#x27;forgotten&#x27; lab robots a second life" data-university="Arizona State University Campus Immersion" data-summary="ASU doctoral student Taha Saheen is restoring a collection of abandoned lab robots—including humanoid NAO units, a Husky rover, and a Kinova Movo mobile manipulator—worth roughly $200,000, which had f" data-topics="" data-themes="Robotics (general)|Human-Robot Interaction" data-field="robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-peer"></span><a class="headline-link" href="https://news.asu.edu/20261218-science-and-technology-student-gives-forgotten-lab-robots-second-life" target="_blank" onclick="event.stopPropagation()">Student gives 'forgotten' lab robots a second life</a><span class="field-badges"><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Arizona State University Campus Immersion</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="peer"><div class="summary">ASU doctoral student Taha Saheen is restoring a collection of abandoned lab robots—including humanoid NAO units, a Husky rover, and a Kinova Movo mobile manipulator—worth roughly $200,000, which had fallen into disuse after projects ended and institutional knowledge was lost. Saheen, who studies...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.asu.edu/20261218-science-and-technology-student-gives-forgotten-lab-robots-second-life" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Concerto Biosciences is tapping into the power of microbial communities" data-university="Massachusetts Institute of Technology" data-summary="MIT-founded startup Concerto Biosciences uses a device to generate large-scale datasets of microbial interactions, then trains machine-learning models on that data to predict how untested microbial co" data-topics="" data-themes="Biomedical AI" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218" target="_blank" onclick="event.stopPropagation()">Concerto Biosciences is tapping into the power of microbial communities</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Massachusetts Institute of Technology</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">MIT-founded startup Concerto Biosciences uses a device to generate large-scale datasets of microbial interactions, then trains machine-learning models on that data to predict how untested microbial combinations will perform. The approach aims to produce more reliable microbe-based products such as...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="George Mason brings its vision for innovation to the global stage at CES 2027" data-university="George Mason University" data-summary="George Mason University will attend CES 2027 in Las Vegas for the second year, showcasing its research and industry partnerships, including a panel where the president will discuss building an AI-read" data-topics="Focus on preparing an AI-ready workforce" data-themes="Workforce &amp; Training" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://www.gmu.edu/news/2026-12/george-mason-brings-its-vision-innovation-global-stage-ces-2027" target="_blank" onclick="event.stopPropagation()">George Mason brings its vision for innovation to the global stage at CES 2027</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">George Mason University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">George Mason University will attend CES 2027 in Las Vegas for the second year, showcasing its research and industry partnerships, including a panel where the president will discuss building an AI-ready workforce.</div><div class="topics"><span class="topic-pill">Focus on preparing an AI-ready workforce</span></div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.gmu.edu/news/2026-12/george-mason-brings-its-vision-innovation-global-stage-ces-2027" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Making their mark: Diego Wenck doesn’t stop researching" data-university="Missouri University of Science and Technology" data-summary="Profile of Missouri S&amp;T undergraduate Diego Wenck, whose research spans unmanned aerial manipulators and robotics for civil infrastructure inspection, alongside other engineering research activities." data-topics="" data-themes="Field, Aerial &amp; Space Robotics" data-field="robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.mst.edu/featured/making-their-mark-diego-wenck-doesnt-stop-researching/" target="_blank" onclick="event.stopPropagation()">Making their mark: Diego Wenck doesn’t stop researching</a><span class="field-badges"><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Missouri University of Science and Technology</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Profile of Missouri S&T undergraduate Diego Wenck, whose research spans unmanned aerial manipulators and robotics for civil infrastructure inspection, alongside other engineering research activities.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.mst.edu/featured/making-their-mark-diego-wenck-doesnt-stop-researching/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="lab" data-title="NIAC 2026 Phase 2" data-university="NASA Glenn Research Center" data-summary="NASA&#x27;s NIAC program awarded Phase II funding (up to $750,000 each over two years) to 11 advanced aerospace concepts, including hopping robots proposed to explore one of Saturn&#x27;s moons." data-topics="" data-themes="Field, Aerial &amp; Space Robotics|Funding &amp; Awards" data-field="robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-lab"></span><a class="headline-link" href="https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/" target="_blank" onclick="event.stopPropagation()">NIAC 2026 Phase 2</a><span class="field-badges"><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">NASA Glenn Research Center</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="lab"><div class="summary">NASA's NIAC program awarded Phase II funding (up to $750,000 each over two years) to 11 advanced aerospace concepts, including hopping robots proposed to explore one of Saturn's moons.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="peer" data-title="Business careers built for a changing workplace" data-university="Arizona State University Campus Immersion" data-summary="ASU Thrive piece on how AI and automation are reshaping the workplace, citing McKinsey and PwC projections on AI&#x27;s effect on job tasks and growth in business/financial roles, and promoting ASU&#x27;s AI-in" data-topics="" data-themes="Workforce &amp; Training" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-peer"></span><a class="headline-link" href="https://news.asu.edu/20261218-business-and-entrepreneurship-business-careers-built-changing-workplace" target="_blank" onclick="event.stopPropagation()">Business careers built for a changing workplace</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Arizona State University Campus Immersion</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="peer"><div class="summary">ASU Thrive piece on how AI and automation are reshaping the workplace, citing McKinsey and PwC projections on AI's effect on job tasks and growth in business/financial roles, and promoting ASU's AI-in-business degree programs.</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.asu.edu/20261218-business-and-entrepreneurship-business-careers-built-changing-workplace" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="lab" data-title="NASA Takes Quantum Communications to Skies - NASA" data-university="NASA Glenn Research Center" data-summary="NASA researchers at Glenn Research Center successfully transmitted individual photons between an aircraft and a ground station, a first for U.S. researchers advancing toward nationwide quantum communi" data-topics="" data-themes="Quantum Networking &amp; Communication" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-lab"></span><a class="headline-link" href="https://www.nasa.gov/aeronautics/quantum-communications-first/" target="_blank" onclick="event.stopPropagation()">NASA Takes Quantum Communications to Skies - NASA</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">NASA Glenn Research Center</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="lab"><div class="summary">NASA researchers at Glenn Research Center successfully transmitted individual photons between an aircraft and a ground station, a first for U.S. researchers advancing toward nationwide quantum communication networks. The test, part of NASA's Quantum Aerospace Communications (QUARC) program, aims to...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.nasa.gov/aeronautics/quantum-communications-first/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Quantum magnetic sensor enables navigation in GPS-denied environments" data-university="Massachusetts Institute of Technology" data-summary="MIT Lincoln Laboratory, working with the Defense Innovation Unit and Frequency Electronics Inc., developed a first-of-its-kind vector magnetic navigation system using a quantum diamond sensor for GPS-" data-topics="" data-themes="Quantum Sensing &amp; Metrology" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218" target="_blank" onclick="event.stopPropagation()">Quantum magnetic sensor enables navigation in GPS-denied environments</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">Massachusetts Institute of Technology</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">MIT Lincoln Laboratory, working with the Defense Innovation Unit and Frequency Electronics Inc., developed a first-of-its-kind vector magnetic navigation system using a quantum diamond sensor for GPS-denied environments. The technology is now being integrated onto an aerial platform for field...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="lab" data-title="Space Technology Early Stage Innovations Smallsat Technology Partnerships Released - NASA" data-university="NASA Glenn Research Center" data-summary="NASA released a solicitation for early-stage SmallSat Technology Partnerships research grants, seeking proposals exclusively on distributed autonomous fault detection, isolation, and recovery for smal" data-topics="Targets cislunar space and beyond operations" data-themes="Field, Aerial &amp; Space Robotics|Funding &amp; Awards" data-field="robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-lab"></span><a class="headline-link" href="https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/" target="_blank" onclick="event.stopPropagation()">Space Technology Early Stage Innovations Smallsat Technology Partnerships Released - NASA</a><span class="field-badges"><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">NASA Glenn Research Center</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="lab"><div class="summary">NASA released a solicitation for early-stage SmallSat Technology Partnerships research grants, seeking proposals exclusively on distributed autonomous fault detection, isolation, and recovery for small spacecraft swarms operating in cislunar space. Only U.S. institutions of higher education are...</div><div class="topics"><span class="topic-pill">Targets cislunar space and beyond operations</span></div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="peer" data-title="Keeping future factories in sync" data-university="Arizona State University Campus Immersion" data-summary="ASU and Clemson researchers are developing FACTORY-AI, a system for factory wireless networks to prioritize computing and communication resources for time-critical tasks, improving safety and resilien" data-topics="" data-themes="Industrial &amp; Manufacturing Robotics|HPC &amp; AI Systems" data-field="ai robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-peer"></span><a class="headline-link" href="https://news.asu.edu/20261218-science-and-technology-keeping-future-factories-sync" target="_blank" onclick="event.stopPropagation()">Keeping future factories in sync</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Arizona State University Campus Immersion</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="peer"><div class="summary">ASU and Clemson researchers are developing FACTORY-AI, a system for factory wireless networks to prioritize computing and communication resources for time-critical tasks, improving safety and resilience where workers and robots share production lines. The project is funded through NSF's $110...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.asu.edu/20261218-science-and-technology-keeping-future-factories-sync" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="SBU Hosts Munich Quantum Valley, Explores Research Partnerships" data-university="Stony Brook University" data-summary="Stony Brook University hosted a delegation from Germany&#x27;s Munich Quantum Valley initiative to discuss international quantum research partnerships, centered on Stony Brook&#x27;s planned $300 million Quantu" data-topics="" data-themes="Quantum (general)|Partnerships &amp; Industry|Funding &amp; Awards" data-field="quantum" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.stonybrook.edu/university/stony-brook-hosts-munich-quantum-valley-to-explore-international-research-partnerships/" target="_blank" onclick="event.stopPropagation()">SBU Hosts Munich Quantum Valley, Explores Research Partnerships</a><span class="field-badges"><span class="field-badge field-badge-quantum">Quantum</span></span><span class="univ-label">Stony Brook University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Stony Brook University hosted a delegation from Germany's Munich Quantum Valley initiative to discuss international quantum research partnerships, centered on Stony Brook's planned $300 million Quantum Research and Innovation Hub. Discussions covered collaboration opportunities in research,...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.stonybrook.edu/university/stony-brook-hosts-munich-quantum-valley-to-explore-international-research-partnerships/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Nature: SBU Researchers Helping Robots Think on Their Feet" data-university="Stony Brook University" data-summary="Stony Brook University researchers were featured in Nature for advancing embodied AI to build robots that can operate in hazardous, hard-to-reach environments. Examples include crab-inspired robots fo" data-topics="" data-themes="Embodied AI &amp; Robot Learning|Field, Aerial &amp; Space Robotics" data-field="ai robotics" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.stonybrook.edu/university/nature-highlights-stony-brook-researchers-using-ai-to-help-robots-think-on-their-feet/" target="_blank" onclick="event.stopPropagation()">Nature: SBU Researchers Helping Robots Think on Their Feet</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span><span class="field-badge field-badge-robotics">Robotics</span></span><span class="univ-label">Stony Brook University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">Stony Brook University researchers were featured in Nature for advancing embodied AI to build robots that can operate in hazardous, hard-to-reach environments. Examples include crab-inspired robots for clearing unexploded ordnance in coastal shallows and vision systems enabling robots to navigate...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.stonybrook.edu/university/nature-highlights-stony-brook-researchers-using-ai-to-help-robots-think-on-their-feet/" target="_blank">Read full article &rarr;</a></div></div><div class="article-row" data-category="r1" data-title="Beyond the Algorithm: Why Universities Must Shape Future of AI" data-university="Stony Brook University" data-summary="A Stony Brook writing and rhetoric professor argues in a podcast interview that universities must actively shape how AI is used in education rather than letting generative AI tools erode students&#x27; cri" data-topics="" data-themes="AI in Education|AI Ethics &amp; Fairness" data-field="ai" onclick="toggleDetail(this)"><span class="cat-dot dot-r1"></span><a class="headline-link" href="https://news.stonybrook.edu/university/beyond-the-algorithm-why-universities-must-shape-the-future-of-ai/" target="_blank" onclick="event.stopPropagation()">Beyond the Algorithm: Why Universities Must Shape Future of AI</a><span class="field-badges"><span class="field-badge field-badge-ai">AI</span></span><span class="univ-label">Stony Brook University</span><span class="date-label">Dec 18</span><span class="chevron">&#9654;</span></div><div class="article-detail" data-category="r1"><div class="summary">A Stony Brook writing and rhetoric professor argues in a podcast interview that universities must actively shape how AI is used in education rather than letting generative AI tools erode students' critical thinking and writing skills. He contrasts generative AI with earlier tools like Wikipedia,...</div><div class="detail-meta">Published: December 18, 2026 &middot; Crawled: December 19, 2026</div><div class="detail-link"><a href="https://news.stonybrook.edu/university/beyond-the-algorithm-why-universities-must-shape-the-future-of-ai/" target="_blank">Read full article &rarr;</a></div></div><button class="show-more-btn" onclick="toggleMore(this)" data-expanded="false" data-show-text="Show 22 more" data-hide-text="Show fewer">Show 22 more</button></div>
+
+
+    <div class="footer">
+        <a href="../index.html">Today</a> &middot;
+        <a href="index.html">Archive</a> &middot;
+        <a href="../analytics.html">Analytics</a> &middot;
+        <a href="../how_it_works.html">How It Works</a> &middot;
+        <a href="https://github.com/tyson-swetnam/webcrawler" target="_blank">GitHub</a>
+        &nbsp;|&nbsp; 379 sources &middot; Updated 03:13 AM
+    </div>
+<script>
+// One view state drives the topic (field) bar, the institution tabs, the
+// inline filter box and the 25-row cap: {field, tab, q}.
+var MAX_VISIBLE = 25;
+var S = { field: 'all', tab: 'all', q: '' };
+
+function _all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+function hasField(el, f) {
+    if (f === 'all') return true;
+    var v = ' ' + (el.getAttribute('data-field') || 'ai') + ' ';
+    return v.indexOf(' ' + f + ' ') !== -1;
+}
+function fieldOk(el) { return hasField(el, S.field); }
+
+// Top News picks for the selected topic; when none match, show every pick
+// rather than an empty tab.
+function topPicksShown() {
+    var picks = _all('.top-article');
+    var matched = picks.filter(fieldOk);
+    return matched.length ? matched : picks;
+}
+
+function recount() {
+    var c = { all: 0 };
+    _all('.article-row').forEach(function(r) {
+        if (!fieldOk(r)) return;
+        c.all++;
+        var k = r.getAttribute('data-category');
+        c[k] = (c[k] || 0) + 1;
+    });
+    c.top = topPicksShown().length;
+    _all('.tab-btn').forEach(function(b) {
+        var t = b.getAttribute('data-tab');
+        var n = c[t] || 0;
+        var span = b.querySelector('.tab-count');
+        if (span) span.textContent = '(' + n + ')';
+        b.classList.toggle('tab-empty', n === 0 && t !== 'all' && t !== 'top');
+    });
+}
+
+function syncDetail(row, state) {
+    // state: 'shown' | 'capped' | 'hidden'
+    var d = row.nextElementSibling;
+    if (!d || !d.classList.contains('article-detail')) return;
+    if (state === 'shown') {
+        d.style.removeProperty('display');
+    } else {
+        d.classList.remove('open');
+        row.classList.remove('expanded');
+        if (state === 'hidden') d.style.display = 'none';
+        else d.style.removeProperty('display');
+    }
+}
+
+function haystack(r) {
+    return ((r.getAttribute('data-title') || '') + ' ' +
+            (r.getAttribute('data-university') || '') + ' ' +
+            (r.getAttribute('data-summary') || '') + ' ' +
+            (r.getAttribute('data-topics') || '')).toLowerCase();
+}
+
+function applyView() {
+    _all('.tab-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === S.tab);
+    });
+    _all('.field-btn').forEach(function(b) {
+        var on = b.getAttribute('data-field-filter') === S.field;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var clearBtn = document.getElementById('clear-search');
+    if (clearBtn) clearBtn.style.display = S.q ? '' : 'none';
+
+    var topSection = document.getElementById('top-news-section');
+    var articleList = document.querySelector('.article-list');
+    var btn = document.querySelector('.show-more-btn');
+
+    // Top News tab (the inline filter always searches the article list)
+    if (S.tab === 'top' && !S.q) {
+        if (topSection) {
+            topSection.classList.add('active');
+            var shown = topPicksShown();
+            _all('.top-article').forEach(function(p) {
+                p.style.display = shown.indexOf(p) !== -1 ? '' : 'none';
+            });
+        }
+        if (articleList) articleList.style.display = 'none';
+        return;
+    }
+    if (topSection) topSection.classList.remove('active');
+    if (articleList) articleList.style.removeProperty('display');
+
+    var rows = _all('.article-row');
+    var matches = rows.filter(function(r) {
+        if (!fieldOk(r)) return false;
+        if (S.q) return haystack(r).indexOf(S.q) !== -1;
+        return S.tab === 'all' || r.getAttribute('data-category') === S.tab;
+    });
+    var capped = !S.q && matches.length > MAX_VISIBLE;
+    var rank = 0;
+    rows.forEach(function(r) {
+        if (matches.indexOf(r) === -1) {
+            r.style.display = 'none';
+            r.classList.remove('tab-hidden');
+            syncDetail(r, 'hidden');
+            return;
+        }
+        if (capped && rank >= MAX_VISIBLE) {
+            r.style.display = 'none';
+            r.classList.add('tab-hidden');
+            syncDetail(r, 'capped');
+        } else {
+            r.style.removeProperty('display');
+            r.classList.remove('tab-hidden');
+            syncDetail(r, 'shown');
+        }
+        rank++;
+    });
+
+    if (btn) {
+        var overflow = matches.length - MAX_VISIBLE;
+        if (capped && overflow > 0) {
+            btn.style.display = '';
+            btn.setAttribute('data-expanded', 'false');
+            btn.setAttribute('data-show-text', 'Show ' + overflow + ' more');
+            btn.setAttribute('data-hide-text', 'Show fewer');
+            btn.textContent = 'Show ' + overflow + ' more';
+        } else {
+            btn.style.display = 'none';
+        }
+    }
+}
+
+function updateHash() {
+    if (!window.history || !history.replaceState) return;
+    try {
+        var base = location.pathname + location.search;
+        history.replaceState(null, '', S.field === 'all' ? base : base + '#field=' + S.field);
+    } catch (e) {}
+}
+
+function switchField(f) {
+    if (!document.querySelector('.field-btn[data-field-filter="' + f + '"]:not([disabled])')) f = 'all';
+    S.field = f;
+    recount();
+    applyView();
+    updateHash();
+}
+function switchTab(cat) {
+    S.tab = cat;
+    applyView();
+}
+function toggleDetail(row) {
+    var detail = row.nextElementSibling;
+    if (detail && detail.classList.contains('article-detail')) {
+        detail.classList.toggle('open');
+        row.classList.toggle('expanded');
+    }
+}
+function toggleMore(btn) {
+    var showing = btn.getAttribute('data-expanded') === 'true';
+    _all('.article-row.tab-hidden').forEach(function(el) {
+        if (showing) {
+            el.style.display = 'none';
+            syncDetail(el, 'capped');
+        } else {
+            el.style.removeProperty('display');
+        }
+    });
+    btn.setAttribute('data-expanded', showing ? 'false' : 'true');
+    btn.textContent = showing ? btn.getAttribute('data-show-text') : btn.getAttribute('data-hide-text');
+}
+
+// ── Client-side article search filter (within the selected topic) ──
+function filterArticles(query) {
+    S.q = (query || '').toLowerCase().trim();
+    applyView();
+}
+function clearSearch() {
+    var input = document.getElementById('article-search');
+    if (input) { input.value = ''; input.focus(); }
+    filterArticles('');
+}
+
+// Initial view: default tab from the server-rendered active button, topic
+// from a shareable "#field=quantum" hash (ignored when that button is absent).
+(function() {
+    var activeBtn = document.querySelector('.tab-btn.active');
+    if (activeBtn) S.tab = activeBtn.getAttribute('data-tab');
+    var m = /(?:^#|&)field=([a-z_]+)/.exec(location.hash || '');
+    var f = m ? m[1] : 'all';
+    S.field = document.querySelector('.field-btn[data-field-filter="' + f + '"]:not([disabled])') ? f : 'all';
+    recount();
+    applyView();
+
+    var input = document.getElementById('article-search');
+    if (!input) return;
+    var timer;
+    input.addEventListener('input', function() {
+        clearTimeout(timer);
+        timer = setTimeout(function() { filterArticles(input.value); }, 150);
+    });
+})();
+</script>
+</body>
+</html>
