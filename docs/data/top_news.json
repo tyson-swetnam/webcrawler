@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-23T03:13:29",
+  "generated_at": "2026-12-23T08:25:39",
   "picks": [
     {
       "rank": 1,
       "article_id": 92276,
-      "editorial_note": "Caltech physicists achieved a genuine scientific first, using entanglement and quantum teleportation to simulate inelastic high-energy particle collisions on a quantum computer \u2014 the highest-scored scientific breakthrough of the week and a concrete step toward quantum advantage in fundamental physics.",
+      "editorial_note": "Caltech physicists achieved the highest-scored scientific result of the week, using entanglement and quantum teleportation on a quantum computer to simulate inelastic high-energy particle collisions \u2014 a genuine breakthrough with implications for both quantum computing and fundamental physics.",
       "impact_category": "Scientific Breakthrough",
       "title": "Breakthrough Simulation of High-Energy Particle Collisions on a Quantum Computer",
       "url": "https://www.caltech.edu/about/news/breakthrough-simulation-of-high-energy-particle-collisions-on-a-quantum-computer",
@@ -17,9 +17,23 @@
     },
     {
       "rank": 2,
-      "article_id": 92409,
-      "editorial_note": "Stony Brook's hosting of Germany's Munich Quantum Valley delegation signals international backing for its planned $300 million quantum facility, a major funding and partnership milestone that could position the university as a global quantum research hub.",
+      "article_id": 93113,
+      "editorial_note": "Georgia Tech's $1 billion AI infrastructure investment with Emory University, alongside a new online AI master's and NSF-funded Nexus initiative, represents one of the largest academic AI funding commitments of the year.",
       "impact_category": "Major Funding",
+      "title": "A Look Back at 2026",
+      "url": "https://news.gatech.edu/features/2026/12/look-back-2026",
+      "university": "Georgia Institute of Technology-Main Campus",
+      "published_date": "2026-12-22",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 3,
+      "article_id": 92409,
+      "editorial_note": "Stony Brook's engagement with Germany's Munich Quantum Valley, tied to its planned $300 million Quantum initiative, signals a major international academic-government quantum research partnership.",
+      "impact_category": "Strategic Partnership",
       "title": "SBU Hosts Munich Quantum Valley, Explores Research Partnerships",
       "url": "https://news.stonybrook.edu/university/stony-brook-hosts-munich-quantum-valley-to-explore-international-research-partnerships/",
       "university": "Stony Brook University",
@@ -30,24 +44,25 @@
       "frontier": false
     },
     {
-      "rank": 3,
-      "article_id": 92370,
-      "editorial_note": "MIT Lincoln Laboratory, with the Defense Innovation Unit, built a first-of-its-kind quantum diamond sensor for navigation without GPS \u2014 a breakthrough with direct defense and resilience applications as GPS spoofing/denial becomes a growing threat.",
+      "rank": 4,
+      "article_id": 93097,
+      "editorial_note": "MIT's launch of its Quantum Systems Laboratory, featuring the first installation of a Google quantum computer at a university, marks a significant expansion of academic quantum computing infrastructure.",
       "impact_category": "Scientific Breakthrough",
-      "title": "Quantum magnetic sensor enables navigation in GPS-denied environments",
-      "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
+      "title": "MIT community in 2026: A year in review",
+      "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
       "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-18",
+      "published_date": "2026-12-22",
       "fields": [
+        "ai",
         "quantum"
       ],
       "frontier": false
     },
     {
-      "rank": 4,
+      "rank": 5,
       "article_id": 92245,
-      "editorial_note": "A CMU-led team's selection for DARPA's Surgical Competition to build autonomous robotic surgery systems is a significant government-academia partnership targeting real-world impact in settings lacking trained surgeons.",
-      "impact_category": "Strategic Partnership",
+      "editorial_note": "A Carnegie Mellon-led team's selection for DARPA's Surgical Competition to build autonomous robotic surgery systems for under-resourced settings could meaningfully expand access to critical medical care.",
+      "impact_category": "Scientific Breakthrough",
       "title": "Carnegie Mellon-Led Team To Compete in DARPA Surgical Competition",
       "url": "https://www.cs.cmu.edu/news/2026/darpa-surgical-competition",
       "university": "Carnegie Mellon University",
@@ -59,23 +74,23 @@
       "frontier": false
     },
     {
-      "rank": 5,
-      "article_id": 92216,
-      "editorial_note": "Army Research Lab's collaboration with the University of Maryland and Sandia National Labs on ECRAM-based energy-efficient AI chips addresses a critical bottleneck \u2014 power-constrained AI inference at the battlefield edge.",
+      "rank": 6,
+      "article_id": 92370,
+      "editorial_note": "MIT Lincoln Laboratory's first-of-its-kind quantum diamond sensor for GPS-denied navigation, developed with the Defense Innovation Unit, demonstrates real-world defense application of quantum sensing technology.",
       "impact_category": "Scientific Breakthrough",
-      "title": "Army researchers pioneer design for future energy-efficient AI chips on the battlefield",
-      "url": "https://www.army.mil/article/297594/army_researchers_pioneer_design_for_future_energy_efficient_ai_chips_on_the_battlefield",
-      "university": "DEVCOM Army Research Laboratory",
+      "title": "Quantum magnetic sensor enables navigation in GPS-denied environments",
+      "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
+      "university": "Massachusetts Institute of Technology",
       "published_date": "2026-12-18",
       "fields": [
-        "ai"
+        "quantum"
       ],
       "frontier": false
     },
     {
-      "rank": 6,
+      "rank": 7,
       "article_id": 92432,
-      "editorial_note": "Stony Brook's new partnership with OpenAI to study human-AI creative collaboration is notable both for the direct academic tie to a leading AI lab and for its focus on understanding AI's effects on human originality.",
+      "editorial_note": "Stony Brook's new research partnership with OpenAI to study human-AI creative collaboration reflects growing direct academic ties with frontier AI labs.",
       "impact_category": "Strategic Partnership",
       "title": "Stony Brook University Partners with OpenAI to Understand How People and AI Work Together - SBU News",
       "url": "https://news.stonybrook.edu/newsroom/press-release/general/stony-brook-university-partners-with-openai-to-understand-how-people-and-ai-work-together/",
@@ -87,24 +102,23 @@
       "frontier": false
     },
     {
-      "rank": 7,
-      "article_id": 92402,
-      "editorial_note": "RWTH Aachen's new Physical AI Lab with NEURA Robotics is a substantial academia-industry partnership aimed at robots that can autonomously perform complex, long-term real-world tasks, a key frontier in embodied AI.",
-      "impact_category": "Strategic Partnership",
-      "title": "RWTH and NEURA Robotics Launch Strategic Research Partnership in Physical AI | RWTH Aachen University | EN",
-      "url": "https://www.rwth-aachen.de/go/id/bsukkf?lidx=1",
-      "university": "RWTH Aachen University",
-      "published_date": "2026-12-18",
+      "rank": 8,
+      "article_id": 92875,
+      "editorial_note": "NASA's roughly $160 million contract award for lunar infrastructure demonstration advances autonomous systems development for Moon Base operations.",
+      "impact_category": "Major Funding",
+      "title": "NASA Awards Contracts to Expand Moon Base Development - NASA",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+      "university": "NASA Glenn Research Center",
+      "published_date": "2026-12-21",
       "fields": [
-        "ai",
         "robotics"
       ],
       "frontier": false
     },
     {
-      "rank": 8,
+      "rank": 9,
       "article_id": 92815,
-      "editorial_note": "Aalto University's EUR 16.5 million award spanning quantum computing and very-low Earth orbit research represents a major infusion of funding into two strategically important and converging technology areas.",
+      "editorial_note": "Aalto University's EUR 16.5 million in funding for quantum computing and low Earth orbit research represents substantial new investment in frontier science programs.",
       "impact_category": "Major Funding",
       "title": "EUR 16.5 million in funding to revolutionise quantum computing and conquer very low Earth orbit | Aalto University",
       "url": "https://www.aalto.fi/en/news/eur-165-million-in-funding-to-revolutionise-quantum-computing-and-conquer-very-low-earth-orbit",
@@ -116,30 +130,16 @@
       "frontier": false
     },
     {
-      "rank": 9,
-      "article_id": 91906,
-      "editorial_note": "NIST's new 'Guardians of Forensic Evidence' initiative, mandated under the White House's AI Action Plan, is a concrete federal policy response to the growing threat of AI-generated deepfakes undermining forensic evidence.",
-      "impact_category": "Policy Impact",
-      "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
-      "url": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
-      "university": "NIST",
-      "published_date": "2026-12-17",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 10,
-      "article_id": 92143,
-      "editorial_note": "The Swiss AI Initiative's Flagship Project Call, offering expanded compute and funding for open, reusable AI models, reflects a national-level policy push to build sovereign, publicly beneficial AI infrastructure.",
-      "impact_category": "Policy Impact",
-      "title": "Swiss AI Initiative \u2013 Flagship Project Call",
-      "url": "https://actu.epfl.ch/news/swiss-ai-initiative-flagship-project-call-2/",
-      "university": "EPFL",
-      "published_date": "2026-12-17",
+      "article_id": 92363,
+      "editorial_note": "NASA Glenn's successful transmission of individual photons between an aircraft and ground station is a first for U.S. researchers advancing toward a nationwide quantum communications network.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "NASA Takes Quantum Communications to Skies - NASA",
+      "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+      "university": "NASA Glenn Research Center",
+      "published_date": "2026-12-18",
       "fields": [
-        "ai"
+        "quantum"
       ],
       "frontier": false
     }
