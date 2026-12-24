@@ -1,24 +1,10 @@
 {
-  "generated_at": "2026-12-23T13:03:24",
+  "generated_at": "2026-12-24T03:13:33",
   "picks": [
     {
       "rank": 1,
-      "article_id": 93113,
-      "editorial_note": "Georgia Tech's $1 billion AI infrastructure investment with Emory, paired with a new NSF-funded Nexus initiative and an online AI master's, is one of the largest single AI capital commitments in this week's academic news.",
-      "impact_category": "Major Funding",
-      "title": "A Look Back at 2026",
-      "url": "https://news.gatech.edu/features/2026/12/look-back-2026",
-      "university": "Georgia Institute of Technology-Main Campus",
-      "published_date": "2026-12-22",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 2,
       "article_id": 92276,
-      "editorial_note": "Caltech physicists' use of entanglement and quantum teleportation to simulate inelastic high-energy particle collisions is a genuine methodological first, opening a path for quantum computers to tackle particle physics problems classical machines can't handle.",
+      "editorial_note": "Caltech physicists used entanglement and quantum teleportation to simulate inelastic high-energy particle collisions on a quantum computer \u2014 a genuine computational physics breakthrough with implications for future particle-physics research as quantum hardware scales.",
       "impact_category": "Scientific Breakthrough",
       "title": "Breakthrough Simulation of High-Energy Particle Collisions on a Quantum Computer",
       "url": "https://www.caltech.edu/about/news/breakthrough-simulation-of-high-energy-particle-collisions-on-a-quantum-computer",
@@ -30,9 +16,23 @@
       "frontier": false
     },
     {
+      "rank": 2,
+      "article_id": 93113,
+      "editorial_note": "Georgia Tech's $1 billion AI infrastructure investment with Emory, alongside a new AI master's and NSF-funded Nexus initiative, represents one of the largest university AI capital commitments of the year.",
+      "impact_category": "Major Funding",
+      "title": "A Look Back at 2026",
+      "url": "https://news.gatech.edu/features/2026/12/look-back-2026",
+      "university": "Georgia Institute of Technology-Main Campus",
+      "published_date": "2026-12-22",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 3,
       "article_id": 92409,
-      "editorial_note": "Stony Brook's talks with Germany's Munich Quantum Valley, anchored by its planned $300 million Quantum Innovation building, signal a major international quantum research partnership taking shape.",
+      "editorial_note": "Stony Brook's hosting of Germany's Munich Quantum Valley delegation, tied to its planned $300 million quantum initiative, signals a significant transatlantic quantum research partnership with real funding behind it.",
       "impact_category": "Strategic Partnership",
       "title": "SBU Hosts Munich Quantum Valley, Explores Research Partnerships",
       "url": "https://news.stonybrook.edu/university/stony-brook-hosts-munich-quantum-valley-to-explore-international-research-partnerships/",
@@ -46,8 +46,8 @@
     {
       "rank": 4,
       "article_id": 92245,
-      "editorial_note": "A Carnegie Mellon-led team's selection for DARPA's Surgical Competition targets autonomous robotic surgery in settings without trained surgeons \u2014 a high-stakes real-world application with direct military and humanitarian relevance.",
-      "impact_category": "Strategic Partnership",
+      "editorial_note": "A CMU-led team's selection for DARPA's Surgical Competition \u2014 building autonomous robotic surgery systems for settings without trained surgeons \u2014 pushes real-world medical robotics into high-stakes federal R&D territory.",
+      "impact_category": "Scientific Breakthrough",
       "title": "Carnegie Mellon-Led Team To Compete in DARPA Surgical Competition",
       "url": "https://www.cs.cmu.edu/news/2026/darpa-surgical-competition",
       "university": "Carnegie Mellon University",
@@ -61,7 +61,7 @@
     {
       "rank": 5,
       "article_id": 92432,
-      "editorial_note": "Stony Brook's new research partnership with OpenAI to study human-AI creative collaboration is a notable industry-academia tie-up from one of the field's most prominent AI labs.",
+      "editorial_note": "Stony Brook's direct research partnership with OpenAI to study human-AI creative collaboration marks a notable academia-industry tie-up on a question central to AI's workplace impact.",
       "impact_category": "Strategic Partnership",
       "title": "Stony Brook University Partners with OpenAI to Understand How People and AI Work Together - SBU News",
       "url": "https://news.stonybrook.edu/newsroom/press-release/general/stony-brook-university-partners-with-openai-to-understand-how-people-and-ai-work-together/",
@@ -75,7 +75,7 @@
     {
       "rank": 6,
       "article_id": 92370,
-      "editorial_note": "MIT Lincoln Laboratory's quantum diamond sensor for GPS-denied navigation, developed with the Defense Innovation Unit, is a first-of-its-kind defense-relevant sensing breakthrough with clear operational stakes.",
+      "editorial_note": "MIT Lincoln Laboratory's quantum diamond sensor for GPS-denied navigation, developed with the Defense Innovation Unit, is a first-of-its-kind system with immediate defense and resilience applications.",
       "impact_category": "Scientific Breakthrough",
       "title": "Quantum magnetic sensor enables navigation in GPS-denied environments",
       "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
@@ -88,23 +88,8 @@
     },
     {
       "rank": 7,
-      "article_id": 93097,
-      "editorial_note": "MIT's launch of its Quantum Systems Laboratory, including the first installation of a Google quantum computer on campus, marks a significant expansion of quantum research infrastructure at a leading institution.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "MIT community in 2026: A year in review",
-      "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-22",
-      "fields": [
-        "ai",
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 8,
       "article_id": 92216,
-      "editorial_note": "Army Research Lab's new energy-efficient ECRAM chip design for battlefield AI, developed with the University of Maryland and Sandia, addresses a critical hardware bottleneck for deployed AI systems.",
+      "editorial_note": "Army Research Lab's ECRAM-based energy-efficient AI chip design, with University of Maryland and Sandia, addresses a key bottleneck \u2014 power-hungry AI hardware \u2014 for deployed military and edge computing systems.",
       "impact_category": "Scientific Breakthrough",
       "title": "Army researchers pioneer design for future energy-efficient AI chips on the battlefield",
       "url": "https://www.army.mil/article/297594/army_researchers_pioneer_design_for_future_energy_efficient_ai_chips_on_the_battlefield",
@@ -116,9 +101,9 @@
       "frontier": false
     },
     {
-      "rank": 9,
+      "rank": 8,
       "article_id": 92402,
-      "editorial_note": "RWTH Aachen's new Physical AI Lab with NEURA Robotics targets autonomous robots capable of complex, long-term real-world tasks \u2014 a strategic academic-industry push into embodied AI.",
+      "editorial_note": "RWTH Aachen's new Physical AI Lab with NEURA Robotics is a concrete industry-academia partnership aimed at robots capable of autonomous, long-horizon real-world tasks \u2014 a strategically important embodied-AI collaboration.",
       "impact_category": "Strategic Partnership",
       "title": "RWTH and NEURA Robotics Launch Strategic Research Partnership in Physical AI | RWTH Aachen University | EN",
       "url": "https://www.rwth-aachen.de/go/id/bsukkf?lidx=1",
@@ -131,14 +116,28 @@
       "frontier": false
     },
     {
+      "rank": 9,
+      "article_id": 92363,
+      "editorial_note": "NASA Glenn's successful air-to-ground single-photon transmission is a first for U.S. researchers and a concrete step toward a nationwide quantum communications network.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "NASA Takes Quantum Communications to Skies - NASA",
+      "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+      "university": "NASA Glenn Research Center",
+      "published_date": "2026-12-18",
+      "fields": [
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 10,
-      "article_id": 91906,
-      "editorial_note": "NIST's new 'Guardians of Forensic Evidence' initiative to help distinguish deepfakes from real evidence directly implements a White House AI Action Plan priority, giving it concrete policy weight.",
+      "article_id": 92272,
+      "editorial_note": "Georgia State-coauthored analysis of how U.S.-China AI chip export controls are bifurcating global business strategy captures a policy shift with direct consequences for AI research and industry access to compute.",
       "impact_category": "Policy Impact",
-      "title": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence",
-      "url": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
-      "university": "NIST",
-      "published_date": "2026-12-17",
+      "title": "AI makes it cheaper to go global. Politics makes it harder.",
+      "url": "https://news.gsu.edu/2026/12/18/ai-makes-it-cheaper-to-go-global-politics-makes-it-harder/",
+      "university": "Georgia State University",
+      "published_date": "2026-12-18",
       "fields": [
         "ai"
       ],
