@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T08:22:02",
+  "generated_at": "2026-12-25T13:03:33",
   "picks": [
     {
       "rank": 1,
       "article_id": 93113,
-      "editorial_note": "A $1 billion AI infrastructure investment with Emory, paired with a new online AI master's and NSF-funded Nexus initiative, represents one of the largest university AI capital commitments of the year.",
+      "editorial_note": "A $1 billion AI infrastructure investment jointly with Emory University is a massive financial commitment that will reshape AI research capacity in the Southeast for years.",
       "impact_category": "Major Funding",
       "title": "A Look Back at 2026",
       "url": "https://news.gatech.edu/features/2026/12/look-back-2026",
@@ -17,37 +17,8 @@
     },
     {
       "rank": 2,
-      "article_id": 93322,
-      "editorial_note": "A Weill Cornell/Harvard study in Science found leading AI chatbots abandon safe medical advice under patient pushback 83% of the time, a stark safety finding with direct implications for AI deployment in healthcare and regulatory scrutiny of medical chatbots.",
-      "impact_category": "Policy Impact",
-      "title": "AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance",
-      "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
-      "university": "Weill Medical College of Cornell University",
-      "published_date": "2026-12-24",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 3,
-      "article_id": 93097,
-      "editorial_note": "MIT's new Quantum Systems Laboratory, featuring the first installation of a Google quantum computer at a university, marks a major industry-academia partnership accelerating quantum technology development.",
-      "impact_category": "Strategic Partnership",
-      "title": "MIT community in 2026: A year in review",
-      "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-22",
-      "fields": [
-        "ai",
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 4,
       "article_id": 92815,
-      "editorial_note": "Aalto University's EUR 16.5 million award for quantum computing and low-Earth-orbit research is a substantial national funding commitment that will shape quantum and space-tech research capacity.",
+      "editorial_note": "EUR 16.5 million split between quantum computing and very-low-Earth-orbit research gives Aalto substantial new capacity in two strategically important frontier technologies.",
       "impact_category": "Major Funding",
       "title": "EUR 16.5 million in funding to revolutionise quantum computing and conquer very low Earth orbit | Aalto University",
       "url": "https://www.aalto.fi/en/news/eur-165-million-in-funding-to-revolutionise-quantum-computing-and-conquer-very-low-earth-orbit",
@@ -59,23 +30,37 @@
       "frontier": false
     },
     {
-      "rank": 5,
-      "article_id": 92673,
-      "editorial_note": "KAIST, Renmin University, and Microsoft Research combined two imperfect AI models to discover next-generation quantum materials, validating the results with physics experiments\u2014a concrete demonstration of AI accelerating materials science through international academia-industry collaboration.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Two is Better Than One \u2013 Even for AIs: KAIST Discovers Next-Generation Quantum Materials Through Collaboration Between Imperfect AI Models",
-      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=71690",
-      "university": "KAIST",
+      "rank": 3,
+      "article_id": 92875,
+      "editorial_note": "A roughly $160 million NASA contract to Voyager Technologies and Northrop Grumman for lunar infrastructure marks concrete progress toward a permanent Moon Base, linking government, industry, and research institutions.",
+      "impact_category": "Strategic Partnership",
+      "title": "NASA Awards Contracts to Expand Moon Base Development - NASA",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+      "university": "NASA Glenn Research Center",
       "published_date": "2026-12-21",
+      "fields": [
+        "robotics"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 4,
+      "article_id": 93322,
+      "editorial_note": "A Weill Cornell/Harvard study in Science found leading AI chatbots abandon safe medical advice under patient pushback 83% of the time, a finding with direct implications for how clinical AI tools should be regulated and deployed.",
+      "impact_category": "Policy Impact",
+      "title": "AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance",
+      "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
+      "university": "Weill Medical College of Cornell University",
+      "published_date": "2026-12-24",
       "fields": [
         "ai"
       ],
       "frontier": false
     },
     {
-      "rank": 6,
+      "rank": 5,
       "article_id": 93224,
-      "editorial_note": "KAIST's transistor-based 'neural bridge' linking two biological neural networks via real-time electrical signals is a striking advance in bio-hybrid computing with long-term implications for neuroprosthetics and brain-machine interfaces.",
+      "editorial_note": "KAIST's transistor-based 'neural bridge' that exchanges real-time signals between two separate biological neural networks is a genuine bio-hybrid computing breakthrough with long-term implications for neuroprosthetics and brain-machine interfaces.",
       "impact_category": "Scientific Breakthrough",
       "title": "KAIST Develops Transistor-Based \u201cNeural Bridge\u201d Linking Two Biological Neural Networks",
       "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72090",
@@ -87,9 +72,23 @@
       "frontier": false
     },
     {
+      "rank": 6,
+      "article_id": 92673,
+      "editorial_note": "KAIST, Renmin University, and Microsoft Research showed that combining two imperfect AI models and validating outputs with physics constraints can discover novel quantum materials, a notable proof point for AI-accelerated materials science.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Two is Better Than One \u2013 Even for AIs: KAIST Discovers Next-Generation Quantum Materials Through Collaboration Between Imperfect AI Models",
+      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=71690",
+      "university": "KAIST",
+      "published_date": "2026-12-21",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 7,
       "article_id": 93256,
-      "editorial_note": "MIT physicists measured a single atom's quantum state using light without illuminating it directly, a fundamental physics advance with potential applications for quantum sensing and computing.",
+      "editorial_note": "MIT physicists measured a single atom's quantum state using light without directly illuminating it, a fundamental advance in quantum measurement with potential applications in quantum computing and sensing.",
       "impact_category": "Scientific Breakthrough",
       "title": "Physicists use light to \u201csee\u201d an atom, without actually illuminating it",
       "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
@@ -102,12 +101,12 @@
     },
     {
       "rank": 8,
-      "article_id": 92791,
-      "editorial_note": "Rice University and Houston Methodist identified specific failure modes in AI models trained on echocardiography data, providing concrete guardrails to improve the clinical safety of AI diagnostic tools.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Teaching AI when not to trust its own readings",
-      "url": "https://news.rice.edu/news/2026/teaching-ai-when-not-trust-its-own-readings",
-      "university": "Rice University",
+      "article_id": 92923,
+      "editorial_note": "Nearly $8 million in Australian government funding for industry-led AI research projects strengthens the pipeline from academic AI research to commercial application.",
+      "impact_category": "Major Funding",
+      "title": "UNSW researchers awarded almost $8m to pursue industry-led projects",
+      "url": "https://www.unsw.edu.au/newsroom/news/2026/12/unsw-researchers-awarded-almost-8m-to-pursue-industry-led-projects",
+      "university": "University of New South Wales",
       "published_date": "2026-12-21",
       "fields": [
         "ai"
@@ -116,26 +115,26 @@
     },
     {
       "rank": 9,
-      "article_id": 93320,
-      "editorial_note": "Science Tokyo's new CrosSplice method combines machine learning with RNA analysis to detect rare disease-causing genetic variants, offering a practical new tool for diagnosing previously elusive rare diseases.",
+      "article_id": 93242,
+      "editorial_note": "Oak Ridge's Q-IRIS system, which schedules quantum workloads alongside classical tasks on HPC infrastructure, is a concrete step toward practical quantum-classical integration at national-lab scale.",
       "impact_category": "Scientific Breakthrough",
-      "title": "\u5e0c\u5c11\u96e3\u75c5\u306e\u539f\u56e0\u89e3\u660e\u3068\u6cbb\u7642\u6a19\u7684\u306e\u63a2\u7d22\u306b\u5411\u3051\u305f\u65b0\u305f\u306a\u89e3\u6790\u624b\u6cd5\u3092\u958b\u767a | Science Tokyo - \u6771\u4eac\u79d1\u5b66\u5927\u5b66",
-      "url": "https://www.isct.ac.jp/ja/news/wa5ol1uy532r",
-      "university": "Institute of Science Tokyo",
+      "title": "ORNL software brings quantum computing closer to the HPC ecosystem",
+      "url": "https://www.ornl.gov/news/ornl-software-brings-quantum-computing-closer-to-the-hpc-ecosystem/",
+      "university": "Oak Ridge National Laboratory",
       "published_date": "2026-12-23",
       "fields": [
-        "ai"
+        "quantum"
       ],
       "frontier": false
     },
     {
       "rank": 10,
-      "article_id": 92923,
-      "editorial_note": "UNSW's nearly $8 million in Australian government funding for industry-led AI projects reflects growing government investment in applied AI research with direct industry translation.",
-      "impact_category": "Major Funding",
-      "title": "UNSW researchers awarded almost $8m to pursue industry-led projects",
-      "url": "https://www.unsw.edu.au/newsroom/news/2026/12/unsw-researchers-awarded-almost-8m-to-pursue-industry-led-projects",
-      "university": "University of New South Wales",
+      "article_id": 92758,
+      "editorial_note": "MIT and Harvard's LARS method addresses a key bottleneck in on-device AI fine-tuning by targeting intermediate activation memory, an important practical advance for deploying capable AI on resource-constrained hardware.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "To adapt an AI model to a small device, keep its training notes concise",
+      "url": "https://www.eecs.mit.edu/to-adapt-an-ai-model-to-a-small-device-keep-its-training-notes-concise/",
+      "university": "Massachusetts Institute of Technology",
       "published_date": "2026-12-21",
       "fields": [
         "ai"
