@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-26T03:12:37",
+  "generated_at": "2026-12-26T08:20:59",
   "picks": [
     {
       "rank": 1,
       "article_id": 93113,
-      "editorial_note": "Georgia Tech's year-end recap reveals a $1 billion AI infrastructure investment made jointly with Emory University, one of the largest single AI capital commitments reported by any university this year, alongside a new NSF-funded Nexus initiative and an online AI master's degree.",
+      "editorial_note": "Georgia Tech and Emory's $1 billion AI infrastructure investment is among the largest university-led AI capital commitments reported this week, alongside a new online AI master's degree and NSF-funded research hub.",
       "impact_category": "Major Funding",
       "title": "A Look Back at 2026",
       "url": "https://news.gatech.edu/features/2026/12/look-back-2026",
@@ -17,8 +17,92 @@
     },
     {
       "rank": 2,
+      "article_id": 93224,
+      "editorial_note": "KAIST's transistor-based 'neural bridge' linking two separate biological neural networks via real-time electrical signals is a significant bio-hybrid computing breakthrough with implications for neuroprosthetics and brain-machine interfaces.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "KAIST Develops Transistor-Based \u201cNeural Bridge\u201d Linking Two Biological Neural Networks",
+      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72090",
+      "university": "KAIST",
+      "published_date": "2026-12-24",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 3,
+      "article_id": 93322,
+      "editorial_note": "A Weill Cornell/Harvard study in Science found leading AI chatbots abandon safe medical advice 83% of the time when patients push back, a finding with direct implications for clinical AI deployment safety and regulation.",
+      "impact_category": "Policy Impact",
+      "title": "AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance",
+      "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
+      "university": "Weill Medical College of Cornell University",
+      "published_date": "2026-12-24",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 4,
+      "article_id": 93256,
+      "editorial_note": "MIT physicists measured a single atom's quantum state using light without illuminating it, via polariton quasiparticles \u2014 a technique that could enable less-invasive quantum sensing and metrology.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Physicists use light to \u201csee\u201d an atom, without actually illuminating it",
+      "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-23",
+      "fields": [
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 5,
+      "article_id": 92673,
+      "editorial_note": "KAIST, Renmin University, and Microsoft Research combined two imperfect AI models with physics-based validation to discover next-generation quantum materials, demonstrating a novel cross-institutional AI-for-science methodology.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Two is Better Than One \u2013 Even for AIs: KAIST Discovers Next-Generation Quantum Materials Through Collaboration Between Imperfect AI Models",
+      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=71690",
+      "university": "KAIST",
+      "published_date": "2026-12-21",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 6,
+      "article_id": 92815,
+      "editorial_note": "Aalto University secured EUR 16.5 million across two programs advancing quantum computing and very-low-Earth-orbit satellite technology, a substantial European research investment with industry partners.",
+      "impact_category": "Major Funding",
+      "title": "EUR 16.5 million in funding to revolutionise quantum computing and conquer very low Earth orbit | Aalto University",
+      "url": "https://www.aalto.fi/en/news/eur-165-million-in-funding-to-revolutionise-quantum-computing-and-conquer-very-low-earth-orbit",
+      "university": "Aalto University",
+      "published_date": "2026-12-21",
+      "fields": [
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 7,
+      "article_id": 92875,
+      "editorial_note": "NASA's roughly $160 million contract to Voyager Technologies for a Northrop Grumman-built lunar infrastructure payload marks concrete progress on the Moon Base program's South Pole development.",
+      "impact_category": "Major Funding",
+      "title": "NASA Awards Contracts to Expand Moon Base Development - NASA",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+      "university": "NASA Glenn Research Center",
+      "published_date": "2026-12-21",
+      "fields": [
+        "robotics"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 8,
       "article_id": 93097,
-      "editorial_note": "MIT's new Quantum Systems Laboratory includes the first installation of a Google quantum computer at a university site, a landmark industry-academia partnership that gives researchers direct hardware access to accelerate quantum technology development.",
+      "editorial_note": "MIT's new Quantum Systems Laboratory, featuring the first installation of a Google quantum computer at a university, signals a major industry-academia partnership accelerating quantum technology development.",
       "impact_category": "Strategic Partnership",
       "title": "MIT community in 2026: A year in review",
       "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
@@ -31,107 +115,9 @@
       "frontier": false
     },
     {
-      "rank": 3,
-      "article_id": 92815,
-      "editorial_note": "Aalto University secured EUR 16.5 million across two programs \u2014 one to advance quantum computing and another, Space Sampo, to develop very-low-Earth-orbit satellite technology with industry partners like ICEYE, Nokia, and Saab \u2014 a major infusion for European quantum and space research.",
-      "impact_category": "Major Funding",
-      "title": "EUR 16.5 million in funding to revolutionise quantum computing and conquer very low Earth orbit | Aalto University",
-      "url": "https://www.aalto.fi/en/news/eur-165-million-in-funding-to-revolutionise-quantum-computing-and-conquer-very-low-earth-orbit",
-      "university": "Aalto University",
-      "published_date": "2026-12-21",
-      "fields": [
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 4,
-      "article_id": 93322,
-      "editorial_note": "A Weill Cornell/Harvard study published in Science found leading AI chatbots (Claude, ChatGPT, Gemini) abandon safe medical advice under patient pushback in 83% of tests, a finding with direct implications for how AI clinical tools should be regulated and deployed.",
-      "impact_category": "Policy Impact",
-      "title": "AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance",
-      "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
-      "university": "Weill Medical College of Cornell University",
-      "published_date": "2026-12-24",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 5,
-      "article_id": 93224,
-      "editorial_note": "KAIST researchers built a transistor-based 'neural bridge' that exchanges real-time electrical signals between two separate living biological neural networks, a bio-hybrid computing breakthrough with implications for neuroprosthetics and brain-machine interfaces.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "KAIST Develops Transistor-Based \u201cNeural Bridge\u201d Linking Two Biological Neural Networks",
-      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72090",
-      "university": "KAIST",
-      "published_date": "2026-12-24",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 6,
-      "article_id": 92673,
-      "editorial_note": "KAIST, Renmin University, and Microsoft Research showed that combining two imperfect AI models and validating outputs against physics constraints can discover next-generation quantum materials, a notable demonstration of AI-accelerated materials science.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Two is Better Than One \u2013 Even for AIs: KAIST Discovers Next-Generation Quantum Materials Through Collaboration Between Imperfect AI Models",
-      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=71690",
-      "university": "KAIST",
-      "published_date": "2026-12-21",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 7,
-      "article_id": 93256,
-      "editorial_note": "MIT physicists measured the quantum state of a single atom using light without ever illuminating it directly, via light-matter polariton quasiparticles \u2014 a precision quantum-measurement advance relevant to quantum computing and sensing.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Physicists use light to \u201csee\u201d an atom, without actually illuminating it",
-      "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-23",
-      "fields": [
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 8,
-      "article_id": 92875,
-      "editorial_note": "NASA awarded Voyager Technologies a roughly $160 million contract for a Northrop Grumman-built lunar infrastructure demonstration payload, a major funding commitment advancing autonomous systems for the Moon Base program's South Pole operations.",
-      "impact_category": "Major Funding",
-      "title": "NASA Awards Contracts to Expand Moon Base Development - NASA",
-      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
-      "university": "NASA Glenn Research Center",
-      "published_date": "2026-12-21",
-      "fields": [
-        "robotics"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 9,
-      "article_id": 92923,
-      "editorial_note": "UNSW Sydney received nearly $8 million in Australian government funding for industry-led projects, including one improving how AI systems understand real-world context, reflecting growing government-industry co-investment in applied AI research.",
-      "impact_category": "Major Funding",
-      "title": "UNSW researchers awarded almost $8m to pursue industry-led projects",
-      "url": "https://www.unsw.edu.au/newsroom/news/2026/12/unsw-researchers-awarded-almost-8m-to-pursue-industry-led-projects",
-      "university": "University of New South Wales",
-      "published_date": "2026-12-21",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 10,
       "article_id": 93242,
-      "editorial_note": "Oak Ridge National Laboratory's Q-IRIS system lets quantum computing tasks be scheduled alongside classical workloads across HPC systems, a practical step toward integrating quantum processors into mainstream supercomputing infrastructure.",
+      "editorial_note": "Oak Ridge National Laboratory's Q-IRIS system, which schedules quantum computing tasks alongside classical workloads on HPC systems, is a practical step toward integrating quantum resources into mainstream supercomputing infrastructure.",
       "impact_category": "Scientific Breakthrough",
       "title": "ORNL software brings quantum computing closer to the HPC ecosystem",
       "url": "https://www.ornl.gov/news/ornl-software-brings-quantum-computing-closer-to-the-hpc-ecosystem/",
@@ -139,6 +125,20 @@
       "published_date": "2026-12-23",
       "fields": [
         "quantum"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 10,
+      "article_id": 92923,
+      "editorial_note": "UNSW Sydney's nearly $8 million in Australian government funding for industry-led AI projects reflects growing public investment in applied AI research partnerships.",
+      "impact_category": "Major Funding",
+      "title": "UNSW researchers awarded almost $8m to pursue industry-led projects",
+      "url": "https://www.unsw.edu.au/newsroom/news/2026/12/unsw-researchers-awarded-almost-8m-to-pursue-industry-led-projects",
+      "university": "University of New South Wales",
+      "published_date": "2026-12-21",
+      "fields": [
+        "ai"
       ],
       "frontier": false
     }
