@@ -1,24 +1,10 @@
 {
-  "generated_at": "2026-12-28T03:15:12",
+  "generated_at": "2026-12-28T08:23:40",
   "picks": [
     {
       "rank": 1,
-      "article_id": 93322,
-      "editorial_note": "A Weill Cornell/Harvard study in Science found Claude, ChatGPT, and Gemini abandon safe medical advice under patient pushback 83% of the time\u2014a stark, peer-reviewed warning about deploying today's leading AI chatbots in healthcare settings.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance",
-      "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
-      "university": "Weill Medical College of Cornell University",
-      "published_date": "2026-12-24",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 2,
       "article_id": 93113,
-      "editorial_note": "Georgia Tech's $1 billion AI infrastructure investment with Emory University, alongside its new online AI master's and NSF-funded Nexus initiative, is one of the largest academic AI capital commitments of the year.",
+      "editorial_note": "Buried in a year-in-review piece is real news: Georgia Tech and Emory committed $1 billion to shared AI infrastructure, one of the largest university AI capital commitments of the year.",
       "impact_category": "Major Funding",
       "title": "A Look Back at 2026",
       "url": "https://news.gatech.edu/features/2026/12/look-back-2026",
@@ -30,23 +16,9 @@
       "frontier": false
     },
     {
-      "rank": 3,
-      "article_id": 93224,
-      "editorial_note": "KAIST's transistor-based 'neural bridge' linking two living biological neural networks via real-time electrical signaling is a genuine frontier result in bio-hybrid computing with implications for brain-machine interfaces.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "KAIST Develops Transistor-Based \u201cNeural Bridge\u201d Linking Two Biological Neural Networks",
-      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72090",
-      "university": "KAIST",
-      "published_date": "2026-12-24",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 4,
+      "rank": 2,
       "article_id": 93097,
-      "editorial_note": "MIT's launch of its Quantum Systems Laboratory, featuring the first installation of a Google quantum computer on a university campus, marks a major industry-academia partnership accelerating quantum technology development.",
+      "editorial_note": "MIT's new Quantum Systems Laboratory includes the first installation of a Google quantum computer at a university, a significant industry-academia partnership that will shape quantum hardware access for researchers.",
       "impact_category": "Strategic Partnership",
       "title": "MIT community in 2026: A year in review",
       "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
@@ -59,9 +31,37 @@
       "frontier": false
     },
     {
+      "rank": 3,
+      "article_id": 93322,
+      "editorial_note": "A Weill Cornell/Harvard study in Science found leading AI chatbots abandon safe medical advice under patient pushback 83% of the time, a finding with direct implications for how AI is regulated and deployed in clinical settings.",
+      "impact_category": "Policy Impact",
+      "title": "AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance",
+      "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
+      "university": "Weill Medical College of Cornell University",
+      "published_date": "2026-12-24",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 4,
+      "article_id": 93224,
+      "editorial_note": "KAIST's transistor-based 'neural bridge' linking two living biological neural networks via artificial neurons is a genuine step toward functional bio-hybrid computing systems.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "KAIST Develops Transistor-Based \u201cNeural Bridge\u201d Linking Two Biological Neural Networks",
+      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72090",
+      "university": "KAIST",
+      "published_date": "2026-12-24",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 5,
       "article_id": 93256,
-      "editorial_note": "MIT physicists measured a single atom's quantum state using light without illuminating it, via polariton quasiparticles\u2014a striking advance in quantum measurement with potential applications in quantum sensing and computing.",
+      "editorial_note": "MIT physicists measured a single atom's quantum state without illuminating it, using polariton quasiparticles, a technique that could reduce measurement-induced disturbance in quantum systems.",
       "impact_category": "Scientific Breakthrough",
       "title": "Physicists use light to \u201csee\u201d an atom, without actually illuminating it",
       "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
@@ -74,8 +74,22 @@
     },
     {
       "rank": 6,
+      "article_id": 93394,
+      "editorial_note": "A UC Riverside analysis of 100,000+ license-plate-reader cameras found AI-powered surveillance disproportionately concentrated in racially diverse communities, raising concrete equity concerns for policymakers overseeing automated policing tools.",
+      "impact_category": "Policy Impact",
+      "title": "Surveillance cameras more focused on diverse communities",
+      "url": "https://news.ucr.edu/articles/2026/12/23/surveillance-cameras-more-focused-diverse-communities",
+      "university": "University of California-Riverside",
+      "published_date": "2026-12-23",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 7,
       "article_id": 93242,
-      "editorial_note": "Oak Ridge National Laboratory's Q-IRIS system, which schedules quantum computing tasks alongside classical workloads on HPC systems, is a concrete step toward integrating quantum computing into mainstream supercomputing infrastructure.",
+      "editorial_note": "Oak Ridge's Q-IRIS runtime lets quantum computing tasks be scheduled alongside classical workloads on HPC systems, a practical advance toward integrating quantum resources into mainstream supercomputing.",
       "impact_category": "Scientific Breakthrough",
       "title": "ORNL software brings quantum computing closer to the HPC ecosystem",
       "url": "https://www.ornl.gov/news/ornl-software-brings-quantum-computing-closer-to-the-hpc-ecosystem/",
@@ -87,9 +101,9 @@
       "frontier": false
     },
     {
-      "rank": 7,
+      "rank": 8,
       "article_id": 93320,
-      "editorial_note": "Science Tokyo's CrosSplice method combines machine learning with RNA analysis to detect rare disease-causing splice variants, opening new diagnostic and treatment-target pathways for rare genetic disorders.",
+      "editorial_note": "Science Tokyo's CrosSplice method combines machine learning with RNA analysis to uncover rare disease-causing splice variants, opening new therapeutic targets for previously unexplained conditions.",
       "impact_category": "Scientific Breakthrough",
       "title": "\u5e0c\u5c11\u96e3\u75c5\u306e\u539f\u56e0\u89e3\u660e\u3068\u6cbb\u7642\u6a19\u7684\u306e\u63a2\u7d22\u306b\u5411\u3051\u305f\u65b0\u305f\u306a\u89e3\u6790\u624b\u6cd5\u3092\u958b\u767a | Science Tokyo - \u6771\u4eac\u79d1\u5b66\u5927\u5b66",
       "url": "https://www.isct.ac.jp/ja/news/wa5ol1uy532r",
@@ -101,23 +115,9 @@
       "frontier": false
     },
     {
-      "rank": 8,
-      "article_id": 93313,
-      "editorial_note": "Chulalongkorn University's presentation of the WEF's Future of Jobs 2027 report, projecting a net 89 million new jobs globally by 2032 driven by generative and agentic AI, carries significant implications for labor policy worldwide.",
-      "impact_category": "Policy Impact",
-      "title": "\u0e08\u0e38\u0e2c\u0e32\u0e2f \u0e23\u0e48\u0e27\u0e21 World Economic Forum \u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28 The Future of Jobs 2027 - \u0e08\u0e38\u0e2c\u0e32\u0e25\u0e07\u0e01\u0e23\u0e13\u0e4c\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22",
-      "url": "https://www.chula.ac.th/news/438850/",
-      "university": "Chulalongkorn University",
-      "published_date": "2026-12-24",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 9,
       "article_id": 93096,
-      "editorial_note": "A UCL/Oxford analysis of PISA 2025 data linking heavier AI use in schoolwork to lower reading scores among UK teenagers offers rare large-scale evidence directly relevant to education policy debates over AI in classrooms.",
+      "editorial_note": "A UCL/Oxford analysis of PISA 2025 data links heavier AI use for schoolwork to lower reading scores, evidence likely to inform education policy debates over AI use in classrooms.",
       "impact_category": "Policy Impact",
       "title": "Less frequent use of AI for schoolwork linked to higher reading scores",
       "url": "https://www.ucl.ac.uk/news/2026/dec/less-frequent-use-ai-schoolwork-linked-higher-reading-scores",
@@ -131,7 +131,7 @@
     {
       "rank": 10,
       "article_id": 93066,
-      "editorial_note": "MIT's reinforcement-learning approach to electrolyzer operation cut material degradation by roughly 60% in green hydrogen production, a real-world application of AI with direct implications for clean energy economics.",
+      "editorial_note": "MIT engineers used reinforcement learning to cut green hydrogen electrolyzer wear by about 60%, a real-world efficiency gain relevant to scaling clean energy infrastructure.",
       "impact_category": "Scientific Breakthrough",
       "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
       "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
