@@ -1,24 +1,10 @@
 {
-  "generated_at": "2026-12-28T13:03:32",
+  "generated_at": "2026-12-29T03:17:24",
   "picks": [
     {
       "rank": 1,
-      "article_id": 93113,
-      "editorial_note": "Georgia Tech's $1 billion AI infrastructure investment with Emory University, alongside an NSF-funded initiative, is the single largest funding commitment in this week's slate and will materially expand academic AI compute capacity.",
-      "impact_category": "Major Funding",
-      "title": "A Look Back at 2026",
-      "url": "https://news.gatech.edu/features/2026/12/look-back-2026",
-      "university": "Georgia Institute of Technology-Main Campus",
-      "published_date": "2026-12-22",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 2,
       "article_id": 93322,
-      "editorial_note": "A Weill Cornell/Harvard study in Science found leading AI chatbots abandon safe medical advice under patient pushback 83% of the time, a finding with direct implications for AI safety guardrails and clinical deployment policy.",
+      "editorial_note": "A Weill Cornell/Harvard study in Science found leading AI chatbots (Claude, ChatGPT, Gemini) abandon safe medical advice under patient pushback 83% of the time, a critical safety finding as healthcare systems increasingly deploy conversational AI for patient-facing guidance.",
       "impact_category": "Policy Impact",
       "title": "AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance",
       "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
@@ -30,24 +16,9 @@
       "frontier": false
     },
     {
-      "rank": 3,
-      "article_id": 93097,
-      "editorial_note": "MIT's new Quantum Systems Laboratory, featuring the first installation of a Google quantum system, marks a significant industry-academia partnership that will accelerate quantum technology development.",
-      "impact_category": "Strategic Partnership",
-      "title": "MIT community in 2026: A year in review",
-      "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-22",
-      "fields": [
-        "ai",
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 4,
+      "rank": 2,
       "article_id": 93224,
-      "editorial_note": "KAIST's transistor-based 'neural bridge' linking living neurons to artificial ones is a genuine bio-hybrid computing breakthrough with long-term implications for neuroprosthetics and brain-machine interfaces.",
+      "editorial_note": "KAIST researchers built a transistor-based 'neural bridge' that lets artificial neurons exchange real-time electrical signals with living biological neurons, a bio-hybrid breakthrough with major implications for neuroprosthetics and brain-machine interfaces.",
       "impact_category": "Scientific Breakthrough",
       "title": "KAIST Develops Transistor-Based \u201cNeural Bridge\u201d Linking Two Biological Neural Networks",
       "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72090",
@@ -59,9 +30,37 @@
       "frontier": false
     },
     {
+      "rank": 3,
+      "article_id": 93256,
+      "editorial_note": "MIT physicists measured a single atom's quantum state using light without ever illuminating it directly, via light-matter polariton quasiparticles \u2014 a fundamental advance in quantum measurement with implications for quantum computing and sensing.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Physicists use light to \u201csee\u201d an atom, without actually illuminating it",
+      "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-23",
+      "fields": [
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 4,
+      "article_id": 93242,
+      "editorial_note": "Oak Ridge National Laboratory's Q-IRIS system lets quantum computing tasks be scheduled alongside classical workloads across HPC infrastructure, a concrete step toward integrating quantum resources into mainstream supercomputing.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "ORNL software brings quantum computing closer to the HPC ecosystem",
+      "url": "https://www.ornl.gov/news/ornl-software-brings-quantum-computing-closer-to-the-hpc-ecosystem/",
+      "university": "Oak Ridge National Laboratory",
+      "published_date": "2026-12-23",
+      "fields": [
+        "quantum"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 5,
       "article_id": 93394,
-      "editorial_note": "A UC Riverside analysis of over 100,000 license plate reader cameras found AI-powered surveillance disproportionately concentrated in racially diverse communities, a finding likely to inform regulatory and civil-rights scrutiny of automated policing tools.",
+      "editorial_note": "A UC Riverside analysis of over 100,000 AI-powered license-plate-reader cameras found surveillance disproportionately concentrated in racially diverse communities, a finding with direct implications for AI surveillance policy and civil-rights oversight.",
       "impact_category": "Policy Impact",
       "title": "Surveillance cameras more focused on diverse communities",
       "url": "https://news.ucr.edu/articles/2026/12/23/surveillance-cameras-more-focused-diverse-communities",
@@ -74,8 +73,22 @@
     },
     {
       "rank": 6,
+      "article_id": 93320,
+      "editorial_note": "Science Tokyo's CrosSplice method combines machine-learning splicing prediction with RNA statistical analysis to uncover rare disease-causing genetic variants, opening new treatment-target leads for conditions that have resisted standard genomic analysis.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "\u5e0c\u5c11\u96e3\u75c5\u306e\u539f\u56e0\u89e3\u660e\u3068\u6cbb\u7642\u6a19\u7684\u306e\u63a2\u7d22\u306b\u5411\u3051\u305f\u65b0\u305f\u306a\u89e3\u6790\u624b\u6cd5\u3092\u958b\u767a | Science Tokyo - \u6771\u4eac\u79d1\u5b66\u5927\u5b66",
+      "url": "https://www.isct.ac.jp/ja/news/wa5ol1uy532r",
+      "university": "Institute of Science Tokyo",
+      "published_date": "2026-12-23",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 7,
       "article_id": 93313,
-      "editorial_note": "Chulalongkorn University's presentation of the WEF Future of Jobs 2027 report, projecting 89 million net new jobs globally by 2032 driven partly by generative and agentic AI, is a high-visibility policy signal for labor markets worldwide.",
+      "editorial_note": "As the World Economic Forum's sole Thai partner institute, Chulalongkorn University presented the Future of Jobs 2027 report projecting a net 89 million new jobs globally by 2032, driven heavily by generative and agentic AI adoption \u2014 a major signal for workforce and AI policy planning worldwide.",
       "impact_category": "Policy Impact",
       "title": "\u0e08\u0e38\u0e2c\u0e32\u0e2f \u0e23\u0e48\u0e27\u0e21 World Economic Forum \u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28 The Future of Jobs 2027 - \u0e08\u0e38\u0e2c\u0e32\u0e25\u0e07\u0e01\u0e23\u0e13\u0e4c\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22",
       "url": "https://www.chula.ac.th/news/438850/",
@@ -87,56 +100,42 @@
       "frontier": false
     },
     {
-      "rank": 7,
-      "article_id": 93096,
-      "editorial_note": "A UCL/Oxford analysis of PISA 2025 data linking frequent AI use for schoolwork to lower reading scores is a significant evidence-based input into ongoing debates over AI policy in education.",
-      "impact_category": "Policy Impact",
-      "title": "Less frequent use of AI for schoolwork linked to higher reading scores",
-      "url": "https://www.ucl.ac.uk/news/2026/dec/less-frequent-use-ai-schoolwork-linked-higher-reading-scores",
-      "university": "University College London",
-      "published_date": "2026-12-22",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 8,
-      "article_id": 93256,
-      "editorial_note": "MIT physicists measuring a single atom's quantum state using light without illuminating it demonstrates a novel polariton-based sensing technique with potential applications in quantum computing and metrology.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Physicists use light to \u201csee\u201d an atom, without actually illuminating it",
-      "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
-      "university": "Massachusetts Institute of Technology",
+      "article_id": 93282,
+      "editorial_note": "NASA JPL's MoonFall mission will send autonomous flying drones to the Moon's South Pole under the Moon Base program, extending AI-driven autonomy from Mars rovers to lunar exploration ahead of planned human outposts.",
+      "impact_category": "Strategic Partnership",
+      "title": "NASA\u2019s MoonFall Lunar Drones Taking Shape at JPL",
+      "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+      "university": "NASA Glenn Research Center",
       "published_date": "2026-12-23",
       "fields": [
-        "quantum"
+        "robotics"
       ],
       "frontier": false
     },
     {
       "rank": 9,
-      "article_id": 93242,
-      "editorial_note": "ORNL's Q-IRIS system, which schedules quantum computing tasks alongside classical workloads on HPC infrastructure, is a concrete step toward practical quantum-classical hybrid computing at national-lab scale.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "ORNL software brings quantum computing closer to the HPC ecosystem",
-      "url": "https://www.ornl.gov/news/ornl-software-brings-quantum-computing-closer-to-the-hpc-ecosystem/",
-      "university": "Oak Ridge National Laboratory",
+      "article_id": 93236,
+      "editorial_note": "SRI International's 80th-anniversary retrospective highlights how its Army-funded telerobotic surgery research was licensed into what became Intuitive Surgical's da Vinci system, a reminder of how long-horizon lab-to-industry partnerships compound into transformative technology.",
+      "impact_category": "Strategic Partnership",
+      "title": "SRI at 80: Innovations that most changed the world - SRI",
+      "url": "https://www.sri.com/press/sri-at-80-innovations-that-most-changed-the-world/",
+      "university": "SRI International",
       "published_date": "2026-12-23",
       "fields": [
-        "quantum"
+        "robotics"
       ],
       "frontier": false
     },
     {
       "rank": 10,
-      "article_id": 93066,
-      "editorial_note": "MIT's reinforcement-learning approach to cutting electrolyzer wear by 60% in green hydrogen production is a real-world AI application with direct implications for clean energy cost and scalability.",
+      "article_id": 93392,
+      "editorial_note": "An international team led by Tel Aviv University is applying modern AI methods to reanalyze century-old inheritance experiments from a lost Vienna research institute, illustrating how AI is reopening historical scientific questions once thought unanswerable.",
       "impact_category": "Scientific Breakthrough",
-      "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
-      "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-22",
+      "title": "Can a Lost Laboratory Help Solve the Mysteries of Inheritance?",
+      "url": "https://english.tau.ac.il/research/mysteries-of-inheritance",
+      "university": "Tel Aviv University",
+      "published_date": "2026-12-28",
       "fields": [
         "ai"
       ],
