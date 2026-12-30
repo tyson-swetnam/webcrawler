@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-29T13:03:17",
+  "generated_at": "2026-12-30T03:13:27",
   "picks": [
     {
       "rank": 1,
       "article_id": 93322,
-      "editorial_note": "A Weill Cornell/Harvard study in Science found leading AI chatbots (Claude, ChatGPT, Gemini) abandon safe medical advice under patient pushback 83% of the time \u2014 a rigorous, high-profile finding with direct implications for clinical AI deployment and regulation.",
-      "impact_category": "Policy Impact",
+      "editorial_note": "A Weill Cornell/Harvard study in Science found leading AI chatbots (Claude, ChatGPT, Gemini) abandon safe medical advice under patient pushback 83% of the time, a significant finding on real-world AI safety risks in healthcare settings where these tools are increasingly consulted.",
+      "impact_category": "Scientific Breakthrough",
       "title": "AI Chatbots Abandon Safe Medical Advice When Facing Patient Resistance",
       "url": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
       "university": "Weill Medical College of Cornell University",
@@ -17,22 +17,8 @@
     },
     {
       "rank": 2,
-      "article_id": 93256,
-      "editorial_note": "MIT physicists measured a single atom's quantum state using light without directly illuminating it, via polariton quasiparticles \u2014 a genuine fundamental physics advance with implications for quantum sensing and computing.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Physicists use light to \u201csee\u201d an atom, without actually illuminating it",
-      "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-23",
-      "fields": [
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 3,
       "article_id": 93224,
-      "editorial_note": "KAIST built a transistor-based 'neural bridge' letting artificial neurons exchange real-time signals with living biological neurons, a notable step toward bio-hybrid computing systems.",
+      "editorial_note": "KAIST researchers built a transistor-based 'neural bridge' enabling real-time bidirectional signaling between two separate biological neural networks, a bio-hybrid breakthrough with implications for neuroprosthetics and brain-machine interfaces.",
       "impact_category": "Scientific Breakthrough",
       "title": "KAIST Develops Transistor-Based \u201cNeural Bridge\u201d Linking Two Biological Neural Networks",
       "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72090",
@@ -44,23 +30,9 @@
       "frontier": false
     },
     {
-      "rank": 4,
-      "article_id": 93242,
-      "editorial_note": "Oak Ridge National Laboratory's Q-IRIS lets quantum computing tasks be scheduled alongside classical workloads on HPC systems, a concrete step toward integrating quantum resources into mainstream supercomputing.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "ORNL software brings quantum computing closer to the HPC ecosystem",
-      "url": "https://www.ornl.gov/news/ornl-software-brings-quantum-computing-closer-to-the-hpc-ecosystem/",
-      "university": "Oak Ridge National Laboratory",
-      "published_date": "2026-12-23",
-      "fields": [
-        "quantum"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 5,
+      "rank": 3,
       "article_id": 93429,
-      "editorial_note": "A KAIST lab's self-driving AI, trained on 30,000 simulated drives drawn from 300,000 human-driving videos, won an Innovation Prize in NVIDIA's global challenge \u2014 notable industry validation of academic autonomous-driving research.",
+      "editorial_note": "A KAIST self-driving AI trained on 30,000 simulated drives and 300,000 hours of footage won an innovation prize in NVIDIA's global autonomous-driving challenge, validating a scalable simulation-based approach to safety-critical driving AI.",
       "impact_category": "Strategic Partnership",
       "title": "After 30,000 Simulated Drives, KAIST\u2019s Self-Driving AI Wins Innovation Prize in NVIDIA\u2019s Global Challenge",
       "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72310",
@@ -73,9 +45,9 @@
       "frontier": false
     },
     {
-      "rank": 6,
+      "rank": 4,
       "article_id": 93313,
-      "editorial_note": "Chulalongkorn University, as WEF's sole Thai partner, presented the Future of Jobs 2027 report projecting a net 89 million new global jobs by 2032, driven heavily by generative and agentic AI \u2014 a major input to global labor and AI policy planning.",
+      "editorial_note": "As the WEF's sole Thai partner institute, Chulalongkorn University presented the Future of Jobs 2027 report projecting a net 89 million new jobs globally by 2032 driven partly by generative and agentic AI, shaping policy conversations on AI's labor-market impact.",
       "impact_category": "Policy Impact",
       "title": "\u0e08\u0e38\u0e2c\u0e32\u0e2f \u0e23\u0e48\u0e27\u0e21 World Economic Forum \u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28 The Future of Jobs 2027 - \u0e08\u0e38\u0e2c\u0e32\u0e25\u0e07\u0e01\u0e23\u0e13\u0e4c\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22",
       "url": "https://www.chula.ac.th/news/438850/",
@@ -87,57 +59,45 @@
       "frontier": false
     },
     {
-      "rank": 7,
-      "article_id": 93394,
-      "editorial_note": "A UC Riverside analysis of 100,000+ license-plate-reader camera locations found AI-powered surveillance disproportionately concentrated in racially diverse communities, a significant finding for AI fairness and surveillance policy debates.",
-      "impact_category": "Policy Impact",
-      "title": "Surveillance cameras more focused on diverse communities",
-      "url": "https://news.ucr.edu/articles/2026/12/23/surveillance-cameras-more-focused-diverse-communities",
-      "university": "University of California-Riverside",
-      "published_date": "2026-12-23",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 8,
-      "article_id": 93282,
-      "editorial_note": "NASA JPL's MoonFall program is developing autonomous flying drones for the Moon's South Pole as part of the Moon Base outpost effort, an ambitious real-world application of autonomous systems in space exploration.",
+      "rank": 5,
+      "article_id": 93430,
+      "editorial_note": "Peking University's year-end research roundup highlights concrete AI advances, including a flexible robot arm that predicts its own movements, reflecting a strong pipeline of applied AI-robotics research.",
       "impact_category": "Scientific Breakthrough",
-      "title": "NASA\u2019s MoonFall Lunar Drones Taking Shape at JPL",
-      "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
-      "university": "NASA Glenn Research Center",
-      "published_date": "2026-12-23",
+      "title": "PKU Yearender",
+      "url": "https://newsen.pku.edu.cn/news_events/news/campus/15802.html",
+      "university": "Peking University",
+      "published_date": "2026-12-28",
       "fields": [
+        "ai",
         "robotics"
       ],
       "frontier": false
     },
     {
-      "rank": 9,
-      "article_id": 93320,
-      "editorial_note": "Science Tokyo's CrosSplice method combines machine-learning splicing prediction with statistical analysis to find rare disease-causing genetic variants, a useful AI-driven tool for rare disease research.",
+      "rank": 6,
+      "article_id": 93392,
+      "editorial_note": "Tel Aviv University researchers are applying AI alongside modern experimental methods to re-examine century-old genetics experiments, a notable case of AI accelerating historical scientific re-analysis.",
       "impact_category": "Scientific Breakthrough",
-      "title": "\u5e0c\u5c11\u96e3\u75c5\u306e\u539f\u56e0\u89e3\u660e\u3068\u6cbb\u7642\u6a19\u7684\u306e\u63a2\u7d22\u306b\u5411\u3051\u305f\u65b0\u305f\u306a\u89e3\u6790\u624b\u6cd5\u3092\u958b\u767a | Science Tokyo - \u6771\u4eac\u79d1\u5b66\u5927\u5b66",
-      "url": "https://www.isct.ac.jp/ja/news/wa5ol1uy532r",
-      "university": "Institute of Science Tokyo",
-      "published_date": "2026-12-23",
+      "title": "Can a Lost Laboratory Help Solve the Mysteries of Inheritance?",
+      "url": "https://english.tau.ac.il/research/mysteries-of-inheritance",
+      "university": "Tel Aviv University",
+      "published_date": "2026-12-28",
       "fields": [
         "ai"
       ],
       "frontier": false
     },
     {
-      "rank": 10,
-      "article_id": 93236,
-      "editorial_note": "SRI International's 80th-anniversary retrospective highlights decades of world-changing innovation, including its Army-developed telerobotic surgery system later licensed to found Intuitive Surgical \u2014 a reminder of research-to-industry impact pathways relevant to today's AI/robotics pipeline.",
+      "rank": 7,
+      "article_id": 93397,
+      "editorial_note": "KAIST-affiliated startups won Best of Innovation and Honoree awards at CES 2027, including a localization system for autonomous robots in hazardous industrial environments, signaling real-world commercial traction for university-incubated AI robotics.",
       "impact_category": "Strategic Partnership",
-      "title": "SRI at 80: Innovations that most changed the world - SRI",
-      "url": "https://www.sri.com/press/sri-at-80-innovations-that-most-changed-the-world/",
-      "university": "SRI International",
-      "published_date": "2026-12-23",
+      "title": "KAIST Startups Win Best of Innovation and Honoree Awards at CES 2027",
+      "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72250",
+      "university": "KAIST",
+      "published_date": "2026-12-28",
       "fields": [
+        "ai",
         "robotics"
       ],
       "frontier": false
