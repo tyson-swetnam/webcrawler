@@ -1,25 +1,24 @@
 {
-  "generated_at": "2027-01-01T03:13:58",
+  "generated_at": "2027-01-01T08:22:01",
   "picks": [
     {
       "rank": 1,
-      "article_id": 93561,
-      "editorial_note": "A follow-up USG joint statement gives the private sector concrete prioritization guidance for migrating to post-quantum cryptography, a rare instance of coordinated national policy shaping industry-wide security infrastructure timelines.",
-      "impact_category": "Policy Impact",
-      "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
-      "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
-      "university": "NIST",
-      "published_date": "2026-12-30",
+      "article_id": 93624,
+      "editorial_note": "MIT's reinforcement-learning approach to optimizing defect arrangements in superconducting magnets could meaningfully boost fusion reactor performance, a rare case of AI directly accelerating progress toward commercial fusion energy.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
+      "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-31",
       "fields": [
-        "ai",
-        "quantum"
+        "ai"
       ],
-      "frontier": true
+      "frontier": false
     },
     {
       "rank": 2,
       "article_id": 93512,
-      "editorial_note": "UC Berkeley's fMRI-based full-brain computational model of human navigation, identifying 11 cortical regions, is a significant neuroscience advance that could inform both brain science and next-generation spatial-reasoning AI architectures.",
+      "editorial_note": "UC Berkeley researchers built the first full-brain computational model of human spatial navigation using fMRI data, a foundational neuroscience advance with implications for both brain science and AI systems design.",
       "impact_category": "Scientific Breakthrough",
       "title": "With the aid of a video game, neuroscientists map every brain area we use to navigate the world - Berkeley News",
       "url": "https://news.berkeley.edu/2026/12/29/with-the-aid-of-a-video-game-neuroscientists-map-every-brain-area-we-use-to-navigate-the-world/",
@@ -32,22 +31,23 @@
     },
     {
       "rank": 3,
-      "article_id": 93583,
-      "editorial_note": "HKUST's novel 3D laser fabrication technique for a high-resolution, retina-like bionic eye represents a major leap in biomedical engineering with direct implications for restoring vision.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Seeing the Future: HKUST Team Engineers Next-Generation Bionic Eye",
-      "url": "https://hkust.edu.hk/boundless/article/seeing-future-hkust-team-engineers-next-generation-bionic-eye",
-      "university": "Hong Kong Univ. of Science and Technology",
-      "published_date": "2026-12-31",
+      "article_id": 93561,
+      "editorial_note": "NIST's detailed guidance on which algorithms to prioritize gives the private sector a concrete roadmap for post-quantum cryptography migration, a critical national-security and infrastructure policy move as quantum computing matures.",
+      "impact_category": "Policy Impact",
+      "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+      "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+      "university": "NIST",
+      "published_date": "2026-12-30",
       "fields": [
-        "robotics"
+        "ai",
+        "quantum"
       ],
-      "frontier": false
+      "frontier": true
     },
     {
       "rank": 4,
       "article_id": 93429,
-      "editorial_note": "KAIST's self-driving AI, trained over 30,000 simulated drives and validated against 300,000 real-world videos, won NVIDIA's global innovation prize, signaling credible progress on safety-critical autonomous driving.",
+      "editorial_note": "KAIST's self-driving AI, trained through 30,000 simulated drives derived from 300,000 real videos, won NVIDIA's global innovation challenge, demonstrating a scalable simulation-based approach to autonomous vehicle safety.",
       "impact_category": "Scientific Breakthrough",
       "title": "After 30,000 Simulated Drives, KAIST\u2019s Self-Driving AI Wins Innovation Prize in NVIDIA\u2019s Global Challenge",
       "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72310",
@@ -62,7 +62,7 @@
     {
       "rank": 5,
       "article_id": 93579,
-      "editorial_note": "EPFL's Alexandre Alahi, alongside Justin Johnson and Fei-Fei Li, won the Koenderink test-of-time award for the perceptual loss paper that underpins much of modern style transfer and super-resolution work, a notable recognition of foundational AI research.",
+      "editorial_note": "EPFL's Alexandre Alahi received the Koenderink test-of-time award alongside Justin Johnson and Fei-Fei Li for perceptual loss work that underpins much of modern generative vision AI, a notable recognition of foundational research impact.",
       "impact_category": "Scientific Breakthrough",
       "title": "Prof. Alexandre Alahi receives prestigious Koenderink Prize",
       "url": "https://actu.epfl.ch/news/prof-alexandre-alahi-receives-prestigious-koenderi/",
@@ -75,8 +75,22 @@
     },
     {
       "rank": 6,
+      "article_id": 93583,
+      "editorial_note": "HKUST's novel 3D laser fabrication technique for a high-resolution bionic eye represents a significant engineering leap toward restoring sight with retina-like sensor arrays.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Seeing the Future: HKUST Team Engineers Next-Generation Bionic Eye",
+      "url": "https://hkust.edu.hk/boundless/article/seeing-future-hkust-team-engineers-next-generation-bionic-eye",
+      "university": "Hong Kong Univ. of Science and Technology",
+      "published_date": "2026-12-31",
+      "fields": [
+        "robotics"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 7,
       "article_id": 93581,
-      "editorial_note": "HKUST's 'ASD Super Agent' uses smartphone video to enable early, accessible autism-risk screening for parents, a real-world AI application with meaningful public-health impact.",
+      "editorial_note": "HKUST's 'ASD Super Agent' uses smartphone video analysis to enable early, accessible autism screening, a real-world AI application with direct clinical and family impact.",
       "impact_category": "Scientific Breakthrough",
       "title": "How the \u2018ASD Super Agent\u2019 Is Rewiring Early Autism Support",
       "url": "https://hkust.edu.hk/boundless/article/how-asd-super-agent-rewiring-early-autism-support",
@@ -88,27 +102,13 @@
       "frontier": false
     },
     {
-      "rank": 7,
-      "article_id": 93513,
-      "editorial_note": "ORNL's year-in-review highlights a new nuclear-energy partnership with Kairos Power and a Next-Generation Data Centers Institute tackling AI's electricity demands, both strategically important as compute and energy needs converge.",
-      "impact_category": "Strategic Partnership",
-      "title": "2026 in review: ORNL\u2019s top science news stories",
-      "url": "https://www.ornl.gov/news/2026-in-review-ornls-top-science-news-stories/",
-      "university": "Oak Ridge National Laboratory",
-      "published_date": "2026-12-29",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 8,
-      "article_id": 93511,
-      "editorial_note": "ORNL's chameleon-inspired, reversible clear-to-cloudy polymer is a materials science breakthrough with promising applications in energy-efficient windows, sensors, and soft robotics.",
+      "article_id": 93483,
+      "editorial_note": "University of Washington's 1-gram Coin-Copter, lifting four times its own weight, is a first-of-its-kind achievement in micro-aerial robotics with potential applications in search, inspection, and swarm robotics.",
       "impact_category": "Scientific Breakthrough",
-      "title": "Strain turns material from clear to cloudy and back again",
-      "url": "https://www.ornl.gov/news/strain-turns-material-from-clear-to-cloudy-and-back-again/",
-      "university": "Oak Ridge National Laboratory",
+      "title": "December research highlights: Tiny flying robot and searchable street art | UW News",
+      "url": "https://www.washington.edu/news/2026/12/29/december-research-highlights-tiny-flying-robot-and-searchable-street-art/",
+      "university": "University of Washington",
       "published_date": "2026-12-29",
       "fields": [
         "robotics"
@@ -118,7 +118,7 @@
     {
       "rank": 9,
       "article_id": 93552,
-      "editorial_note": "Peking University's AI-driven global mapping of acute NO2 exposure reveals pollution risks missed by traditional monitoring, with direct relevance to public health policy worldwide.",
+      "editorial_note": "Peking University's AI-satellite fusion approach to mapping global NO2 exposure reveals pollution risks invisible to traditional monitoring, with direct implications for public health policy worldwide.",
       "impact_category": "Scientific Breakthrough",
       "title": "Peking University Researchers Map the Hidden Global Burden of Acute NO\u2082 Exposure",
       "url": "https://newsen.pku.edu.cn/news_events/news/research/15815.html",
@@ -131,15 +131,15 @@
     },
     {
       "rank": 10,
-      "article_id": 93483,
-      "editorial_note": "UW's 1-gram Coin-Copter, the first tiny flying robot able to lift over four times its own weight, is a notable first in micro-aerial robotics engineering.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "December research highlights: Tiny flying robot and searchable street art | UW News",
-      "url": "https://www.washington.edu/news/2026/12/29/december-research-highlights-tiny-flying-robot-and-searchable-street-art/",
-      "university": "University of Washington",
+      "article_id": 93513,
+      "editorial_note": "ORNL's year-in-review highlights a nuclear-energy partnership with Kairos Power and a new Next-Generation Data Centers Institute tackling AI's surging electricity demand, linking lab research directly to AI infrastructure's energy future.",
+      "impact_category": "Strategic Partnership",
+      "title": "2026 in review: ORNL\u2019s top science news stories",
+      "url": "https://www.ornl.gov/news/2026-in-review-ornls-top-science-news-stories/",
+      "university": "Oak Ridge National Laboratory",
       "published_date": "2026-12-29",
       "fields": [
-        "robotics"
+        "ai"
       ],
       "frontier": false
     }
