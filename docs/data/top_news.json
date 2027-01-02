@@ -1,38 +1,10 @@
 {
-  "generated_at": "2027-01-02T08:21:34",
+  "generated_at": "2027-01-02T13:03:39",
   "picks": [
     {
       "rank": 1,
-      "article_id": 93624,
-      "editorial_note": "MIT's reinforcement-learning approach to optimizing superconducting magnet defects could meaningfully boost fusion magnet performance, a concrete AI contribution to clean energy research.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
-      "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-31",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 2,
-      "article_id": 93512,
-      "editorial_note": "UC Berkeley built the first full-brain computational model of human spatial navigation using fMRI and AI, a significant advance in understanding how cognition maps to neural circuitry.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "With the aid of a video game, neuroscientists map every brain area we use to navigate the world - Berkeley News",
-      "url": "https://news.berkeley.edu/2026/12/29/with-the-aid-of-a-video-game-neuroscientists-map-every-brain-area-we-use-to-navigate-the-world/",
-      "university": "University of California-Berkeley",
-      "published_date": "2026-12-29",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 3,
       "article_id": 93561,
-      "editorial_note": "NIST's follow-up guidance gives the private sector concrete priorities for migrating to post-quantum cryptography, a consequential policy step as quantum computing threatens current encryption standards.",
+      "editorial_note": "A coordinated U.S. government directive on which post-quantum cryptographic algorithms industry must prioritize is a significant policy move that will reshape security infrastructure investment across the private sector.",
       "impact_category": "Policy Impact",
       "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
       "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
@@ -45,9 +17,51 @@
       "frontier": true
     },
     {
+      "rank": 2,
+      "article_id": 93624,
+      "editorial_note": "MIT's reinforcement-learning approach to optimizing superconducting magnet defects could meaningfully boost performance in fusion reactors, a rare case of AI directly accelerating progress toward commercial fusion energy.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
+      "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-31",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 3,
+      "article_id": 93583,
+      "editorial_note": "HKUST's high-resolution bionic eye, enabled by a novel 3D laser fabrication technique, represents a major advance toward restoring vision with retina-like pixel density.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Seeing the Future: HKUST Team Engineers Next-Generation Bionic Eye",
+      "url": "https://hkust.edu.hk/boundless/article/seeing-future-hkust-team-engineers-next-generation-bionic-eye",
+      "university": "Hong Kong Univ. of Science and Technology",
+      "published_date": "2026-12-31",
+      "fields": [
+        "robotics"
+      ],
+      "frontier": false
+    },
+    {
       "rank": 4,
+      "article_id": 93512,
+      "editorial_note": "UC Berkeley's full-brain computational model of human navigation, built from fMRI data during virtual navigation, is a foundational neuroscience result with implications for both brain science and spatial AI.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "With the aid of a video game, neuroscientists map every brain area we use to navigate the world - Berkeley News",
+      "url": "https://news.berkeley.edu/2026/12/29/with-the-aid-of-a-video-game-neuroscientists-map-every-brain-area-we-use-to-navigate-the-world/",
+      "university": "University of California-Berkeley",
+      "published_date": "2026-12-29",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 5,
       "article_id": 93429,
-      "editorial_note": "KAIST's self-driving AI, trained on 30,000 simulated drives and validated against 300,000 real videos, won NVIDIA's global innovation challenge, demonstrating real progress in safety-critical autonomous driving.",
+      "editorial_note": "KAIST's self-driving AI, trained on 30,000 simulated drives and validated against 300,000 real videos, won an international NVIDIA innovation prize, signaling credible progress in safety-critical autonomous driving.",
       "impact_category": "Scientific Breakthrough",
       "title": "After 30,000 Simulated Drives, KAIST\u2019s Self-Driving AI Wins Innovation Prize in NVIDIA\u2019s Global Challenge",
       "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72310",
@@ -60,37 +74,9 @@
       "frontier": false
     },
     {
-      "rank": 5,
-      "article_id": 93583,
-      "editorial_note": "HKUST's 3D laser-fabricated bionic eye with retina-like pixel density represents a major step toward restoring high-resolution vision, a landmark bioengineering achievement.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Seeing the Future: HKUST Team Engineers Next-Generation Bionic Eye",
-      "url": "https://hkust.edu.hk/boundless/article/seeing-future-hkust-team-engineers-next-generation-bionic-eye",
-      "university": "Hong Kong Univ. of Science and Technology",
-      "published_date": "2026-12-31",
-      "fields": [
-        "robotics"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 6,
-      "article_id": 93581,
-      "editorial_note": "HKUST's 'ASD Super Agent' uses smartphone video analysis to enable early, accessible autism screening, a practical AI application with direct real-world healthcare impact.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "How the \u2018ASD Super Agent\u2019 Is Rewiring Early Autism Support",
-      "url": "https://hkust.edu.hk/boundless/article/how-asd-super-agent-rewiring-early-autism-support",
-      "university": "Hong Kong Univ. of Science and Technology",
-      "published_date": "2026-12-31",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 7,
       "article_id": 93513,
-      "editorial_note": "ORNL's year-in-review highlights a nuclear-energy partnership with Kairos Power and a new Next-Generation Data Centers Institute, both tied to the growing electricity demands of AI infrastructure.",
+      "editorial_note": "ORNL's year-end review highlights a new nuclear-energy partnership with Kairos Power and a Next-Generation Data Centers Institute tackling AI's growing electricity demands \u2014 a concrete link between AI infrastructure growth and energy strategy.",
       "impact_category": "Strategic Partnership",
       "title": "2026 in review: ORNL\u2019s top science news stories",
       "url": "https://www.ornl.gov/news/2026-in-review-ornls-top-science-news-stories/",
@@ -102,23 +88,23 @@
       "frontier": false
     },
     {
-      "rank": 8,
-      "article_id": 93579,
-      "editorial_note": "EPFL's Alexandre Alahi received the Koenderink test-of-time award alongside Justin Johnson and Fei-Fei Li, recognizing foundational work on perceptual losses that underpins much of modern generative vision AI.",
+      "rank": 7,
+      "article_id": 93581,
+      "editorial_note": "HKUST's 'ASD Super Agent' uses smartphone video analysis to enable early, accessible autism screening, a novel AI application with direct real-world clinical benefit for families.",
       "impact_category": "Scientific Breakthrough",
-      "title": "Prof. Alexandre Alahi receives prestigious Koenderink Prize",
-      "url": "https://actu.epfl.ch/news/prof-alexandre-alahi-receives-prestigious-koenderi/",
-      "university": "EPFL",
-      "published_date": "2026-12-30",
+      "title": "How the \u2018ASD Super Agent\u2019 Is Rewiring Early Autism Support",
+      "url": "https://hkust.edu.hk/boundless/article/how-asd-super-agent-rewiring-early-autism-support",
+      "university": "Hong Kong Univ. of Science and Technology",
+      "published_date": "2026-12-31",
       "fields": [
         "ai"
       ],
       "frontier": false
     },
     {
-      "rank": 9,
+      "rank": 8,
       "article_id": 93483,
-      "editorial_note": "University of Washington's 1-gram Coin-Copter sets a new benchmark for tiny flying robots, lifting over four times its own weight, a notable miniaturization achievement in robotics.",
+      "editorial_note": "University of Washington's Coin-Copter, a 1-gram flying robot lifting four times its own weight, is a first-of-its-kind engineering feat for micro-aerial robotics.",
       "impact_category": "Scientific Breakthrough",
       "title": "December research highlights: Tiny flying robot and searchable street art | UW News",
       "url": "https://www.washington.edu/news/2026/12/29/december-research-highlights-tiny-flying-robot-and-searchable-street-art/",
@@ -130,16 +116,31 @@
       "frontier": false
     },
     {
-      "rank": 10,
-      "article_id": 93392,
-      "editorial_note": "Tel Aviv University's use of AI to revisit century-old inheritance experiments from a lost Vienna laboratory offers a novel application of AI to historical scientific data with potential insights into genetics.",
+      "rank": 9,
+      "article_id": 93579,
+      "editorial_note": "EPFL's Alexandre Alahi received the ECCV test-of-time Koenderink Prize for a highly-cited perceptual loss function that underpins much of today's neural style transfer and image synthesis work, recognizing lasting foundational impact.",
       "impact_category": "Scientific Breakthrough",
-      "title": "Can a Lost Laboratory Help Solve the Mysteries of Inheritance?",
-      "url": "https://english.tau.ac.il/research/mysteries-of-inheritance",
-      "university": "Tel Aviv University",
-      "published_date": "2026-12-28",
+      "title": "Prof. Alexandre Alahi receives prestigious Koenderink Prize",
+      "url": "https://actu.epfl.ch/news/prof-alexandre-alahi-receives-prestigious-koenderi/",
+      "university": "EPFL",
+      "published_date": "2026-12-30",
       "fields": [
         "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 10,
+      "article_id": 93430,
+      "editorial_note": "Peking University's year-end roundup showcases multiple tangible AI advances, including a flexible robot arm that predicts its own movements, reflecting broad research momentum across the institution.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "PKU Yearender",
+      "url": "https://newsen.pku.edu.cn/news_events/news/campus/15802.html",
+      "university": "Peking University",
+      "published_date": "2026-12-28",
+      "fields": [
+        "ai",
+        "robotics"
       ],
       "frontier": false
     }
