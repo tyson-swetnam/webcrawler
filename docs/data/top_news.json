@@ -1,10 +1,38 @@
 {
-  "generated_at": "2027-01-02T03:12:19",
+  "generated_at": "2027-01-02T08:21:34",
   "picks": [
     {
       "rank": 1,
+      "article_id": 93624,
+      "editorial_note": "MIT's reinforcement-learning approach to optimizing superconducting magnet defects could meaningfully boost fusion magnet performance, a concrete AI contribution to clean energy research.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
+      "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+      "university": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-31",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 2,
+      "article_id": 93512,
+      "editorial_note": "UC Berkeley built the first full-brain computational model of human spatial navigation using fMRI and AI, a significant advance in understanding how cognition maps to neural circuitry.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "With the aid of a video game, neuroscientists map every brain area we use to navigate the world - Berkeley News",
+      "url": "https://news.berkeley.edu/2026/12/29/with-the-aid-of-a-video-game-neuroscientists-map-every-brain-area-we-use-to-navigate-the-world/",
+      "university": "University of California-Berkeley",
+      "published_date": "2026-12-29",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 3,
       "article_id": 93561,
-      "editorial_note": "NIST's follow-up guidance tells the entire private sector which post-quantum cryptographic algorithms to prioritize for migration \u2014 a concrete federal policy action with sweeping implications for cybersecurity infrastructure ahead of cryptographically-relevant quantum computers.",
+      "editorial_note": "NIST's follow-up guidance gives the private sector concrete priorities for migrating to post-quantum cryptography, a consequential policy step as quantum computing threatens current encryption standards.",
       "impact_category": "Policy Impact",
       "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
       "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
@@ -17,37 +45,9 @@
       "frontier": true
     },
     {
-      "rank": 2,
-      "article_id": 93624,
-      "editorial_note": "MIT's reinforcement-learning approach to optimizing superconducting magnet defects could meaningfully boost fusion magnet performance, directly accelerating a technology central to the clean-energy transition.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
-      "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
-      "university": "Massachusetts Institute of Technology",
-      "published_date": "2026-12-31",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 3,
-      "article_id": 93512,
-      "editorial_note": "UC Berkeley built the first full-brain computational model of human navigation from fMRI data, identifying 11 cortical regions involved in wayfinding \u2014 a major step for both neuroscience and brain-inspired AI.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "With the aid of a video game, neuroscientists map every brain area we use to navigate the world - Berkeley News",
-      "url": "https://news.berkeley.edu/2026/12/29/with-the-aid-of-a-video-game-neuroscientists-map-every-brain-area-we-use-to-navigate-the-world/",
-      "university": "University of California-Berkeley",
-      "published_date": "2026-12-29",
-      "fields": [
-        "ai"
-      ],
-      "frontier": false
-    },
-    {
       "rank": 4,
       "article_id": 93429,
-      "editorial_note": "KAIST's self-driving AI, trained on 30,000 simulated drives and validated against 300,000 real videos, won NVIDIA's global innovation prize, demonstrating a scalable simulation-to-safety pipeline for autonomous vehicles.",
+      "editorial_note": "KAIST's self-driving AI, trained on 30,000 simulated drives and validated against 300,000 real videos, won NVIDIA's global innovation challenge, demonstrating real progress in safety-critical autonomous driving.",
       "impact_category": "Scientific Breakthrough",
       "title": "After 30,000 Simulated Drives, KAIST\u2019s Self-Driving AI Wins Innovation Prize in NVIDIA\u2019s Global Challenge",
       "url": "https://news.kaist.ac.kr/newsen/html/news/?mode=V&mng_no=72310",
@@ -62,7 +62,7 @@
     {
       "rank": 5,
       "article_id": 93583,
-      "editorial_note": "HKUST's 3D-laser-fabricated bionic eye places dense light-sensitive pixel arrays on a curved, retina-like surface \u2014 a high-resolution advance that could bring functional vision restoration closer to reality.",
+      "editorial_note": "HKUST's 3D laser-fabricated bionic eye with retina-like pixel density represents a major step toward restoring high-resolution vision, a landmark bioengineering achievement.",
       "impact_category": "Scientific Breakthrough",
       "title": "Seeing the Future: HKUST Team Engineers Next-Generation Bionic Eye",
       "url": "https://hkust.edu.hk/boundless/article/seeing-future-hkust-team-engineers-next-generation-bionic-eye",
@@ -76,7 +76,7 @@
     {
       "rank": 6,
       "article_id": 93581,
-      "editorial_note": "HKUST's 'ASD Super Agent' lets parents screen for autism risk early using only smartphone video, turning a complex clinical assessment into an accessible tool with real potential to improve early-intervention outcomes.",
+      "editorial_note": "HKUST's 'ASD Super Agent' uses smartphone video analysis to enable early, accessible autism screening, a practical AI application with direct real-world healthcare impact.",
       "impact_category": "Scientific Breakthrough",
       "title": "How the \u2018ASD Super Agent\u2019 Is Rewiring Early Autism Support",
       "url": "https://hkust.edu.hk/boundless/article/how-asd-super-agent-rewiring-early-autism-support",
@@ -90,7 +90,7 @@
     {
       "rank": 7,
       "article_id": 93513,
-      "editorial_note": "ORNL's year-in-review highlights a nuclear-energy partnership with Kairos Power and the launch of a Next-Generation Data Centers Institute, tackling the electricity demands of AI infrastructure through cross-sector collaboration.",
+      "editorial_note": "ORNL's year-in-review highlights a nuclear-energy partnership with Kairos Power and a new Next-Generation Data Centers Institute, both tied to the growing electricity demands of AI infrastructure.",
       "impact_category": "Strategic Partnership",
       "title": "2026 in review: ORNL\u2019s top science news stories",
       "url": "https://www.ornl.gov/news/2026-in-review-ornls-top-science-news-stories/",
@@ -103,8 +103,22 @@
     },
     {
       "rank": 8,
+      "article_id": 93579,
+      "editorial_note": "EPFL's Alexandre Alahi received the Koenderink test-of-time award alongside Justin Johnson and Fei-Fei Li, recognizing foundational work on perceptual losses that underpins much of modern generative vision AI.",
+      "impact_category": "Scientific Breakthrough",
+      "title": "Prof. Alexandre Alahi receives prestigious Koenderink Prize",
+      "url": "https://actu.epfl.ch/news/prof-alexandre-alahi-receives-prestigious-koenderi/",
+      "university": "EPFL",
+      "published_date": "2026-12-30",
+      "fields": [
+        "ai"
+      ],
+      "frontier": false
+    },
+    {
+      "rank": 9,
       "article_id": 93483,
-      "editorial_note": "UW's 1-gram Coin-Copter lifts more than four times its own weight, a first for tiny flying robots, opening new possibilities for micro-scale aerial robotics in confined or delicate environments.",
+      "editorial_note": "University of Washington's 1-gram Coin-Copter sets a new benchmark for tiny flying robots, lifting over four times its own weight, a notable miniaturization achievement in robotics.",
       "impact_category": "Scientific Breakthrough",
       "title": "December research highlights: Tiny flying robot and searchable street art | UW News",
       "url": "https://www.washington.edu/news/2026/12/29/december-research-highlights-tiny-flying-robot-and-searchable-street-art/",
@@ -116,30 +130,16 @@
       "frontier": false
     },
     {
-      "rank": 9,
-      "article_id": 93552,
-      "editorial_note": "Peking University combined satellite data with AI to map daily global NO2 exposure, revealing short-term pollution risks invisible to traditional monitoring \u2014 a real-world public health application with global reach.",
+      "rank": 10,
+      "article_id": 93392,
+      "editorial_note": "Tel Aviv University's use of AI to revisit century-old inheritance experiments from a lost Vienna laboratory offers a novel application of AI to historical scientific data with potential insights into genetics.",
       "impact_category": "Scientific Breakthrough",
-      "title": "Peking University Researchers Map the Hidden Global Burden of Acute NO\u2082 Exposure",
-      "url": "https://newsen.pku.edu.cn/news_events/news/research/15815.html",
-      "university": "Peking University",
-      "published_date": "2026-12-31",
+      "title": "Can a Lost Laboratory Help Solve the Mysteries of Inheritance?",
+      "url": "https://english.tau.ac.il/research/mysteries-of-inheritance",
+      "university": "Tel Aviv University",
+      "published_date": "2026-12-28",
       "fields": [
         "ai"
-      ],
-      "frontier": false
-    },
-    {
-      "rank": 10,
-      "article_id": 93511,
-      "editorial_note": "ORNL's chameleon-inspired, reversible clear-to-cloudy polymer offers a durable materials-science advance with applications spanning energy-efficient windows, sensors, and soft robotics.",
-      "impact_category": "Scientific Breakthrough",
-      "title": "Strain turns material from clear to cloudy and back again",
-      "url": "https://www.ornl.gov/news/strain-turns-material-from-clear-to-cloudy-and-back-again/",
-      "university": "Oak Ridge National Laboratory",
-      "published_date": "2026-12-29",
-      "fields": [
-        "robotics"
       ],
       "frontier": false
     }
